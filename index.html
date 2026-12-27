@@ -1,0 +1,876 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Biodata & Invoice Maker</title>
+
+<style>
+:root {
+    --primary: #8b2635;
+    --secondary: #d49a35;
+    --light: #fff8f0;
+    --dark: #292929;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f3f0;
+    color: var(--dark);
+    line-height: 1.6;
+}
+
+header {
+    background: linear-gradient(135deg, #7c172b, #b44b35);
+    color: white;
+    text-align: center;
+    padding: 25px 12px;
+}
+
+header h1 {
+    font-size: 27px;
+}
+
+header p {
+    margin-top: 5px;
+    font-size: 14px;
+}
+
+.container {
+    width: 95%;
+    max-width: 1150px;
+    margin: 25px auto;
+}
+
+/* Advertisement spaces */
+
+.ad-slot {
+    background: #fff;
+    border: 2px dashed #aaa;
+    color: #777;
+    text-align: center;
+    padding: 20px;
+    margin: 20px auto;
+    min-height: 70px;
+}
+
+/* Tabs */
+
+.tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.tab-btn {
+    flex: 1;
+    padding: 15px 8px;
+    border: none;
+    border-radius: 8px;
+    background: #ddd;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.tab-btn.active {
+    background: var(--primary);
+    color: white;
+}
+
+.panel {
+    display: none;
+}
+
+.panel.active {
+    display: block;
+}
+
+/* Main layout */
+
+.workspace {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    align-items: start;
+}
+
+.card {
+    background: white;
+    border-radius: 12px;
+    padding: 22px;
+    box-shadow: 0 3px 15px rgba(0,0,0,.07);
+}
+
+.card h2 {
+    color: var(--primary);
+    margin-bottom: 15px;
+    font-size: 21px;
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    font-size: 14px;
+    margin: 12px 0 5px;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+    outline-color: var(--secondary);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 75px;
+}
+
+input[type="file"] {
+    padding: 8px;
+}
+
+.btn {
+    border: none;
+    padding: 12px 18px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: white;
+}
+
+.btn-secondary {
+    background: #e6a83e;
+    color: #222;
+}
+
+.btn:hover {
+    opacity: .88;
+}
+
+.full-btn {
+    width: 100%;
+}
+
+/* Biodata preview */
+
+.biodata-paper {
+    background: #fffdf5;
+    border: 7px double #b88635;
+    outline: 2px solid #8b2635;
+    outline-offset: -14px;
+    padding: 30px 22px;
+    min-height: 520px;
+    position: relative;
+}
+
+.biodata-paper h2 {
+    text-align: center;
+    color: #8b2635;
+    font-family: Georgia, serif;
+    font-size: 27px;
+    margin: 5px 0 3px;
+}
+
+.biodata-paper .subtitle {
+    text-align: center;
+    color: #a47a32;
+    margin-bottom: 22px;
+    font-size: 13px;
+}
+
+.photo-area {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.photo-area img {
+    width: 115px;
+    height: 130px;
+    object-fit: cover;
+    border: 4px solid #d5a64b;
+    border-radius: 5px;
+    display: none;
+}
+
+.info-row {
+    display: grid;
+    grid-template-columns: 38% 62%;
+    padding: 9px 4px;
+    border-bottom: 1px dotted #d5b87b;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.info-row strong {
+    color: #7b2533;
+}
+
+.preview-section {
+    margin-top: 20px;
+}
+
+.preview-section h3 {
+    background: #8b2635;
+    color: white;
+    padding: 6px 10px;
+    font-size: 15px;
+    margin-bottom: 7px;
+}
+
+/* Invoice */
+
+.invoice-paper {
+    background: white;
+    border: 1px solid #ddd;
+    padding: 25px;
+    min-height: 400px;
+}
+
+.invoice-header {
+    text-align: center;
+    border-bottom: 3px solid #8b2635;
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+}
+
+.invoice-header h2 {
+    color: #8b2635;
+    font-size: 26px;
+}
+
+.invoice-header p {
+    color: #666;
+}
+
+.customer-details {
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin-top: 15px;
+}
+
+th {
+    background: #8b2635;
+    color: white;
+}
+
+th, td {
+    padding: 10px 5px;
+    border: 1px solid #ddd;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.total-box {
+    text-align: right;
+    margin-top: 20px;
+    font-size: 20px;
+    font-weight: bold;
+    color: #8b2635;
+}
+
+.invoice-note {
+    margin-top: 40px;
+    border-top: 1px dashed #aaa;
+    padding-top: 15px;
+    text-align: center;
+    font-size: 13px;
+    color: #777;
+}
+
+.item-row {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 10px;
+}
+
+.remove-btn {
+    background: #c0392b;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    padding: 5px 9px;
+    cursor: pointer;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #777;
+    font-size: 13px;
+}
+
+/* Mobile */
+
+@media(max-width: 750px) {
+    .workspace {
+        grid-template-columns: 1fr;
+    }
+
+    .tabs {
+        flex-direction: column;
+    }
+
+    header h1 {
+        font-size: 22px;
+    }
+
+    .card {
+        padding: 15px;
+    }
+
+    .item-row {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .item-row input:first-child {
+        grid-column: span 2;
+    }
+}
+
+/* PRINT ONLY SELECTED PREVIEW */
+
+@media print {
+    @page {
+        size: A4;
+        margin: 12mm;
+    }
+
+    body {
+        background: white !important;
+        color: black;
+    }
+
+    body * {
+        visibility: hidden !important;
+    }
+
+    body.print-biodata #biodata-preview,
+    body.print-biodata #biodata-preview *,
+    body.print-invoice #invoice-preview,
+    body.print-invoice #invoice-preview * {
+        visibility: visible !important;
+    }
+
+    body.print-biodata #biodata-preview,
+    body.print-invoice #invoice-preview {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        margin: 0;
+        box-shadow: none;
+        border-radius: 0;
+    }
+
+    .biodata-paper {
+        min-height: auto;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+    .invoice-paper {
+        border: none;
+    }
+
+    th, .preview-section h3, .invoice-header {
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Marriage Biodata & Shop Invoice Maker</h1>
+    <p>100% Free Online Tools | Create • Preview • Print</p>
+</header>
+
+<div class="container">
+
+    <div id="ad-slot-top" class="ad-slot">
+        <!-- PASTE ADSTERRA OR MONETAG AD CODE HERE -->
+        <span>Advertisement Space</span>
+    </div>
+
+    <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('biodata',this)">
+            Marriage Biodata Maker
+        </button>
+
+        <button class="tab-btn" onclick="switchTab('invoice',this)">
+            Shop Bill/Invoice Maker
+        </button>
+    </div>
+
+    <!-- BIODATA PANEL -->
+
+    <section id="biodata" class="panel active">
+
+        <div class="workspace">
+
+            <div class="card">
+                <h2>Marriage Biodata Details</h2>
+
+                <label>Full Name</label>
+                <input id="name" placeholder="Enter full name" oninput="updateBiodata()">
+
+                <label>Date of Birth</label>
+                <input type="date" id="dob" onchange="updateBiodata()">
+
+                <label>Height</label>
+                <input id="height" placeholder="Example: 5 ft 6 in" oninput="updateBiodata()">
+
+                <label>Education</label>
+                <input id="education" placeholder="Enter education" oninput="updateBiodata()">
+
+                <label>Job / Income</label>
+                <input id="job" placeholder="Enter job and income" oninput="updateBiodata()">
+
+                <label>Father's Name</label>
+                <input id="father" placeholder="Father's name" oninput="updateBiodata()">
+
+                <label>Mother's Name</label>
+                <input id="mother" placeholder="Mother's name" oninput="updateBiodata()">
+
+                <label>Contact Number</label>
+                <input type="tel" id="contact" placeholder="Mobile number" oninput="updateBiodata()">
+
+                <label>Address</label>
+                <textarea id="address" placeholder="Enter full address" oninput="updateBiodata()"></textarea>
+
+                <label>Upload Profile Photo</label>
+                <input type="file" id="photo" accept="image/*" onchange="uploadPhoto(event)">
+
+                <button class="btn btn-primary full-btn" onclick="printDocument('biodata')">
+                    Download as PDF / Print
+                </button>
+            </div>
+
+            <div class="card">
+                <h2>Live Preview</h2>
+
+                <div id="biodata-preview" class="biodata-paper">
+
+                    <h2>MARRIAGE BIODATA</h2>
+                    <p class="subtitle">✦ Personal & Family Details ✦</p>
+
+                    <div class="photo-area">
+                        <img id="preview-photo" alt="Profile Photo">
+                    </div>
+
+                    <div class="info-row">
+                        <strong>Full Name</strong>
+                        <span id="p-name">Your Name</span>
+                    </div>
+
+                    <div class="info-row">
+                        <strong>Date of Birth</strong>
+                        <span id="p-dob">Not provided</span>
+                    </div>
+
+                    <div class="info-row">
+                        <strong>Height</strong>
+                        <span id="p-height">Not provided</span>
+                    </div>
+
+                    <div class="info-row">
+                        <strong>Education</strong>
+                        <span id="p-education">Not provided</span>
+                    </div>
+
+                    <div class="info-row">
+                        <strong>Job / Income</strong>
+                        <span id="p-job">Not provided</span>
+                    </div>
+
+                    <div class="preview-section">
+                        <h3>Family Details</h3>
+
+                        <div class="info-row">
+                            <strong>Father's Name</strong>
+                            <span id="p-father">Not provided</span>
+                        </div>
+
+                        <div class="info-row">
+                            <strong>Mother's Name</strong>
+                            <span id="p-mother">Not provided</span>
+                        </div>
+                    </div>
+
+                    <div class="preview-section">
+                        <h3>Contact Details</h3>
+
+                        <div class="info-row">
+                            <strong>Contact Number</strong>
+                            <span id="p-contact">Not provided</span>
+                        </div>
+
+                        <div class="info-row">
+                            <strong>Address</strong>
+                            <span id="p-address">Not provided</span>
+                        </div>
+                    </div>
+
+                </div>
+
+                <button class="btn btn-secondary full-btn" onclick="printDocument('biodata')">
+                    Print Biodata
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- INVOICE PANEL -->
+
+    <section id="invoice" class="panel">
+
+        <div class="workspace">
+
+            <div class="card">
+                <h2>Shop Invoice Details</h2>
+
+                <label>Shop Name</label>
+                <input id="shop" placeholder="Enter shop name" oninput="updateInvoice()">
+
+                <label>Customer Name</label>
+                <input id="customer" placeholder="Enter customer name" oninput="updateInvoice()">
+
+                <hr style="margin:20px 0;border:0;border-top:1px solid #ddd">
+
+                <h3>Add Products</h3>
+
+                <div class="item-row">
+                    <div>
+                        <label>Item Name</label>
+                        <input id="itemName" placeholder="Product name">
+                    </div>
+
+                    <div>
+                        <label>Quantity</label>
+                        <input id="quantity" type="number" min="1" value="1">
+                    </div>
+
+                    <div>
+                        <label>Price (₹)</label>
+                        <input id="price" type="number" min="0" step="0.01" placeholder="Price">
+                    </div>
+                </div>
+
+                <button class="btn btn-secondary full-btn" onclick="addItem()">
+                    + Add Item
+                </button>
+
+                <button class="btn btn-primary full-btn" onclick="printDocument('invoice')">
+                    Download as PDF / Print
+                </button>
+            </div>
+
+            <div class="card">
+                <h2>Invoice Live Preview</h2>
+
+                <div id="invoice-preview" class="invoice-paper">
+
+                    <div class="invoice-header">
+                        <h2 id="p-shop">YOUR SHOP NAME</h2>
+                        <p>SHOP BILL / INVOICE</p>
+                    </div>
+
+                    <div class="customer-details">
+                        <strong>Customer:</strong>
+                        <span id="p-customer">Customer Name</span>
+                        <br>
+                        <strong>Date:</strong>
+                        <span id="invoice-date"></span>
+                    </div>
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Item</th>
+                                <th>Qty</th>
+                                <th>Price</th>
+                                <th>Amount</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="invoice-items">
+                            <tr>
+                                <td colspan="4">No items added yet</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="total-box">
+                        Total: <span id="total">₹0.00</span>
+                    </div>
+
+                    <div class="invoice-note">
+                        Thank You! Visit Again.
+                    </div>
+
+                </div>
+
+                <button class="btn btn-secondary full-btn" onclick="printDocument('invoice')">
+                    Print Invoice
+                </button>
+            </div>
+
+        </div>
+
+    </section>
+
+    <div id="ad-slot-bottom" class="ad-slot">
+        <!-- PASTE ADSTERRA OR MONETAG AD CODE HERE -->
+        <span>Advertisement Space</span>
+    </div>
+
+</div>
+
+<footer>
+    Free Marriage Biodata & Invoice Maker | Made with HTML, CSS & JavaScript
+</footer>
+
+<script>
+
+// TAB SWITCHING
+
+function switchTab(tab, button) {
+
+    document.querySelectorAll('.panel').forEach(panel => {
+        panel.classList.remove('active');
+    });
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('active');
+    });
+
+    document.getElementById(tab).classList.add('active');
+    button.classList.add('active');
+}
+
+// BIODATA LIVE PREVIEW
+
+const biodataFields = [
+    'name', 'dob', 'height', 'education',
+    'job', 'father', 'mother', 'contact', 'address'
+];
+
+function updateBiodata() {
+
+    biodataFields.forEach(field => {
+
+        let value = document.getElementById(field).value.trim();
+
+        if (field === 'dob' && value) {
+            const parts = value.split('-');
+            value = `${parts[2]}-${parts[1]}-${parts[0]}`;
+        }
+
+        const output = document.getElementById('p-' + field);
+
+        output.textContent = value || (field === 'name' ? 'Your Name' : 'Not provided');
+    });
+}
+
+// PROFILE PHOTO UPLOAD
+
+function uploadPhoto(event) {
+
+    const file = event.target.files[0];
+
+    if (!file) return;
+
+    if (!file.type.startsWith('image/')) {
+        alert('Please select a valid image.');
+        event.target.value = '';
+        return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = function(e) {
+        const photo = document.getElementById('preview-photo');
+        photo.src = e.target.result;
+        photo.style.display = 'inline-block';
+    };
+
+    reader.readAsDataURL(file);
+}
+
+// INVOICE DATA
+
+let items = [];
+
+function updateInvoice() {
+
+    const shop = document.getElementById('shop').value.trim();
+    const customer = document.getElementById('customer').value.trim();
+
+    document.getElementById('p-shop').textContent =
+        shop || 'YOUR SHOP NAME';
+
+    document.getElementById('p-customer').textContent =
+        customer || 'Customer Name';
+}
+
+// ADD INVOICE ITEM
+
+function addItem() {
+
+    const name = document.getElementById('itemName').value.trim();
+    const qty = Number(document.getElementById('quantity').value);
+    const price = Number(document.getElementById('price').value);
+
+    if (!name || !Number.isInteger(qty) || qty <= 0 ||
+        document.getElementById('price').value === '' ||
+        !Number.isFinite(price) || price < 0) {
+
+        alert('Please enter a valid item name, quantity and price.');
+        return;
+    }
+
+    items.push({
+        name: name,
+        qty: qty,
+        price: price
+    });
+
+    document.getElementById('itemName').value = '';
+    document.getElementById('quantity').value = 1;
+    document.getElementById('price').value = '';
+
+    renderInvoice();
+}
+
+// RENDER INVOICE
+
+function renderInvoice() {
+
+    const tbody = document.getElementById('invoice-items');
+
+    tbody.innerHTML = '';
+
+    let total = 0;
+
+    if (items.length === 0) {
+
+        tbody.innerHTML =
+            '<tr><td colspan="4">No items added yet</td></tr>';
+
+    } else {
+
+        items.forEach((item, index) => {
+
+            const amount = item.qty * item.price;
+
+            total += amount;
+
+            const row = document.createElement('tr');
+
+            const values = [
+                item.name,
+                item.qty,
+                '₹' + item.price.toFixed(2),
+                '₹' + amount.toFixed(2)
+            ];
+
+            values.forEach(value => {
+                const td = document.createElement('td');
+                td.textContent = value;
+                row.appendChild(td);
+            });
+
+            const removeCell = document.createElement('td');
+            removeCell.colSpan = 4;
+            removeCell.style.border = 'none';
+            removeCell.style.textAlign = 'right';
+
+            const removeButton = document.createElement('button');
+            removeButton.className = 'remove-btn';
+            removeButton.textContent = 'Remove';
+            removeButton.onclick = function() {
+                removeItem(index);
+            };
+
+            removeCell.appendChild(removeButton);
+            row.appendChild(removeCell);
+
+            tbody.appendChild(row);
+        });
+    }
+
+    document.getElementById('total').textContent =
+        '₹' + total.toFixed(2);
+}
+
+// REMOVE ITEM
+
+function removeItem(index) {
+
+    items.splice(index, 1);
+
+    renderInvoice();
+}
+
+// PRINT / SAVE PDF
+
+function printDocument(type) {
+
+    document.body.classList.remove('print-biodata', 'print-invoice');
+
+    document.body.classList.add('print-' + type);
+
+    window.print();
+
+}
+
+// RESET PRINT STYLE
+
+window.addEventListener('afterprint', function() {
+
+    document.body.classList.remove('print-biodata', 'print-invoice');
+
+});
+
+// INITIALIZE
+
+document.getElementById('invoice-date').textContent =
+    new Date().toLocaleDateString('en-IN');
+
+updateBiodata();
+updateInvoice();
+renderInvoice();
+
+</script>
+
+</body>
+</html>
+
+
+
