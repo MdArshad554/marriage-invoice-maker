@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Marriage Biodata Maker & Shop Invoice Generator Online</title>
+<meta name="description" content="Create a free marriage biodata and shop invoice online in English, Hindi or Hinglish. Preview, print and save as PDF.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://mdarshad554.github.io/marriage-invoice-maker/">
+<meta property="og:title" content="Free Marriage Biodata Maker & Shop Invoice Generator">
+<meta property="og:description" content="Create marriage biodata and shop invoices online in English, Hindi or Hinglish.">
+<meta property="og:url" content="https://mdarshad554.github.io/marriage-invoice-maker/">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#173b70;--blue2:#24599b;--gold:#d7a943;--ink:#17243a;--muted:#66758b;--bg:#f3f6fb;--line:#e2e8f0;--white:#fff;--green:#16845b;--shadow:0 12px 34px rgba(24,54,96,.09)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,"Noto Sans Devanagari",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+body.lang-hi{font-family:"Noto Sans Devanagari",Inter,Arial,sans-serif}
+header{background:linear-gradient(120deg,#102b50,#24599b);color:white;padding:24px 5%;position:relative;overflow:hidden}
+header:after{content:"";position:absolute;width:260px;height:260px;border:1px solid rgba(255,255,255,.13);border-radius:50%;right:-60px;top:-130px;box-shadow:0 0 0 25px rgba(255,255,255,.035),0 0 0 55px rgba(255,255,255,.025)}
+.header-inner{max-width:1180px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:18px;position:relative;z-index:1}
+.brand{display:flex;align-items:center;gap:12px}.brand-icon{width:46px;height:46px;border-radius:14px;background:var(--gold);color:#173b70;display:grid;place-items:center;font-size:23px;font-weight:800}
+header h1{font-size:clamp(19px,3vw,27px);line-height:1.25}header p{color:#dbe7f8;font-size:13px;margin-top:5px}
+.language-wrap{display:flex;align-items:center;gap:8px;white-space:nowrap}.language-wrap label{font-size:13px;font-weight:700;margin:0}
+select{font:inherit}
+#language{background:white;color:var(--blue);border:0;border-radius:10px;padding:10px 12px;font-weight:700;cursor:pointer}
+.container{width:min(1180px,94%);margin:25px auto 40px}
+.hero{background:linear-gradient(115deg,#fff,#fdf9ef);border:1px solid #eee3c9;border-radius:20px;padding:26px 28px;margin-bottom:20px;box-shadow:var(--shadow);display:flex;align-items:center;justify-content:space-between;gap:20px}
+.hero h2{font-size:clamp(22px,3vw,31px);color:var(--blue);line-height:1.25;margin-bottom:7px}.hero p{color:var(--muted);max-width:680px;font-size:14px}
+.hero-mark{width:88px;height:88px;border-radius:24px;background:#fff1cc;color:#9b6a08;display:grid;place-items:center;font-size:40px;flex-shrink:0}
+.ad-slot{background:#fff;border:1px dashed #c5cedb;color:#8792a2;text-align:center;padding:15px;margin:18px auto;min-height:55px;border-radius:12px;font-size:12px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0}
+.tab-btn{padding:15px;border:1px solid var(--line);border-radius:13px;background:#fff;color:var(--blue);font-weight:800;font-size:15px;cursor:pointer;box-shadow:0 3px 12px rgba(20,45,80,.04);transition:.2s}
+.tab-btn.active{background:var(--blue);color:white;border-color:var(--blue);box-shadow:0 8px 18px rgba(23,59,112,.2)}
+.panel{display:none}.panel.active{display:block}
+.workspace{display:grid;grid-template-columns:minmax(0, .92fr) minmax(0,1.08fr);gap:20px;align-items:start}
+.card{background:white;border:1px solid var(--line);border-radius:17px;padding:22px;box-shadow:var(--shadow);min-width:0}
+.card-title{display:flex;align-items:center;gap:10px;margin-bottom:17px;color:var(--blue);font-size:20px}
+.card-title .symbol{width:36px;height:36px;border-radius:11px;background:#edf3fc;display:grid;place-items:center}
+label{display:block;font-weight:700;font-size:13px;margin:12px 0 6px;color:#34445b}
+input,textarea{width:100%;padding:11px 12px;border:1px solid #d7dfeb;border-radius:9px;font:inherit;font-size:14px;outline:none;background:#fcfdff;color:var(--ink);transition:.2s}
+input:focus,textarea:focus{border-color:var(--blue2);box-shadow:0 0 0 3px rgba(36,89,155,.1)}
+textarea{resize:vertical;min-height:76px}input[type=file]{padding:8px;background:white}
+.btn{border:0;padding:12px 17px;border-radius:10px;cursor:pointer;font:inherit;font-size:14px;font-weight:800;transition:.2s}
+.btn:hover{transform:translateY(-1px);filter:brightness(.97)}
+.btn-primary{background:var(--blue);color:white}.btn-gold{background:var(--gold);color:#2d2a20}.btn-green{background:var(--green);color:white}
+.full-btn{width:100%;margin-top:14px}
+.preview-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}.preview-heading h2{font-size:19px;color:var(--blue)}
+.live{font-size:11px;font-weight:800;color:var(--green);background:#e9f7f0;padding:5px 9px;border-radius:20px}
+.biodata-paper{background:#fffdf7;border:7px double #d7a943;outline:1px solid #173b70;outline-offset:-14px;padding:29px 22px;min-height:520px;position:relative}
+.biodata-paper h2{text-align:center;color:#173b70;font-family:Georgia,"Noto Sans Devanagari",serif;font-size:25px;margin:5px 0}
+.biodata-paper .subtitle{text-align:center;color:#a77a21;margin-bottom:20px;font-size:12px}
+.photo-area{text-align:center;margin-bottom:17px}.photo-area img{width:108px;height:125px;object-fit:cover;border:3px solid var(--gold);border-radius:8px;display:none}
+.info-row{display:grid;grid-template-columns:39% 61%;padding:8px 4px;border-bottom:1px dotted #ddc88f;font-size:13px;overflow-wrap:anywhere;gap:6px}
+.info-row strong{color:#173b70}
+.preview-section{margin-top:17px}.preview-section h3{background:#173b70;color:white;padding:7px 10px;font-size:13px;border-left:4px solid var(--gold);border-radius:3px;margin-bottom:5px}
+.invoice-paper{background:white;border:1px solid #e0e5ed;border-radius:8px;padding:24px;min-height:400px}
+.invoice-header{text-align:center;border-bottom:3px solid var(--gold);padding-bottom:14px;margin-bottom:17px}
+.invoice-header h2{color:var(--blue);font-size:25px}.invoice-header p{color:var(--muted);font-size:12px;font-weight:700;letter-spacing:1px}
+.customer-details{margin-bottom:16px;font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:12px;margin-top:12px}
+th{background:var(--blue);color:white}th,td{padding:9px 5px;border:1px solid #dfe5ed;text-align:center;overflow-wrap:anywhere}
+.total-box{text-align:right;margin-top:18px;font-size:19px;font-weight:800;color:var(--blue)}
+.invoice-note{margin-top:35px;border-top:1px dashed #b9c3d1;padding-top:13px;text-align:center;font-size:12px;color:var(--muted)}
+.item-row{display:grid;grid-template-columns:2fr 1fr 1fr;gap:9px}
+.remove-btn{background:#c83d45;color:white;border:0;border-radius:6px;padding:5px 8px;cursor:pointer;font-weight:700;font-size:11px}
+.divider{border:0;border-top:1px solid var(--line);margin:20px 0}
+footer{text-align:center;padding:22px;color:#78869a;font-size:12px}
+@media(max-width:800px){.workspace{grid-template-columns:1fr}.header-inner{align-items:flex-start;flex-direction:column}.language-wrap{align-self:flex-end}.hero{padding:21px}.card{padding:17px}}
+@media(max-width:480px){.container{width:94%;margin-top:15px}.tabs{gap:8px}.tab-btn{font-size:13px;padding:12px 7px}.hero-mark{width:62px;height:62px;font-size:29px}.item-row{grid-template-columns:1fr 1fr}.item-row>div:first-child{grid-column:span 2}.biodata-paper{padding:25px 17px}.invoice-paper{padding:15px}.info-row{font-size:12px}}
+@media print{
+ @page{size:A4;margin:12mm}
+ body{background:white!important}
+ body *{visibility:hidden!important}
+ body.print-biodata #biodata-preview,body.print-biodata #biodata-preview *,
+ body.print-invoice #invoice-preview,body.print-invoice #invoice-preview *{visibility:visible!important}
+ body.print-biodata #biodata-preview,body.print-invoice #invoice-preview{position:absolute;top:0;left:0;width:100%;margin:0;box-shadow:none;border-radius:0}
+ .biodata-paper,.invoice-paper,th,.preview-section h3{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="header-inner">
+  <div class="brand"><div class="brand-icon">✦</div><div><h1 data-i18n="siteTitle">Marriage Biodata & Shop Invoice Maker</h1><p data-i18n="tagline">100% Free Online Tools | Create • Preview • Print</p></div></div>
+  <div class="language-wrap"><label for="language" data-i18n="languageLabel">Language</label><select id="language" aria-label="Choose language"><option value="en">English</option><option value="hi">हिंदी</option><option value="hing">Hinglish</option></select></div>
+ </div>
+</header>
+<main class="container">
+ <section class="hero"><div><h2 data-i18n="heroTitle">Beautiful documents, made simple.</h2><p data-i18n="heroText">Create a marriage biodata or a professional shop invoice in a few easy steps. Fill in your details, preview your document and print or save it as PDF.</p></div><div class="hero-mark">✧</div></section>
+ <div class="ad-slot"><span data-i18n="adSpace">Advertisement Space</span></div>
+ <div class="tabs">
+  <button class="tab-btn active" id="tab-biodata" onclick="switchTab('biodata')" data-i18n="biodataTab">Marriage Biodata Maker</button>
+  <button class="tab-btn" id="tab-invoice" onclick="switchTab('invoice')" data-i18n="invoiceTab">Shop Bill / Invoice Maker</button>
+ </div>
+ <section id="biodata" class="panel active">
+  <div class="workspace">
+   <div class="card">
+    <h2 class="card-title"><span class="symbol">♙</span><span data-i18n="biodataDetails">Marriage Biodata Details</span></h2>
+    <label for="name" data-i18n="fullName">Full Name</label><input id="name" data-placeholder="namePlaceholder" placeholder="Enter full name" oninput="updateBiodata()">
+    <label for="dob" data-i18n="dob">Date of Birth</label><input type="date" id="dob" onchange="updateBiodata()">
+    <label for="height" data-i18n="height">Height</label><input id="height" data-placeholder="heightPlaceholder" placeholder="Example: 5 ft 6 in" oninput="updateBiodata()">
+    <label for="education" data-i18n="education">Education</label><input id="education" data-placeholder="educationPlaceholder" placeholder="Enter education" oninput="updateBiodata()">
+    <label for="job" data-i18n="job">Job / Income</label><input id="job" data-placeholder="jobPlaceholder" placeholder="Enter job and income" oninput="updateBiodata()">
+    <label for="father" data-i18n="father">Father's Name</label><input id="father" data-placeholder="fatherPlaceholder" placeholder="Father's name" oninput="updateBiodata()">
+    <label for="mother" data-i18n="mother">Mother's Name</label><input id="mother" data-placeholder="motherPlaceholder" placeholder="Mother's name" oninput="updateBiodata()">
+    <label for="contact" data-i18n="contact">Contact Number</label><input type="tel" id="contact" data-placeholder="contactPlaceholder" placeholder="Mobile number" oninput="updateBiodata()">
+    <label for="address" data-i18n="address">Address</label><textarea id="address" data-placeholder="addressPlaceholder" placeholder="Enter full address" oninput="updateBiodata()"></textarea>
+    <label for="photo" data-i18n="uploadPhoto">Upload Profile Photo</label><input type="file" id="photo" accept="image/*" onchange="uploadPhoto(event)">
+    <button class="btn btn-primary full-btn" onclick="printDocument('biodata')" data-i18n="downloadPrint">Download as PDF / Print</button>
+   </div>
+   <div class="card">
+    <div class="preview-heading"><h2 data-i18n="livePreview">Live Preview</h2><span class="live" data-i18n="live">● LIVE</span></div>
+    <div id="biodata-preview" class="biodata-paper">
+     <h2 data-i18n="biodataHeading">MARRIAGE BIODATA</h2><p class="subtitle" data-i18n="personalFamily">✦ Personal & Family Details ✦</p>
+     <div class="photo-area"><img id="preview-photo" alt="Profile Photo"></div>
+     <div class="info-row"><strong data-i18n="fullName">Full Name</strong><span id="p-name">Your Name</span></div>
+     <div class="info-row"><strong data-i18n="dob">Date of Birth</strong><span id="p-dob">Not provided</span></div>
+     <div class="info-row"><strong data-i18n="height">Height</strong><span id="p-height">Not provided</span></div>
+     <div class="info-row"><strong data-i18n="education">Education</strong><span id="p-education">Not provided</span></div>
+     <div class="info-row"><strong data-i18n="job">Job / Income</strong><span id="p-job">Not provided</span></div>
+     <div class="preview-section"><h3 data-i18n="familyDetails">Family Details</h3>
+      <div class="info-row"><strong data-i18n="father">Father's Name</strong><span id="p-father">Not provided</span></div>
+      <div class="info-row"><strong data-i18n="mother">Mother's Name</strong><span id="p-mother">Not provided</span></div>
+     </div>
+     <div class="preview-section"><h3 data-i18n="contactDetails">Contact Details</h3>
+      <div class="info-row"><strong data-i18n="contact">Contact Number</strong><span id="p-contact">Not provided</span></div>
+      <div class="info-row"><strong data-i18n="address">Address</strong><span id="p-address">Not provided</span></div>
+     </div>
+    </div>
+    <button class="btn btn-gold full-btn" onclick="printDocument('biodata')" data-i18n="printBiodata">Print Biodata</button>
+   </div>
+  </div>
+ </section>
+ <section id="invoice" class="panel">
+  <div class="workspace">
+   <div class="card">
+    <h2 class="card-title"><span class="symbol">▤</span><span data-i18n="invoiceDetails">Shop Invoice Details</span></h2>
+    <label for="shop" data-i18n="shopName">Shop Name</label><input id="shop" data-placeholder="shopPlaceholder" placeholder="Enter shop name" oninput="updateInvoice()">
+    <label for="customer" data-i18n="customerName">Customer Name</label><input id="customer" data-placeholder="customerPlaceholder" placeholder="Enter customer name" oninput="updateInvoice()">
+    <hr class="divider"><h3 data-i18n="addProducts">Add Products</h3>
+    <div class="item-row">
+     <div><label for="itemName" data-i18n="itemName">Item Name</label><input id="itemName" data-placeholder="itemPlaceholder" placeholder="Product name"></div>
+     <div><label for="quantity" data-i18n="quantity">Quantity</label><input id="quantity" type="number" min="1" value="1"></div>
+     <div><label for="price" data-i18n="price">Price (₹)</label><input id="price" type="number" min="0" step="0.01" data-placeholder="pricePlaceholder" placeholder="Price"></div>
+    </div>
+    <button class="btn btn-gold full-btn" onclick="addItem()" data-i18n="addItem">+ Add Item</button>
+    <button class="btn btn-primary full-btn" onclick="printDocument('invoice')" data-i18n="downloadPrint">Download as PDF / Print</button>
+   </div>
+   <div class="card">
+    <div class="preview-heading"><h2 data-i18n="invoicePreview">Invoice Live Preview</h2><span class="live" data-i18n="live">● LIVE</span></div>
+    <div id="invoice-preview" class="invoice-paper">
+     <div class="invoice-header"><h2 id="p-shop">YOUR SHOP NAME</h2><p data-i18n="invoiceHeading">SHOP BILL / INVOICE</p></div>
+     <div class="customer-details"><strong data-i18n="customer">Customer:</strong> <span id="p-customer">Customer Name</span><br><strong data-i18n="date">Date:</strong> <span id="invoice-date"></span></div>
+     <table><thead><tr><th data-i18n="itemName">Item</th><th data-i18n="quantityShort">Qty</th><th data-i18n="price">Price</th><th data-i18n="amount">Amount</th></tr></thead><tbody id="invoice-items"><tr><td colspan="4" data-i18n="noItems">No items added yet</td></tr></tbody></table>
+     <div class="total-box"><span data-i18n="total">Total:</span> <span id="total">₹0.00</span></div>
+     <div class="invoice-note" data-i18n="thankYou">Thank You! Visit Again.</div>
+    </div>
+    <button class="btn btn-gold full-btn" onclick="printDocument('invoice')" data-i18n="printInvoice">Print Invoice</button>
+   </div>
+  </div>
+ </section>
+ <div class="ad-slot"><span data-i18n="adSpace">Advertisement Space</span></div>
+</main>
+<footer data-i18n="footer">Free Marriage Biodata & Invoice Maker | Made with HTML, CSS & JavaScript</footer>
+<script>
+const translations={
+en:{
+siteTitle:"Marriage Biodata & Shop Invoice Maker",tagline:"100% Free Online Tools | Create • Preview • Print",languageLabel:"Language",heroTitle:"Beautiful documents, made simple.",heroText:"Create a marriage biodata or a professional shop invoice in a few easy steps. Fill in your details, preview your document and print or save it as PDF.",adSpace:"Advertisement Space",biodataTab:"Marriage Biodata Maker",invoiceTab:"Shop Bill / Invoice Maker",biodataDetails:"Marriage Biodata Details",fullName:"Full Name",dob:"Date of Birth",height:"Height",education:"Education",job:"Job / Income",father:"Father's Name",mother:"Mother's Name",contact:"Contact Number",address:"Address",uploadPhoto:"Upload Profile Photo",downloadPrint:"Download as PDF / Print",livePreview:"Live Preview",live:"● LIVE",biodataHeading:"MARRIAGE BIODATA",personalFamily:"✦ Personal & Family Details ✦",familyDetails:"Family Details",contactDetails:"Contact Details",printBiodata:"Print Biodata",invoiceDetails:"Shop Invoice Details",shopName:"Shop Name",customerName:"Customer Name",addProducts:"Add Products",itemName:"Item Name",quantity:"Quantity",price:"Price (₹)",addItem:"+ Add Item",invoicePreview:"Invoice Live Preview",invoiceHeading:"SHOP BILL / INVOICE",customer:"Customer:",date:"Date:",quantityShort:"Qty",amount:"Amount",noItems:"No items added yet",total:"Total:",thankYou:"Thank You! Visit Again.",printInvoice:"Print Invoice",footer:"Free Marriage Biodata & Invoice Maker | Made with HTML, CSS & JavaScript",namePlaceholder:"Enter full name",heightPlaceholder:"Example: 5 ft 6 in",educationPlaceholder:"Enter education",jobPlaceholder:"Enter job and income",fatherPlaceholder:"Father's name",motherPlaceholder:"Mother's name",contactPlaceholder:"Mobile number",addressPlaceholder:"Enter full address",shopPlaceholder:"Enter shop name",customerPlaceholder:"Enter customer name",itemPlaceholder:"Product name",pricePlaceholder:"Price",yourName:"Your Name",notProvided:"Not provided",shopDefault:"YOUR SHOP NAME",customerDefault:"Customer Name",invalidItem:"Please enter a valid item name, quantity and price.",invalidPhoto:"Please select a valid image.",remove:"Remove"
+},
+hi:{
+siteTitle:"शादी का बायोडाटा और दुकान बिल मेकर",tagline:"100% मुफ्त ऑनलाइन टूल | बनाएं • देखें • प्रिंट करें",languageLabel:"भाषा",heroTitle:"ज़रूरी दस्तावेज़ बनाना अब आसान।",heroText:"कुछ आसान चरणों में शादी का बायोडाटा या दुकान का बिल बनाएं। जानकारी भरें, प्रीव्यू देखें और PDF में सेव या प्रिंट करें।",adSpace:"विज्ञापन स्थान",biodataTab:"शादी का बायोडाटा",invoiceTab:"दुकान का बिल / इनवॉइस",biodataDetails:"बायोडाटा की जानकारी",fullName:"पूरा नाम",dob:"जन्म तिथि",height:"लंबाई",education:"शिक्षा",job:"नौकरी / आय",father:"पिता का नाम",mother:"माता का नाम",contact:"मोबाइल नंबर",address:"पता",uploadPhoto:"फोटो अपलोड करें",downloadPrint:"PDF डाउनलोड करें / प्रिंट करें",livePreview:"लाइव प्रीव्यू",live:"● लाइव",biodataHeading:"शादी का बायोडाटा",personalFamily:"✦ व्यक्तिगत और पारिवारिक जानकारी ✦",familyDetails:"पारिवारिक जानकारी",contactDetails:"संपर्क जानकारी",printBiodata:"बायोडाटा प्रिंट करें",invoiceDetails:"दुकान के बिल की जानकारी",shopName:"दुकान का नाम",customerName:"ग्राहक का नाम",addProducts:"सामान जोड़ें",itemName:"सामान का नाम",quantity:"मात्रा",price:"कीमत (₹)",addItem:"+ सामान जोड़ें",invoicePreview:"बिल का लाइव प्रीव्यू",invoiceHeading:"दुकान का बिल / इनवॉइस",customer:"ग्राहक:",date:"तारीख:",quantityShort:"मात्रा",amount:"रकम",noItems:"अभी कोई सामान नहीं जोड़ा गया",total:"कुल:",thankYou:"धन्यवाद! फिर आइए।",printInvoice:"बिल प्रिंट करें",footer:"मुफ्त बायोडाटा और बिल मेकर | HTML, CSS और JavaScript से बनाया गया",namePlaceholder:"पूरा नाम लिखें",heightPlaceholder:"उदाहरण: 5 फीट 6 इंच",educationPlaceholder:"शिक्षा लिखें",jobPlaceholder:"नौकरी और आय लिखें",fatherPlaceholder:"पिता का नाम लिखें",motherPlaceholder:"माता का नाम लिखें",contactPlaceholder:"मोबाइल नंबर लिखें",addressPlaceholder:"पूरा पता लिखें",shopPlaceholder:"दुकान का नाम लिखें",customerPlaceholder:"ग्राहक का नाम लिखें",itemPlaceholder:"सामान का नाम",pricePlaceholder:"कीमत",yourName:"आपका नाम",notProvided:"जानकारी नहीं दी गई",shopDefault:"आपकी दुकान का नाम",customerDefault:"ग्राहक का नाम",invalidItem:"कृपया सामान का सही नाम, मात्रा और कीमत भरें।",invalidPhoto:"कृपया सही फोटो चुनें।",remove:"हटाएं"
+},
+hing:{
+siteTitle:"Marriage Biodata & Shop Invoice Maker",tagline:"100% Free Online Tools | Banayein • Preview • Print",languageLabel:"Bhasha",heroTitle:"Achhe documents banana ab aasan.",heroText:"Kuch aasan steps mein marriage biodata ya shop invoice banayein. Details bharein, preview dekhein aur PDF save ya print karein.",adSpace:"Advertisement Space",biodataTab:"Marriage Biodata Banayein",invoiceTab:"Shop Bill / Invoice Banayein",biodataDetails:"Biodata ki Details",fullName:"Poora Naam",dob:"Janam Tareekh",height:"Lambai",education:"Shiksha",job:"Naukri / Aamdani",father:"Pita ka Naam",mother:"Mata ka Naam",contact:"Mobile Number",address:"Pata",uploadPhoto:"Profile Photo Upload Karein",downloadPrint:"PDF Download / Print Karein",livePreview:"Live Preview",live:"● LIVE",biodataHeading:"MARRIAGE BIODATA",personalFamily:"✦ Personal aur Family Details ✦",familyDetails:"Family Details",contactDetails:"Contact Details",printBiodata:"Biodata Print Karein",invoiceDetails:"Shop Invoice ki Details",shopName:"Dukaan ka Naam",customerName:"Customer ka Naam",addProducts:"Products Add Karein",itemName:"Item ka Naam",quantity:"Quantity",price:"Price (₹)",addItem:"+ Item Add Karein",invoicePreview:"Invoice Live Preview",invoiceHeading:"SHOP BILL / INVOICE",customer:"Customer:",date:"Date:",quantityShort:"Qty",amount:"Amount",noItems:"Abhi koi item add nahi hua",total:"Total:",thankYou:"Shukriya! Phir Aaiye.",printInvoice:"Invoice Print Karein",footer:"Free Biodata aur Invoice Maker | HTML, CSS aur JavaScript se bana hai",namePlaceholder:"Poora naam likhein",heightPlaceholder:"Example: 5 ft 6 in",educationPlaceholder:"Education likhein",jobPlaceholder:"Naukri aur income likhein",fatherPlaceholder:"Pita ka naam likhein",motherPlaceholder:"Mata ka naam likhein",contactPlaceholder:"Mobile number likhein",addressPlaceholder:"Poora pata likhein",shopPlaceholder:"Dukaan ka naam likhein",customerPlaceholder:"Customer ka naam likhein",itemPlaceholder:"Product ka naam",pricePlaceholder:"Price",yourName:"Aapka Naam",notProvided:"Details nahi di gayi",shopDefault:"YOUR SHOP NAME",customerDefault:"Customer Name",invalidItem:"Sahi item name, quantity aur price bharein.",invalidPhoto:"Kripya sahi image select karein.",remove:"Remove"
+}
+};
+let currentLang="en";
+function t(key){return translations[currentLang][key]||translations.en[key]||key}
+function applyLanguage(lang){
+ currentLang=translations[lang]?lang:"en";
+ document.documentElement.lang=currentLang==="hi"?"hi":"en";
+ document.body.classList.toggle("lang-hi",currentLang==="hi");
+ document.querySelectorAll("[data-i18n]").forEach(el=>{const key=el.dataset.i18n;el.textContent=t(key)});
+ document.querySelectorAll("[data-placeholder]").forEach(el=>{el.placeholder=t(el.dataset.placeholder)});
+ document.getElementById("p-name").textContent=document.getElementById("name").value.trim()||t("yourName");
+ document.getElementById("p-shop").textContent=document.getElementById("shop").value.trim()||t("shopDefault");
+ document.getElementById("p-customer").textContent=document.getElementById("customer").value.trim()||t("customerDefault");
+ updateBiodata();updateInvoice();renderInvoice();
+ try{localStorage.setItem("biodataInvoiceLanguage",currentLang)}catch(e){}
+}
+document.getElementById("language").addEventListener("change",e=>applyLanguage(e.target.value));
+function switchTab(tab){
+ document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));
+ document.querySelectorAll(".tab-btn").forEach(b=>b.classList.remove("active"));
+ document.getElementById(tab).classList.add("active");
+ document.getElementById("tab-"+tab).classList.add("active");
+}
+const biodataFields=["name","dob","height","education","job","father","mother","contact","address"];
+function updateBiodata(){
+ biodataFields.forEach(field=>{
+  let value=document.getElementById(field).value.trim();
+  if(field==="dob"&&value){const [y,m,d]=value.split("-");value=`${d}-${m}-${y}`;}
+  document.getElementById("p-"+field).textContent=value||(field==="name"?t("yourName"):t("notProvided"));
+ });
+}
+function uploadPhoto(event){
+ const file=event.target.files[0];if(!file)return;
+ if(!file.type.startsWith("image/")){alert(t("invalidPhoto"));event.target.value="";return;}
+ const reader=new FileReader();
+ reader.onload=e=>{const img=document.getElementById("preview-photo");img.src=e.target.result;img.style.display="inline-block";};
+ reader.readAsDataURL(file);
+}
+let items=[];
+function updateInvoice(){
+ const shop=document.getElementById("shop").value.trim();
+ const customer=document.getElementById("customer").value.trim();
+ document.getElementById("p-shop").textContent=shop||t("shopDefault");
+ document.getElementById("p-customer").textContent=customer||t("customerDefault");
+}
+function addItem(){
+ const name=document.getElementById("itemName").value.trim();
+ const qty=Number(document.getElementById("quantity").value);
+ const priceText=document.getElementById("price").value;
+ const price=Number(priceText);
+ if(!name||!Number.isInteger(qty)||qty<=0||priceText===""||!Number.isFinite(price)||price<0){alert(t("invalidItem"));return;}
+ items.push({name,qty,price});
+ document.getElementById("itemName").value="";
+ document.getElementById("quantity").value=1;
+ document.getElementById("price").value="";
+ renderInvoice();
+}
+function renderInvoice(){
+ const tbody=document.getElementById("invoice-items");tbody.innerHTML="";
+ let total=0;
+ if(items.length===0){const tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=4;td.textContent=t("noItems");tr.appendChild(td);tbody.appendChild(tr);}
+ items.forEach((item,index)=>{
+  const amount=item.qty*item.price;total+=amount;
+  const tr=document.createElement("tr");
+  [item.name,item.qty,"₹"+item.price.toFixed(2),"₹"+amount.toFixed(2)].forEach(value=>{const td=document.createElement("td");td.textContent=value;tr.appendChild(td);});
+  const actionRow=document.createElement("tr");const actionCell=document.createElement("td");actionCell.colSpan=4;actionCell.style.textAlign="right";
+  const remove=document.createElement("button");remove.className="remove-btn";remove.textContent=t("remove");remove.type="button";remove.onclick=()=>removeItem(index);
+  actionCell.appendChild(remove);actionRow.appendChild(actionCell);tbody.appendChild(tr);tbody.appendChild(actionRow);
+ });
+ document.getElementById("total").textContent="₹"+total.toFixed(2);
+}
+function removeItem(index){items.splice(index,1);renderInvoice();}
+function printDocument(type){
+ document.body.classList.remove("print-biodata","print-invoice");
+ document.body.classList.add("print-"+type);
+ window.print();
+}
+window.addEventListener("afterprint",()=>document.body.classList.remove("print-biodata","print-invoice"));
+document.getElementById("invoice-date").textContent=new Intl.DateTimeFormat(currentLang==="hi"?"hi-IN":"en-IN").format(new Date());
+let savedLanguage="en";try{savedLanguage=localStorage.getItem("biodataInvoiceLanguage")||"en"}catch(e){}
+document.getElementById("language").value=savedLanguage;
+document.getElementById("invoice-date").textContent=new Intl.DateTimeFormat(savedLanguage==="hi"?"hi-IN":"en-IN").format(new Date());
+applyLanguage(savedLanguage);
+</script>
+</body>
+</html>
