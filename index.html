@@ -27,7 +27,7 @@ label{display:block;font-weight:700;font-size:13px;margin:12px 0 6px;color:#3444
 .hidden{display:none!important}.due-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:15px 0}.metric{background:#f2f6fc;padding:13px;border-radius:12px}.metric b{display:block;color:var(--blue);font-size:19px}.metric span{font-size:12px;color:var(--muted)}
 footer{text-align:center;padding:22px;color:#78869a;font-size:12px}
 @media(max-width:800px){.workspace{grid-template-columns:1fr}}@media(max-width:480px){.container{width:94%}.card,.hero{padding:16px}.due-summary{grid-template-columns:1fr}.tab-btn{flex:1}}
-@media print{body *{visibility:hidden!important}#print-area,#print-area *{visibility:visible!important}#print-area{position:absolute;top:0;left:0;width:100%;box-shadow:none}}
+@media print{body *{visibility:hidden!important}#print-area,#print-area *{visibility:visible!important}#print-area{position:absolute;top:0;left:0;width:100%;box-shadow:none}#print-area .no-print{display:none!important}}
 </style>
 </head>
 <body>
@@ -37,7 +37,7 @@ footer{text-align:center;padding:22px;color:#78869a;font-size:12px}
 </div></header>
 
 <main class="container">
-<section class="hero"><h2>Useful digital tools, made simple.</h2><p class="muted">Create marriage biodata, shop invoices and manage customer dues securely.</p></section>
+<section class="hero"><h2>Useful digital tools, made simple.</h2><p class="muted">One login for shop, family and student tools.</p></section>
 
 <section id="auth-card" class="card auth-wrap">
  <h2 style="color:var(--blue)">Shopkeeper Account</h2>
@@ -53,17 +53,23 @@ footer{text-align:center;padding:22px;color:#78869a;font-size:12px}
   <label for="login-password">Password</label><input id="login-password" type="password" autocomplete="current-password" placeholder="Your password">
   <button class="btn btn-primary full" onclick="signIn()">Login</button>
  </div>
- <div id="auth-message" class="status" aria-live="polite">Login is needed only for the private Due Manager. Biodata and Invoice tools can be used without login.</div>
+ <div id="auth-message" class="status" aria-live="polite">Create an account or log in to unlock every tool.</div>
 </section>
 
 <section id="account-bar" class="card hidden">
  <div class="row" style="align-items:center"><div><b id="user-email"></b><p class="muted">Signed in to your private shop account.</p></div><button class="btn btn-red" onclick="signOut()">Logout</button></div>
 </section>
 
+<div id="tools-area" class="hidden">
 <div class="tabs">
  <button class="tab-btn active" id="tab-biodata" onclick="switchTab('biodata')">Marriage Biodata</button>
  <button class="tab-btn" id="tab-invoice" onclick="switchTab('invoice')">Shop Invoice</button>
  <button class="tab-btn" id="tab-due" onclick="switchTab('due')">Shop Due Manager</button>
+ <button class="tab-btn" id="tab-daily" onclick="switchTab('daily')">Daily Sales & Expenses</button>
+ <button class="tab-btn" id="tab-marksheet" onclick="switchTab('marksheet')">Student Marksheet</button>
+ <button class="tab-btn" id="tab-fee" onclick="switchTab('fee')">Fee Receipt</button>
+ <button class="tab-btn" id="tab-report" onclick="switchTab('report')">Student Report Card</button>
+ <button class="tab-btn" id="tab-ai" onclick="switchTab('ai')">MD AI Assistant</button>
 </div>
 
 <section id="biodata" class="panel active">
@@ -105,7 +111,7 @@ footer{text-align:center;padding:22px;color:#78869a;font-size:12px}
    <label>Customer Name</label><input id="customer" placeholder="Enter customer name" oninput="updateInvoice()">
    <div class="row"><div><label>Item Name</label><input id="itemName" placeholder="Product name"></div><div><label>Quantity</label><input id="quantity" type="number" min="1" value="1"></div><div><label>Price (₹)</label><input id="price" type="number" min="0" step="0.01" placeholder="Price"></div></div>
    <button class="btn btn-gold full" onclick="addItem()">+ Add Item</button>
-   <button class="btn btn-primary full" onclick="printArea('invoice-paper')">Print / Save as PDF</button>
+   <button class="btn btn-primary full" onclick="printArea('invoice-paper')">Print / Save as PDF</button><label>Customer WhatsApp Number (with country code)</label><input id="whatsapp-number" type="tel" placeholder="e.g. 919876543210"><button class="btn btn-green full" onclick="shareInvoiceWhatsApp()">Share Bill on WhatsApp</button><p class="muted">WhatsApp opens with the bill text ready. Check it and tap Send. PDF can be attached separately after saving it.</p>
   </div>
   <div class="card"><div id="invoice-paper" class="invoice">
    <h2 id="p-shop">YOUR SHOP NAME</h2><p style="text-align:center">SHOP BILL / INVOICE</p>
@@ -117,8 +123,7 @@ footer{text-align:center;padding:22px;color:#78869a;font-size:12px}
 </section>
 
 <section id="due" class="panel">
- <div id="due-locked" class="card"><h2 style="color:var(--blue)">Shop Due Manager</h2><p class="muted">Please sign up or log in above. Your customer records are private to your account.</p><button class="btn btn-primary" onclick="document.getElementById('auth-card').scrollIntoView({behavior:'smooth'})">Go to Login / Signup</button></div>
- <div id="due-content" class="hidden">
+ <div id="due-content">
   <div class="card">
    <h2 style="color:var(--blue)">Add Customer Due</h2>
    <p class="muted">Enter the total amount owed and the amount already paid.</p>
@@ -138,8 +143,31 @@ footer{text-align:center;padding:22px;color:#78869a;font-size:12px}
   </div>
  </div>
 </section>
+
+<section id="daily" class="panel">
+ <div class="card"><h2 style="color:var(--blue)">Daily Sales & Expense Manager</h2><p class="muted">Add sales and expenses. Your records are saved to your signed-in shop account.</p>
+  <div class="workspace">
+   <div><label>Date</label><input id="tx-date" type="date"><label>Type</label><select id="tx-type"><option value="sale">Sale / Income</option><option value="expense">Expense</option></select><label>Category</label><input id="tx-category" placeholder="e.g. Grocery sale, Rent, Electricity"><label>Description (optional)</label><input id="tx-description" placeholder="Short details"><label>Amount (₹)</label><input id="tx-amount" type="number" min="0.01" step="0.01" placeholder="Amount"><button class="btn btn-primary full" onclick="addTransaction()">Save Transaction</button><div id="tx-message" class="status" aria-live="polite">Only your account can access its records.</div></div>
+   <div><div class="due-summary"><div class="metric"><span>Total Sales</span><b id="tx-sales">₹0.00</b></div><div class="metric"><span>Total Expenses</span><b id="tx-expenses">₹0.00</b></div><div class="metric"><span>Net Result</span><b id="tx-net">₹0.00</b></div></div><button class="btn btn-gold" onclick="loadTransactions()">Refresh History</button></div>
+  </div>
+ </div>
+ <div class="card"><h3>Transaction History</h3><div style="overflow-x:auto"><table><thead><tr><th>Date</th><th>Type</th><th>Category</th><th>Description</th><th>Amount</th><th>Delete</th></tr></thead><tbody id="tx-list"><tr><td colspan="6">Loading...</td></tr></tbody></table></div></div>
+</section>
+
+<section id="marksheet" class="panel"><div class="workspace"><div class="card"><h2 style="color:var(--blue)">Student Marksheet Maker</h2>
+ <label>School Name</label><input id="ms-school" placeholder="School name"><label>Student Name</label><input id="ms-name" placeholder="Student full name"><div class="row"><div><label>Class</label><input id="ms-class" placeholder="Class"></div><div><label>Roll Number</label><input id="ms-roll" placeholder="Roll no."></div></div><label>Exam / Session</label><input id="ms-exam" placeholder="Annual Examination 2026"><label>Subjects and Marks (one per line: Subject, Obtained, Maximum)</label><textarea id="ms-data" rows="6" placeholder="English, 78, 100&#10;Mathematics, 85, 100&#10;Science, 82, 100"></textarea><button class="btn btn-primary full" onclick="makeMarksheet()">Create Marksheet</button><button class="btn btn-gold full" onclick="printArea('marksheet-paper')">Print / Save as PDF</button><div id="ms-message" class="status">Enter marks in the format shown above.</div></div>
+ <div class="card"><div id="marksheet-paper" class="invoice"><h2 id="ms-p-school">SCHOOL NAME</h2><h3 style="text-align:center">STUDENT MARKSHEET</h3><p id="ms-p-info">Student details will appear here.</p><p id="ms-p-exam"></p><table><thead><tr><th>Subject</th><th>Obtained</th><th>Maximum</th></tr></thead><tbody id="ms-p-rows"><tr><td colspan="3">No marks entered.</td></tr></tbody></table><div class="total" id="ms-p-total">Total: —</div><p id="ms-p-result" style="text-align:center;font-weight:800"></p></div></div></div></section>
+
+<section id="fee" class="panel"><div class="workspace"><div class="card"><h2 style="color:var(--blue)">School Fee Receipt Maker</h2><label>School Name</label><input id="fee-school" placeholder="School name"><label>Student Name</label><input id="fee-student" placeholder="Student name"><div class="row"><div><label>Class</label><input id="fee-class" placeholder="Class"></div><div><label>Receipt Number</label><input id="fee-no" placeholder="Receipt no."></div></div><label>Fee For</label><input id="fee-for" placeholder="e.g. December 2026"><label>Total Fee (₹)</label><input id="fee-total" type="number" min="0" step="0.01"><label>Amount Paid (₹)</label><input id="fee-paid" type="number" min="0" step="0.01"><label>Payment Mode</label><select id="fee-mode"><option>Cash</option><option>UPI</option><option>Bank Transfer</option><option>Other</option></select><button class="btn btn-primary full" onclick="makeFeeReceipt()">Create Receipt</button><button class="btn btn-gold full" onclick="printArea('fee-paper')">Print / Save as PDF</button><div id="fee-message" class="status">Check all details before printing.</div></div>
+ <div class="card"><div id="fee-paper" class="invoice"><h2 id="fee-p-school">SCHOOL NAME</h2><h3 style="text-align:center">FEE PAYMENT RECEIPT</h3><div class="info"><b>Receipt No.</b><span id="fee-p-no">—</span></div><div class="info"><b>Student</b><span id="fee-p-student">—</span></div><div class="info"><b>Class</b><span id="fee-p-class">—</span></div><div class="info"><b>Fee For</b><span id="fee-p-for">—</span></div><div class="info"><b>Total Fee</b><span id="fee-p-total">₹0.00</span></div><div class="info"><b>Paid</b><span id="fee-p-paid">₹0.00</span></div><div class="info"><b>Balance</b><span id="fee-p-balance">₹0.00</span></div><div class="info"><b>Payment Mode</b><span id="fee-p-mode">Cash</span></div><p style="text-align:center;margin-top:28px">Thank you.</p></div></div></div></section>
+
+<section id="report" class="panel"><div class="workspace"><div class="card"><h2 style="color:var(--blue)">Student Report Card</h2><label>School Name</label><input id="rp-school" placeholder="School name"><label>Student Name</label><input id="rp-name" placeholder="Student name"><div class="row"><div><label>Class</label><input id="rp-class" placeholder="Class"></div><div><label>Roll Number</label><input id="rp-roll" placeholder="Roll no."></div></div><label>Term / Session</label><input id="rp-term" placeholder="Term 1 / 2026-27"><label>Subject-wise grade / remarks</label><textarea id="rp-subjects" rows="5" placeholder="English — A — Good progress&#10;Maths — B — Practice regularly"></textarea><label>Attendance</label><input id="rp-attendance" placeholder="e.g. 92%"><label>Teacher Remarks</label><textarea id="rp-remarks" placeholder="Teacher's remarks"></textarea><button class="btn btn-primary full" onclick="makeReportCard()">Create Report Card</button><button class="btn btn-gold full" onclick="printArea('report-paper')">Print / Save as PDF</button></div>
+ <div class="card"><div id="report-paper" class="invoice"><h2 id="rp-p-school">SCHOOL NAME</h2><h3 style="text-align:center">STUDENT REPORT CARD</h3><p id="rp-p-info">Student details</p><p id="rp-p-term"></p><div id="rp-p-subjects" style="white-space:pre-line;border:1px solid #ddd;padding:12px">Subject results appear here.</div><p class="info"><b>Attendance</b><span id="rp-p-attendance">—</span></p><p style="margin-top:18px"><b>Teacher Remarks:</b> <span id="rp-p-remarks">—</span></p></div></div></div></section>
+
+<section id="ai" class="panel"><div class="card"><h2 style="color:var(--blue)">MD AI Assistant</h2><p class="muted">AI chat, image understanding and poster generation are planned for this assistant. The secure AI service is not connected yet, so this panel will not pretend to generate AI answers.</p><div class="status">Backend connection required. Never paste an AI API secret into this website's HTML or JavaScript.</div><label>Your question / task</label><textarea id="ai-question" placeholder="Describe what you need help with..."></textarea><button class="btn btn-primary full" disabled>AI Assistant — Coming Soon</button></div></section>
+</div>
 </main>
-<footer>MD Arshad Digital Tools | Marriage Biodata • Shop Invoice • Shop Due Manager</footer>
+<footer>MD Arshad Digital Tools | Shop Tools • Student Tools • AI Assistant</footer>
 
 <!-- Supabase public browser library. The publishable key below is intended for frontend use. -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -163,11 +191,13 @@ function showAuth(which){
  document.getElementById("login-tab").classList.toggle("active",!signup);
 }
 function switchTab(tab){
+ if(!currentUser){showMessage("auth-message","Please log in to use the tools.","error");document.getElementById("auth-card").scrollIntoView({behavior:"smooth"});return;}
  document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));
  document.querySelectorAll(".tab-btn[id^='tab-']").forEach(b=>b.classList.remove("active"));
  document.getElementById(tab).classList.add("active");
  document.getElementById("tab-"+tab).classList.add("active");
  if(tab==="due" && currentUser) loadCustomers();
+ if(tab==="daily" && currentUser) loadTransactions();
 }
 async function signUp(){
  const email=document.getElementById("signup-email").value.trim();
@@ -202,9 +232,8 @@ async function handleSession(session){
 function updateAuthUI(){
  const logged=!!currentUser;
  document.getElementById("auth-card").classList.toggle("hidden",logged);
+ document.getElementById("tools-area").classList.toggle("hidden",!logged);
  document.getElementById("account-bar").classList.toggle("hidden",!logged);
- document.getElementById("due-locked").classList.toggle("hidden",logged);
- document.getElementById("due-content").classList.toggle("hidden",!logged);
  document.getElementById("user-email").textContent=logged?currentUser.email:"";
  if(logged)loadCustomers();
 }
@@ -262,6 +291,7 @@ function renderInvoice(){
 }
 document.getElementById("invoice-date").textContent=new Intl.DateTimeFormat("en-IN").format(new Date());
 renderInvoice();
+document.getElementById("tx-date").value=new Date().toISOString().slice(0,10);
 
 /* SHOP DUE MANAGER */
 const money=n=>"₹"+Number(n||0).toFixed(2);
@@ -322,6 +352,59 @@ async function deleteCustomer(id){
  showMessage("due-message","Customer record deleted.","success");await loadCustomers();
 }
 
+/* WHATSAPP BILL SHARING */
+function shareInvoiceWhatsApp(){
+ if(!currentUser){alert("Please log in first.");return;}
+ if(!items.length){alert("Add at least one item before sharing the bill.");return;}
+ const raw=document.getElementById("whatsapp-number").value.replace(/\D/g,"");
+ if(raw.length<10||raw.length>15){alert("Enter a valid phone number with country code, e.g. 919876543210.");return;}
+ const total=items.reduce((sum,item)=>sum+item.qty*item.price,0);
+ const lines=["*"+(document.getElementById("shop").value.trim()||"Shop Bill")+"*","Customer: "+(document.getElementById("customer").value.trim()||"Customer"),"Date: "+new Date().toLocaleDateString("en-IN"),"--------------------",...items.map(x=>`${x.name} | ${x.qty} x ₹${x.price.toFixed(2)} = ₹${(x.qty*x.price).toFixed(2)}`),"--------------------","*Total: ₹"+total.toFixed(2)+"*","Thank you!"].join("\n");
+ window.open("https://wa.me/"+raw+"?text="+encodeURIComponent(lines),"_blank","noopener");
+}
+
+/* DAILY SALES AND EXPENSES — requires the daily_transactions table and owner RLS policy. */
+async function addTransaction(){
+ if(!currentUser)return;
+ const transaction_date=document.getElementById("tx-date").value||new Date().toISOString().slice(0,10);
+ const transaction_type=document.getElementById("tx-type").value;
+ const category=document.getElementById("tx-category").value.trim();
+ const description=document.getElementById("tx-description").value.trim();
+ const amount=Number(document.getElementById("tx-amount").value);
+ if(!category||!Number.isFinite(amount)||amount<=0){showMessage("tx-message","Enter a category and an amount greater than zero.","error");return;}
+ showMessage("tx-message","Saving transaction...");
+ const {error}=await supabaseClient.from("daily_transactions").insert({shopkeeper_id:currentUser.id,transaction_date,transaction_type,category,description,amount});
+ if(error){showMessage("tx-message","Could not save: "+error.message,"error");return;}
+ document.getElementById("tx-category").value="";document.getElementById("tx-description").value="";document.getElementById("tx-amount").value="";
+ showMessage("tx-message","Transaction saved.","success");await loadTransactions();
+}
+async function loadTransactions(){
+ if(!currentUser)return;
+ const tbody=document.getElementById("tx-list");tbody.innerHTML="<tr><td colspan='6'>Loading...</td></tr>";
+ const {data,error}=await supabaseClient.from("daily_transactions").select("id,transaction_date,transaction_type,category,description,amount").order("transaction_date",{ascending:false}).order("created_at",{ascending:false}).limit(500);
+ if(error){tbody.innerHTML="";const tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=6;td.textContent="Could not load: "+error.message;tr.appendChild(td);tbody.appendChild(tr);return;}
+ tbody.innerHTML="";let sales=0,expenses=0;
+ if(!data.length){const tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=6;td.textContent="No transactions saved yet.";tr.appendChild(td);tbody.appendChild(tr);}
+ data.forEach(x=>{const amount=Number(x.amount);if(x.transaction_type==="sale")sales+=amount;else expenses+=amount;const tr=document.createElement("tr");[x.transaction_date,x.transaction_type==="sale"?"Sale":"Expense",x.category,x.description||"—",money(amount)].forEach(v=>{const td=document.createElement("td");td.textContent=v;tr.appendChild(td);});const td=document.createElement("td"),btn=document.createElement("button");btn.className="btn btn-red";btn.textContent="Delete";btn.onclick=()=>deleteTransaction(x.id);td.appendChild(btn);tr.appendChild(td);tbody.appendChild(tr);});
+ document.getElementById("tx-sales").textContent=money(sales);document.getElementById("tx-expenses").textContent=money(expenses);document.getElementById("tx-net").textContent=money(sales-expenses);
+}
+async function deleteTransaction(id){if(!currentUser||!confirm("Delete this transaction?"))return;const {error}=await supabaseClient.from("daily_transactions").delete().eq("id",id);if(error){showMessage("tx-message","Delete failed: "+error.message,"error");return;}showMessage("tx-message","Transaction deleted.","success");await loadTransactions();}
+
+/* STUDENT TOOLS — generate printable documents locally; no student data is uploaded. */
+function makeMarksheet(){
+ const lines=document.getElementById("ms-data").value.split(/\n/).map(x=>x.trim()).filter(Boolean);let total=0,max=0,rows=[];
+ for(const line of lines){const parts=line.split(",").map(x=>x.trim());if(parts.length!==3){showMessage("ms-message","Each line must be: Subject, Obtained Marks, Maximum Marks.","error");return;}const got=Number(parts[1]),outOf=Number(parts[2]);if(!parts[0]||!Number.isFinite(got)||!Number.isFinite(outOf)||outOf<=0||got<0||got>outOf){showMessage("ms-message","Check subject marks. Obtained marks cannot exceed maximum marks.","error");return;}total+=got;max+=outOf;rows.push([parts[0],got,outOf]);}
+ if(!rows.length){showMessage("ms-message","Add at least one subject.","error");return;}
+ document.getElementById("ms-p-school").textContent=document.getElementById("ms-school").value.trim()||"SCHOOL NAME";
+ document.getElementById("ms-p-info").textContent=`Student: ${document.getElementById("ms-name").value.trim()} | Class: ${document.getElementById("ms-class").value.trim()} | Roll: ${document.getElementById("ms-roll").value.trim()}`;
+ document.getElementById("ms-p-exam").textContent=document.getElementById("ms-exam").value.trim();const tbody=document.getElementById("ms-p-rows");tbody.innerHTML="";
+ rows.forEach(row=>{const tr=document.createElement("tr");row.forEach(v=>{const td=document.createElement("td");td.textContent=v;tr.appendChild(td);});tbody.appendChild(tr);});
+ const pct=total/max*100;document.getElementById("ms-p-total").textContent=`Total: ${total} / ${max} (${pct.toFixed(2)}%)`;document.getElementById("ms-p-result").textContent="Result: "+(rows.every(r=>r[1]>0)?"Pass":"Please review marks entered");showMessage("ms-message","Marksheet preview updated. Please verify every mark before printing.","success");
+}
+function makeFeeReceipt(){const total=Number(document.getElementById("fee-total").value),paid=Number(document.getElementById("fee-paid").value);if(!document.getElementById("fee-student").value.trim()||!Number.isFinite(total)||!Number.isFinite(paid)||total<0||paid<0||paid>total){showMessage("fee-message","Enter student name and valid fee amounts. Paid amount cannot exceed total fee.","error");return;}
+ const set=(id,val)=>document.getElementById(id).textContent=val;set("fee-p-school",document.getElementById("fee-school").value.trim()||"SCHOOL NAME");set("fee-p-no",document.getElementById("fee-no").value.trim()||"—");set("fee-p-student",document.getElementById("fee-student").value.trim());set("fee-p-class",document.getElementById("fee-class").value.trim()||"—");set("fee-p-for",document.getElementById("fee-for").value.trim()||"—");set("fee-p-total",money(total));set("fee-p-paid",money(paid));set("fee-p-balance",money(total-paid));set("fee-p-mode",document.getElementById("fee-mode").value);showMessage("fee-message","Receipt preview updated. Verify details before printing.","success");}
+function makeReportCard(){const name=document.getElementById("rp-name").value.trim();if(!name){alert("Enter the student's name.");return;}const set=(id,val)=>document.getElementById(id).textContent=val;set("rp-p-school",document.getElementById("rp-school").value.trim()||"SCHOOL NAME");set("rp-p-info",`Student: ${name} | Class: ${document.getElementById("rp-class").value.trim()} | Roll: ${document.getElementById("rp-roll").value.trim()}`);set("rp-p-term",document.getElementById("rp-term").value.trim());set("rp-p-subjects",document.getElementById("rp-subjects").value.trim()||"No subject remarks entered.");set("rp-p-attendance",document.getElementById("rp-attendance").value.trim()||"—");set("rp-p-remarks",document.getElementById("rp-remarks").value.trim()||"—");}
+
 /* LANGUAGE SELECTOR - UI labels remain readable; language choice is saved for next visit. */
 document.getElementById("language").addEventListener("change",e=>{
  try{localStorage.setItem("mdToolsLanguage",e.target.value);}catch(err){}
@@ -331,6 +414,7 @@ try{document.getElementById("language").value=localStorage.getItem("mdToolsLangu
 </script>
 </body>
 </html>
+
 
 
 
