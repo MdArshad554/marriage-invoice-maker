@@ -411,6 +411,45 @@ document.getElementById("language").addEventListener("change",e=>{
  document.documentElement.lang=e.target.value==="hi"?"hi":"en";
 });
 try{document.getElementById("language").value=localStorage.getItem("mdToolsLanguage")||"en";}catch(err){}
+/* LANGUAGE SELECTOR - UI labels remain readable; language choice is saved for next visit. */
+document.getElementById("language").addEventListener("change",e=>{
+ try{localStorage.setItem("mdToolsLanguage",e.target.value);}catch(err){}
+ document.documentElement.lang=e.target.value==="hi"?"hi":"en";
+});
+try{document.getElementById("language").value=localStorage.getItem("mdToolsLanguage")||"en";}catch(err){}
+async function sendAI() {
+  const question = document.getElementById("ai-question").value.trim();
+  const output = document.getElementById("ai-response");
+
+  if (!question) {
+    output.textContent = "Please enter your question.";
+    return;
+  }
+
+  output.textContent = "AI is thinking...";
+
+  try {
+    const { data, error } = await supabaseClient.functions.invoke("md-ai", {
+      body: { mode: "chat", prompt: question }
+    });
+
+    if (error) throw error;
+
+    output.textContent = data.reply || data.error || "No reply received.";
+  } catch (error) {
+    output.textContent = "Error: " + error.message;
+  }
+}
+
+</script>
+</body>
+</html>
+
+
+
+
+
+
 </script>
 </body>
 </html>
