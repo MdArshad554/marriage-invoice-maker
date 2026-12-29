@@ -1380,7 +1380,7 @@ $("signup-btn").addEventListener("click", async () => {
       password,
       options: { emailRedirectTo: "https://mdarshad554.github.io/marriage-invoice-maker/" }
     });
-    if (error) throw error;
+   if  (error) throw error;
     if (data.session) {
       await renderAuthState(data.session);
       showStatus("auth-status", "Account created and signed in successfully.", "success");
@@ -1393,7 +1393,28 @@ $("signup-btn").addEventListener("click", async () => {
     setAuthBusy(false);
   }
 });
+$("forgot-password-btn").addEventListener("click", async () => {
+  const email = $("auth-email").value.trim();
 
+  if (!email) {
+    showStatus("auth-status", "Pehle apna registered email likho.", "error");
+    return;
+  }
+
+  try {
+    showStatus("auth-status", "Sending reset email...");
+
+    const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
+      redirectTo: "https://mdarshad554.github.io/marriage-invoice-maker/"
+    });
+
+    if (error) throw error;
+
+    showStatus("auth-status", "Password reset email sent. Inbox aur Spam check karo.", "success");
+  } catch (error) {
+    showStatus("auth-status", error.message || "Password reset failed.", "error");
+  }
+});
 $("logout-btn").addEventListener("click", async () => {
   const button = $("logout-btn");
   button.disabled = true;
