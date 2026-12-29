@@ -354,15 +354,308 @@ body.printing #printArea{display:block!important}
       <button class="btn btn-primary" type="button" id="login-btn">Log In</button>
       <button class="btn btn-outline" type="button" id="signup-btn">Create Account</button>
     </div>
-  <div style="margin-top:12px;">
-  <button class="btn btn-outline" type="button" id="forgot-password-btn">
-    Forgot Password?
-  </button>
-</div>
-    <p id="auth-status" class="status hidden" aria-live="polite"></p>
+    <div style="margin-top:12px;">
+      <button class="btn btn-outline" type="button" id="forgot-password-btn">Forgot Password?</button>
+    </div>
+    <p id="auth-status" class="status hidden" role="status" aria-live="polite"></p>
+  </section>
+
+  <!-- PRIVATE WORKSPACE: shown only after login -->
+  <section id="workspace" class="hidden">
+    <div class="account-bar">
+      <div class="account-info">
+        <div class="avatar">MD</div>
+        <div>
+          <div class="account-email" id="account-email"></div>
+          <div class="account-note">Your private workspace is active.</div>
+        </div>
+      </div>
+      <button class="btn btn-outline" type="button" id="logout-btn">Logout</button>
+    </div>
+
+    <div class="dashboard-top">
+      <div>
+        <span class="hero-tag">✦ YOUR TOOLS</span>
+        <h2>Your Digital Workspace</h2>
+        <p class="muted">Choose a tool to get started.</p>
+      </div>
+    </div>
+
+    <div class="tools-grid" id="tools-grid">
+      <button class="tool-card" type="button" data-panel="biodata-panel">
+        <span class="tool-icon">💍</span>
+        <strong>Marriage Biodata</strong>
+        <span>Create and print biodata</span>
+      </button>
+      <button class="tool-card" type="button" data-panel="invoice-panel">
+        <span class="tool-icon">🧾</span>
+        <strong>Shop Invoice</strong>
+        <span>Create shop bills</span>
+      </button>
+      <button class="tool-card" type="button" data-panel="due-panel">
+        <span class="tool-icon">📒</span>
+        <strong>Shop Due Manager</strong>
+        <span>Manage customer dues</span>
+      </button>
+      <button class="tool-card" type="button" data-panel="daily-panel">
+        <span class="tool-icon">📊</span>
+        <strong>Daily Sales &amp; Expenses</strong>
+        <span>Track daily transactions</span>
+      </button>
+      <button class="tool-card" type="button" data-panel="marksheet-panel">
+        <span class="tool-icon">🎓</span>
+        <strong>Student Marksheet</strong>
+        <span>Prepare marksheets</span>
+      </button>
+      <button class="tool-card" type="button" data-panel="fee-panel">
+        <span class="tool-icon">💳</span>
+        <strong>Fee Receipt</strong>
+        <span>Create fee receipts</span>
+      </button>
+      <button class="tool-card" type="button" data-panel="report-panel">
+        <span class="tool-icon">📚</span>
+        <strong>Student Report Card</strong>
+        <span>Prepare report cards</span>
+      </button>
+      <button class="tool-card" type="button" data-panel="ai-panel">
+        <span class="tool-icon">🤖</span>
+        <strong>MD AI Assistant</strong>
+        <span>Ask questions with AI</span>
+      </button>
+    </div>
+
+    <!-- BIODATA -->
+    <section id="biodata-panel" class="card tool-panel hidden">
+      <div class="panel-header">
+        <h3>💍 Marriage Biodata Maker</h3>
+        <button class="btn btn-outline back-btn" data-back>← All Tools</button>
+      </div>
+      <p class="card-subtitle">Enter details, preview your information and print your biodata.</p>
+      <div class="form-grid">
+        <div class="field"><label>Full Name</label><input id="bio-name" placeholder="Full name"></div>
+        <div class="field"><label>Date of Birth</label><input id="bio-dob" type="date"></div>
+        <div class="field"><label>Gender</label><select id="bio-gender"><option value="">Select</option><option>Male</option><option>Female</option></select></div>
+        <div class="field"><label>Religion</label><input id="bio-religion" placeholder="Religion"></div>
+        <div class="field"><label>Education</label><input id="bio-education" placeholder="Education"></div>
+        <div class="field"><label>Occupation</label><input id="bio-occupation" placeholder="Occupation"></div>
+        <div class="field"><label>Height</label><input id="bio-height" placeholder="Height"></div>
+        <div class="field"><label>Phone Number</label><input id="bio-phone" placeholder="Phone number"></div>
+        <div class="field full"><label>Family Details</label><textarea id="bio-family" placeholder="Family details"></textarea></div>
+        <div class="field full"><label>Address</label><textarea id="bio-address" placeholder="Full address"></textarea></div>
+        <div class="field full"><label>Profile Photo (optional)</label><input id="bio-photo" type="file" accept="image/*"><img id="photo-preview" class="hidden" alt="Profile preview"></div>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-primary" id="bio-print">Print Biodata</button>
+        <button class="btn btn-outline" id="bio-clear">Clear Form</button>
+      </div>
     </section>
-    <script>
-    "use strict";
+
+    <!-- INVOICE -->
+    <section id="invoice-panel" class="card tool-panel hidden">
+      <div class="panel-header">
+        <h3>🧾 Shop Invoice Maker</h3>
+        <button class="btn btn-outline back-btn" data-back>← All Tools</button>
+      </div>
+      <p class="card-subtitle">Create an invoice and print it or share it on WhatsApp.</p>
+      <div class="form-grid">
+        <div class="field"><label>Shop Name</label><input id="inv-shop" placeholder="Your shop name"></div>
+        <div class="field"><label>Invoice Number</label><input id="inv-number" placeholder="INV-001"></div>
+        <div class="field"><label>Customer Name</label><input id="inv-customer" placeholder="Customer name"></div>
+        <div class="field"><label>Customer Phone</label><input id="inv-phone" placeholder="Phone with country code"></div>
+        <div class="field"><label>Date</label><input id="inv-date" type="date"></div>
+      </div>
+      <h4 style="margin:22px 0 12px">Invoice Items</h4>
+      <div id="invoice-items">
+        <div class="item-row">
+          <input class="item-name" placeholder="Item name">
+          <input class="item-qty" type="number" min="0" step="any" placeholder="Qty">
+          <input class="item-price" type="number" min="0" step="any" placeholder="Price">
+          <button class="remove-row" type="button" title="Remove item">×</button>
+        </div>
+      </div>
+      <button class="btn btn-light" id="add-invoice-item" type="button">+ Add Item</button>
+      <div class="field" style="max-width:240px;margin-top:17px">
+        <label>Discount (₹)</label>
+        <input id="inv-discount" type="number" min="0" value="0">
+      </div>
+      <div style="max-width:360px;margin:15px 0 0 auto">
+        <div class="total-line"><span>Subtotal</span><strong id="inv-subtotal">₹0.00</strong></div>
+        <div class="total-line"><span>Discount</span><strong id="inv-discount-show">₹0.00</strong></div>
+        <div class="total-line grand"><span>Total</span><strong id="inv-total">₹0.00</strong></div>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-primary" id="inv-print">Print Invoice</button>
+        <button class="btn btn-green" id="inv-whatsapp">Share on WhatsApp</button>
+      </div>
+    </section>
+
+    <!-- DUE MANAGER -->
+    <section id="due-panel" class="card tool-panel hidden">
+      <div class="panel-header">
+        <h3>📒 Private Shop Due Manager</h3>
+        <button class="btn btn-outline back-btn" data-back>← All Tools</button>
+      </div>
+      <p class="card-subtitle">Customer due records are saved to your signed-in account.</p>
+      <div class="form-grid">
+        <div class="field"><label>Customer Name</label><input id="due-name" placeholder="Customer name"></div>
+        <div class="field"><label>Phone Number</label><input id="due-phone" placeholder="Phone number"></div>
+        <div class="field"><label>Total Due (₹)</label><input id="due-total" type="number" min="0" step="0.01" placeholder="Total amount"></div>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-primary" id="add-customer">Save Customer Due</button>
+        <button class="btn btn-outline" id="refresh-customers">Refresh Records</button>
+      </div>
+      <div id="due-status" class="status hidden"></div>
+      <div class="stats-grid">
+        <div class="stat"><span>Total Due</span><strong id="due-total-stat">₹0.00</strong></div>
+        <div class="stat"><span>Total Paid</span><strong id="due-paid-stat">₹0.00</strong></div>
+        <div class="stat"><span>Remaining Due</span><strong id="due-remaining-stat">₹0.00</strong></div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Customer</th><th>Phone</th><th>Total</th><th>Paid</th><th>Remaining</th><th>Action</th></tr></thead>
+          <tbody id="customers-table"><tr><td colspan="6" class="empty">No records loaded.</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- DAILY SALES -->
+    <section id="daily-panel" class="card tool-panel hidden">
+      <div class="panel-header">
+        <h3>📊 Daily Sales & Expenses</h3>
+        <button class="btn btn-outline back-btn" data-back>← All Tools</button>
+      </div>
+      <p class="card-subtitle">Record your daily shop sales and expenses privately.</p>
+      <div class="form-grid">
+        <div class="field"><label>Date</label><input id="daily-date" type="date"></div>
+        <div class="field"><label>Transaction Type</label><select id="daily-type"><option value="sale">Sale / Income</option><option value="expense">Expense</option></select></div>
+        <div class="field"><label>Category</label><input id="daily-category" placeholder="e.g. Grocery, Rent"></div>
+        <div class="field"><label>Amount (₹)</label><input id="daily-amount" type="number" min="0" step="0.01" placeholder="Amount"></div>
+        <div class="field full"><label>Description</label><textarea id="daily-description" placeholder="Short description"></textarea></div>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-primary" id="add-transaction">Save Transaction</button>
+        <button class="btn btn-outline" id="refresh-transactions">Refresh Records</button>
+      </div>
+      <div id="daily-status" class="status hidden"></div>
+      <div class="stats-grid">
+        <div class="stat"><span>Total Sales</span><strong id="daily-sales-stat">₹0.00</strong></div>
+        <div class="stat"><span>Total Expenses</span><strong id="daily-expense-stat">₹0.00</strong></div>
+        <div class="stat"><span>Balance</span><strong id="daily-balance-stat">₹0.00</strong></div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Date</th><th>Type</th><th>Category</th><th>Description</th><th>Amount</th><th>Action</th></tr></thead>
+          <tbody id="daily-table"><tr><td colspan="6" class="empty">No records loaded.</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- MARKSHEET -->
+    <section id="marksheet-panel" class="card tool-panel hidden">
+      <div class="panel-header">
+        <h3>🎓 Student Marksheet Maker</h3>
+        <button class="btn btn-outline back-btn" data-back>← All Tools</button>
+      </div>
+      <p class="card-subtitle">Enter one subject per line in this format: Subject, Obtained Marks, Total Marks.</p>
+      <div class="form-grid">
+        <div class="field"><label>School Name</label><input id="ms-school" placeholder="School name"></div>
+        <div class="field"><label>Student Name</label><input id="ms-name" placeholder="Student name"></div>
+        <div class="field"><label>Class</label><input id="ms-class" placeholder="Class"></div>
+        <div class="field"><label>Roll Number</label><input id="ms-roll" placeholder="Roll number"></div>
+        <div class="field full"><label>Subject Marks</label><textarea id="ms-data" placeholder="English, 75, 100&#10;Maths, 80, 100&#10;Science, 85, 100"></textarea></div>
+      </div>
+      <div class="btn-row"><button class="btn btn-primary" id="ms-print">Create & Print Marksheet</button></div>
+    </section>
+
+    <!-- FEE RECEIPT -->
+    <section id="fee-panel" class="card tool-panel hidden">
+      <div class="panel-header">
+        <h3>💳 Fee Receipt Maker</h3>
+        <button class="btn btn-outline back-btn" data-back>← All Tools</button>
+      </div>
+      <p class="card-subtitle">Create and print a student fee payment receipt.</p>
+      <div class="form-grid">
+        <div class="field"><label>School / Institute Name</label><input id="fee-school" placeholder="School name"></div>
+        <div class="field"><label>Receipt Number</label><input id="fee-number" placeholder="Receipt number"></div>
+        <div class="field"><label>Student Name</label><input id="fee-student" placeholder="Student name"></div>
+        <div class="field"><label>Class</label><input id="fee-class" placeholder="Class"></div>
+        <div class="field"><label>Fee Amount (₹)</label><input id="fee-amount" type="number" min="0" step="0.01" placeholder="Amount"></div>
+        <div class="field"><label>Payment Date</label><input id="fee-date" type="date"></div>
+        <div class="field"><label>Payment For</label><input id="fee-for" placeholder="e.g. Monthly fee"></div>
+        <div class="field"><label>Payment Method</label><select id="fee-method"><option>Cash</option><option>UPI</option><option>Bank Transfer</option><option>Other</option></select></div>
+      </div>
+      <div class="btn-row"><button class="btn btn-primary" id="fee-print">Print Fee Receipt</button></div>
+    </section>
+
+    <!-- REPORT CARD -->
+    <section id="report-panel" class="card tool-panel hidden">
+      <div class="panel-header">
+        <h3>📚 Student Report Card</h3>
+        <button class="btn btn-outline back-btn" data-back>← All Tools</button>
+      </div>
+      <p class="card-subtitle">Prepare a simple student report card for printing.</p>
+      <div class="form-grid">
+        <div class="field"><label>School Name</label><input id="rc-school" placeholder="School name"></div>
+        <div class="field"><label>Student Name</label><input id="rc-name" placeholder="Student name"></div>
+        <div class="field"><label>Class</label><input id="rc-class" placeholder="Class"></div>
+        <div class="field"><label>Roll Number</label><input id="rc-roll" placeholder="Roll number"></div>
+        <div class="field"><label>Attendance</label><input id="rc-attendance" placeholder="e.g. 90%"></div>
+        <div class="field"><label>Teacher's Remark</label><input id="rc-remark" placeholder="Teacher's remark"></div>
+        <div class="field full"><label>Subject Marks</label><textarea id="rc-data" placeholder="English, 75, 100&#10;Maths, 80, 100&#10;Science, 85, 100"></textarea></div>
+      </div>
+      <div class="btn-row"><button class="btn btn-primary" id="rc-print">Create & Print Report Card</button></div>
+    </section>
+
+    <!-- AI ASSISTANT -->
+    <section id="ai-panel" class="card tool-panel hidden">
+      <div class="panel-header">
+        <h3>🤖 MD AI Assistant</h3>
+        <button class="btn btn-outline back-btn" data-back>← All Tools</button>
+      </div>
+      <p class="card-subtitle">Ask questions and get help from the AI assistant.</p>
+      <div id="ai-chat" class="chat-box">
+        <div class="chat-message chat-ai">Assalamu Alaikum! I am MD AI Assistant. Ask me a question.</div>
+      </div>
+      <div class="field" style="margin-top:13px">
+        <label>Your Question</label>
+        <textarea id="public-ai-question" placeholder="Type your question here..."></textarea>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-primary" id="send-ai">Send Question</button>
+        <button class="btn btn-outline" id="clear-ai">Clear Chat</button>
+      </div>
+      <div id="ai-status" class="status hidden"></div>
+    </section>
+  </section>
+
+  <!-- ABOUT -->
+  <h2 class="section-heading">About</h2>
+  <section class="about-grid">
+    <div class="about-card">
+      <h3>👨‍💻 About MD Arshad</h3>
+      <p>My name is MD Arshad. I am a student who is interested in technology, computers, coding and cybersecurity. I enjoy learning new skills and building useful digital projects.<br><br>My goals are to work hard towards becoming an IAS officer, learning ethical hacking in a responsible way, and practising martial arts.</p>
+    </div>
+    <div class="about-card">
+      <h3>✨ About This App</h3>
+      <p>MD Arshad Digital Tools is a collection of simple tools made to help with everyday work.<br><br>It includes marriage biodata, shop invoices, private shop dues, daily sales and expenses, student marksheets, fee receipts, report cards and an AI chat assistant.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <strong>MD Arshad Digital Tools</strong><br>
+    Shop Tools • Student Tools • AI Assistant
+  </div>
+</footer>
+</div>
+
+<div id="printArea"></div>
+
+<script>
+"use strict";
 
 /* SUPABASE CONFIGURATION */
 const SUPABASE_URL = "https://ouhuxukvvvtlvhjfuxcm.supabase.co";
@@ -969,7 +1262,7 @@ async function sendAI(){
       body:{mode:"chat",prompt:question}
     });
     if(error)throw error;
-const answer=data?.answer||data?.response||data?.message||data?.reply;
+    const answer=data?.answer||data?.response||data?.message;
     if(!answer)throw new Error("The AI service returned an empty response.");
     addChatMessage(String(answer),"ai");
     hideStatus("ai-status");
@@ -1085,7 +1378,7 @@ $("signup-btn").addEventListener("click", async () => {
       password,
       options: { emailRedirectTo: "https://mdarshad554.github.io/marriage-invoice-maker/" }
     });
-   if  (error) throw error;
+    if (error) throw error;
     if (data.session) {
       await renderAuthState(data.session);
       showStatus("auth-status", "Account created and signed in successfully.", "success");
@@ -1098,28 +1391,29 @@ $("signup-btn").addEventListener("click", async () => {
     setAuthBusy(false);
   }
 });
+
 $("forgot-password-btn").addEventListener("click", async () => {
   const email = $("auth-email").value.trim();
-
   if (!email) {
     showStatus("auth-status", "Pehle apna registered email likho.", "error");
     return;
   }
-
+  const button = $("forgot-password-btn");
+  button.disabled = true;
   try {
     showStatus("auth-status", "Sending reset email...");
-
     const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
       redirectTo: "https://mdarshad554.github.io/marriage-invoice-maker/"
     });
-
     if (error) throw error;
-
     showStatus("auth-status", "Password reset email sent. Inbox aur Spam check karo.", "success");
   } catch (error) {
     showStatus("auth-status", error.message || "Password reset failed.", "error");
+  } finally {
+    button.disabled = false;
   }
 });
+
 $("logout-btn").addEventListener("click", async () => {
   const button = $("logout-btn");
   button.disabled = true;
