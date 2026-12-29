@@ -147,6 +147,9 @@ textarea{min-height:90px;resize:vertical}
 .btn-outline{background:white;border:1px solid var(--line);color:var(--text)}
 .btn-block{width:100%}
 .btn-row{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+.form-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.form-actions .btn{min-width:145px}
+button:disabled{opacity:.65;cursor:not-allowed;transform:none}
 .status{
   padding:11px 13px;border-radius:10px;
   margin-top:13px;font-size:12px;line-height:1.5;
@@ -339,61 +342,79 @@ body.printing #printArea{display:block!important}
 
     <div class="form-grid">
       <div class="field full">
-        <label>Email address</label>
-        <input id="auth-email" type="email" placeholder="Enter your email" autocomplete="email">
+        <label for="auth-email">Email address</label>
+        <input id="auth-email" type="email" placeholder="Enter your email" autocomplete="username">
       </div>
       <div class="field full">
-        <label>Password</label>
+        <label for="auth-password">Password</label>
         <input id="auth-password" type="password" placeholder="Enter your password" autocomplete="current-password">
-     <div class="form-actions">
-  <button type="button" id="login-btn">Log In</button>
-  <button type="button" id="signup-btn">Create Account</button>
-</div>
-<p id="auth-status" class="status hidden"></p>
+      </div>
+    </div>
+    <div class="form-actions">
+      <button class="btn btn-primary" type="button" id="login-btn">Log In</button>
+      <button class="btn btn-outline" type="button" id="signup-btn">Create Account</button>
+    </div>
+    <p id="auth-status" class="status hidden" role="status" aria-live="polite"></p>
+  </section>
+
+  <!-- PRIVATE WORKSPACE: shown only after login -->
+  <section id="workspace" class="hidden">
+    <div class="account-bar">
+      <div class="account-info">
+        <div class="avatar">MD</div>
+        <div>
+          <div class="account-email" id="account-email"></div>
+          <div class="account-note">Your private workspace is active.</div>
+        </div>
+      </div>
+      <button class="btn btn-outline" type="button" id="logout-btn">Logout</button>
+    </div>
+
+    <div class="dashboard-top">
+      <div>
+        <span class="hero-tag">✦ YOUR TOOLS</span>
+        <h2>Your Digital Workspace</h2>
+        <p class="muted">Choose a tool to get started.</p>
       </div>
     </div>
 
-    id="login-btn"
-      <span class="hero-tag">✦ YOUR TOOLS</span>
-    </div>
-
-    <div class="tools-grid">
-      <button class="tool-card" data-panel="biodata-panel">
+    <div class="tools-grid" id="tools-grid">
+      <button class="tool-card" type="button" data-panel="biodata-panel">
         <span class="tool-icon">💍</span>
         <strong>Marriage Biodata</strong>
         <span>Create and print biodata</span>
       </button>
-      <button class="tool-card" data-panel="invoice-panel">
+      <button class="tool-card" type="button" data-panel="invoice-panel">
         <span class="tool-icon">🧾</span>
         <strong>Shop Invoice</strong>
         <span>Create shop bills</span>
       </button>
-      <button class="tool-card" data-panel="due-panel">
+      <button class="tool-card" type="button" data-panel="due-panel">
         <span class="tool-icon">📒</span>
         <strong>Shop Due Manager</strong>
         <span>Manage customer dues</span>
       </button>
-      <button class="tool-card" data-panel="daily-panel">
+      <button class="tool-card" type="button" data-panel="daily-panel">
         <span class="tool-icon">📊</span>
-        <strong>Daily Sales & Expenses</strong>
+        <strong>Daily Sales &amp; Expenses</strong>
         <span>Track daily transactions</span>
       </button>
-      <button class="tool-card" data-panel="marksheet-panel">
+      <button class="tool-card" type="button" data-panel="marksheet-panel">
         <span class="tool-icon">🎓</span>
         <strong>Student Marksheet</strong>
         <span>Prepare marksheets</span>
       </button>
-      <button class="tool-card" data-panel="fee-panel">
+      <button class="tool-card" type="button" data-panel="fee-panel">
         <span class="tool-icon">💳</span>
         <strong>Fee Receipt</strong>
         <span>Create fee receipts</span>
       </button>
-      <button class="tool-card" data-panel="report-panel">
+      <button class="tool-card" type="button" data-panel="report-panel">
         <span class="tool-icon">📚</span>
         <strong>Student Report Card</strong>
         <span>Prepare report cards</span>
       </button>
-      <button class="tool-card" data-panel="ai-panel">
+      <button class="tool-card" type="button" data-panel="ai-panel">
         <span class="tool-icon">🤖</span>
         <strong>MD AI Assistant</strong>
         <span>Ask questions with AI</span>
@@ -637,6 +658,16 @@ body.printing #printArea{display:block!important}
 const SUPABASE_URL = "https://ouhuxukvvvtlvhjfuxcm.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_f3drW7pVQ2cLHfQ2YOxgfg_J-9BARw0";
 
+if (!window.supabase || typeof window.supabase.createClient !== "function") {
+  document.addEventListener("DOMContentLoaded", () => {
+    const status = document.getElementById("auth-status");
+    if (status) {
+      status.textContent = "Supabase library load nahi hui. Internet connection check karke page refresh karo.";
+      status.className = "status error";
+    }
+  });
+  throw new Error("Supabase JS library did not load.");
+}
 const supabaseClient = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_ANON_KEY
@@ -701,6 +732,9 @@ const translations = {
     "Simple digital tools for shop, family and student work — create, preview and print.":"दुकान, परिवार और छात्रों के काम के लिए आसान डिजिटल टूल्स — बनाएं, देखें और प्रिंट करें।",
     "✦ SIMPLE • USEFUL • DIGITAL":"✦ आसान • उपयोगी • डिजिटल",
     "Welcome to Your Workspace":"आपके वर्कस्पेस में स्वागत है",
+    "🔐 Welcome to Your Workspace":"🔐 आपके वर्कस्पेस में स्वागत है",
+    "Your Digital Workspace":"आपका डिजिटल वर्कस्पेस",
+    "YOUR TOOLS":"आपके टूल्स",
     "Create an account or log in to use your private shop tools and student tools.":"अपने निजी दुकान और छात्र टूल्स इस्तेमाल करने के लिए अकाउंट बनाएं या लॉग इन करें।",
     "Email address":"ईमेल पता",
     "Password":"पासवर्ड",
@@ -738,6 +772,9 @@ const translations = {
     "Simple digital tools for shop, family and student work — create, preview and print.":"Shop, family aur students ke kaam ke liye simple digital tools — banao, dekho aur print karo.",
     "✦ SIMPLE • USEFUL • DIGITAL":"✦ SIMPLE • USEFUL • DIGITAL",
     "Welcome to Your Workspace":"Aapke Workspace mein Welcome",
+    "🔐 Welcome to Your Workspace":"🔐 Aapke Workspace mein Welcome",
+    "Your Digital Workspace":"Aapka Digital Workspace",
+    "YOUR TOOLS":"Aapke Tools",
     "Create an account or log in to use your private shop tools and student tools.":"Apne private shop aur student tools use karne ke liye account banayein ya login karein.",
     "Email address":"Email address",
     "Password":"Password",
@@ -773,33 +810,26 @@ const translations = {
 const languageOriginals = new Map();
 
 function applyLanguage(lang) {
-  const walker = document.createTreeWalker(
-    document.body,
-    NodeFilter.SHOW_TEXT
-  );
-
+  const selected = translations[lang] ? lang : "en";
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   let node;
   while ((node = walker.nextNode())) {
     const parent = node.parentElement;
-    if (!parent || ["SCRIPT","STYLE"].includes(parent.tagName)) continue;
-
-    if (!languageOriginals.has(node)) {
-      languageOriginals.set(node, node.nodeValue);
-    }
-
+    if (!parent || ["SCRIPT", "STYLE"].includes(parent.tagName)) continue;
+    if (!languageOriginals.has(node)) languageOriginals.set(node, node.nodeValue);
     const original = languageOriginals.get(node);
     const trimmed = original.trim();
-
     if (!trimmed) continue;
-
-    const translated = lang === "en"
-      ? trimmed
-      : (translations[lang]?.[trimmed] || trimmed);
-
+    const translated = selected === "en" ? trimmed : (translations[selected]?.[trimmed] || trimmed);
     node.nodeValue = original.replace(trimmed, translated);
   }
-
-  document.documentElement.lang = lang === "hi" ? "hi" : "en";
+  document.querySelectorAll("[placeholder]").forEach(el => {
+    if (!el.dataset.originalPlaceholder) el.dataset.originalPlaceholder = el.placeholder;
+    const original = el.dataset.originalPlaceholder;
+    el.placeholder = selected === "en" ? original : (translations[selected]?.[original] || original);
+  });
+  document.documentElement.lang = selected === "hi" ? "hi" : "en";
+  try { localStorage.setItem("mdToolsLanguage", selected); } catch (e) {}
 }
 
 $("languageSelect").addEventListener("change", event => {
@@ -1253,54 +1283,140 @@ $("clear-ai").addEventListener("click",()=>{
   hideStatus("ai-status");
 });
 
-/* STARTUP */
+/* STARTUP, NAVIGATION AND AUTHENTICATION */
 setDefaultDates();
-/* LOGIN AND SIGNUP BUTTONS */
+
+// Restore the selected language.
+try {
+  const savedLanguage = localStorage.getItem("mdToolsLanguage") || "en";
+  $("languageSelect").value = translations[savedLanguage] ? savedLanguage : "en";
+  applyLanguage($("languageSelect").value);
+} catch (e) {
+  applyLanguage("en");
+}
+
+// Open a tool panel and hide the tool cards until the user returns.
+document.querySelectorAll(".tool-card[data-panel]").forEach(button => {
+  button.addEventListener("click", () => {
+    const panelId = button.dataset.panel;
+    const panel = $(panelId);
+    if (!panel) return;
+    $("tools-grid").classList.add("hidden");
+    document.querySelectorAll(".tool-panel").forEach(item => item.classList.add("hidden"));
+    panel.classList.remove("hidden");
+    panel.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+});
+document.querySelectorAll("[data-back]").forEach(button => {
+  button.addEventListener("click", () => {
+    document.querySelectorAll(".tool-panel").forEach(item => item.classList.add("hidden"));
+    $("tools-grid").classList.remove("hidden");
+    $("tools-grid").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+});
+
+function setAuthBusy(busy) {
+  ["login-btn", "signup-btn"].forEach(id => { if ($(id)) $(id).disabled = busy; });
+}
+
+async function renderAuthState(session) {
+  currentUser = session?.user || null;
+  const signedIn = Boolean(currentUser);
+  $("auth-card").classList.toggle("hidden", signedIn);
+  $("workspace").classList.toggle("hidden", !signedIn);
+  if (signedIn) {
+    $("account-email").textContent = currentUser.email || "Signed in";
+    hideStatus("auth-status");
+    await Promise.all([loadCustomers(), loadTransactions()]);
+  } else {
+    $("account-email").textContent = "";
+    customersCache = [];
+    transactionsCache = [];
+  }
+}
 
 $("login-btn").addEventListener("click", async () => {
   const email = $("auth-email").value.trim();
   const password = $("auth-password").value;
-
   if (!email || !password) {
     showStatus("auth-status", "Email aur password bharo.", "error");
     return;
   }
-
-  const { error } = await supabaseClient.auth.signInWithPassword({
-    email,
-    password
-  });
-
-  if (error) {
-    showStatus("auth-status", error.message, "error");
-  } else {
-    location.reload();
+  setAuthBusy(true);
+  showStatus("auth-status", "Logging in...");
+  try {
+    const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+    if (error) throw error;
+    await renderAuthState(data.session);
+    if (!data.session) showStatus("auth-status", "Login session nahi mila. Dobara try karo.", "error");
+  } catch (error) {
+    showStatus("auth-status", error.message || "Login failed. Please try again.", "error");
+  } finally {
+    setAuthBusy(false);
   }
 });
 
 $("signup-btn").addEventListener("click", async () => {
   const email = $("auth-email").value.trim();
   const password = $("auth-password").value;
-
   if (!email || !password) {
     showStatus("auth-status", "Email aur password bharo.", "error");
     return;
   }
-
-  const { error } = await supabaseClient.auth.signUp({
-    email,
-    password,
-    options: {
-      emailRedirectTo: "https://mdarshad554.github.io/marriage-invoice-maker/"
+  if (password.length < 6) {
+    showStatus("auth-status", "Password kam se kam 6 characters ka hona chahiye.", "error");
+    return;
+  }
+  setAuthBusy(true);
+  showStatus("auth-status", "Creating account...");
+  try {
+    const { data, error } = await supabaseClient.auth.signUp({
+      email,
+      password,
+      options: { emailRedirectTo: "https://mdarshad554.github.io/marriage-invoice-maker/" }
+    });
+    if (error) throw error;
+    if (data.session) {
+      await renderAuthState(data.session);
+      showStatus("auth-status", "Account created and signed in successfully.", "success");
+    } else {
+      showStatus("auth-status", "Account request submitted. Email confirmation required if enabled. If this email is already registered, use Log In.", "success");
     }
-  });
-
-  if (error) {
-    showStatus("auth-status", error.message, "error");
-  } else {
-    showStatus("auth-status", "Account request submitted. Email check karo.", "success");
+  } catch (error) {
+    showStatus("auth-status", error.message || "Account creation failed. Please try again.", "error");
+  } finally {
+    setAuthBusy(false);
   }
 });
+
+$("logout-btn").addEventListener("click", async () => {
+  const button = $("logout-btn");
+  button.disabled = true;
+  try {
+    const { error } = await supabaseClient.auth.signOut();
+    if (error) throw error;
+    await renderAuthState(null);
+  } catch (error) {
+    alert("Logout failed: " + (error.message || "Please try again."));
+  } finally {
+    button.disabled = false;
+  }
+});
+
+// Keep the screen in sync with saved Supabase sessions.
+supabaseClient.auth.onAuthStateChange((_event, session) => {
+  window.setTimeout(() => { renderAuthState(session); }, 0);
+});
+
+(async function initializeAuth() {
+  try {
+    const { data, error } = await supabaseClient.auth.getSession();
+    if (error) throw error;
+    await renderAuthState(data.session);
+  } catch (error) {
+    showStatus("auth-status", "Supabase connection failed: " + (error.message || "Check your internet connection and reload."), "error");
+  }
+})();
 </script>
 </body>
 </html>
