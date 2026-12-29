@@ -59,55 +59,6 @@ footer{text-align:center;padding:22px;color:#78869a;font-size:12px}
 <section id="account-bar" class="card hidden">
  <div class="row" style="align-items:center"><div><b id="user-email"></b><p class="muted">Signed in to your private shop account.</p></div><button class="btn btn-red" onclick="signOut()">Logout</button></div>
 </section>
-<section id="public-ai" class="card">
-  <h2>MD AI Assistant</h2>
-  <p>Login ke bina AI se sawaal poochhein.</p>
-  <textarea id="public-ai-question" placeholder="Apna sawaal likhein..."></textarea>
-  <button class="btn btn-primary full" onclick="sendPublicAI()">Send to AI</button>
-  <div id="public-ai-response" class="status"></div>
-</section>
-<div id="tools-area" class="hidden">
-<div class="tabs">
- <button class="tab-btn active" id="tab-biodata" onclick="switchTab('biodata')">Marriage Biodata</button>
- <button class="tab-btn" id="tab-invoice" onclick="switchTab('invoice')">Shop Invoice</button>
- <button class="tab-btn" id="tab-due" onclick="switchTab('due')">Shop Due Manager</button>
- <button class="tab-btn" id="tab-daily" onclick="switchTab('daily')">Daily Sales & Expenses</button>
- <button class="tab-btn" id="tab-marksheet" onclick="switchTab('marksheet')">Student Marksheet</button>
- <button class="tab-btn" id="tab-fee" onclick="switchTab('fee')">Fee Receipt</button>
- <button class="tab-btn" id="tab-report" onclick="switchTab('report')">Student Report Card</button>
- <button class="tab-btn" id="tab-ai" onclick="switchTab('ai')">MD AI Assistant</button>
-</div>
-
-<section id="biodata" class="panel active">
- <div class="workspace">
-  <div class="card">
-   <h2 style="color:var(--blue)">Marriage Biodata Details</h2>
-   <label>Full Name</label><input id="name" placeholder="Enter full name" oninput="updateBiodata()">
-   <label>Date of Birth</label><input id="dob" type="date" oninput="updateBiodata()">
-   <label>Height</label><input id="height" placeholder="Example: 5 ft 6 in" oninput="updateBiodata()">
-   <label>Education</label><input id="education" placeholder="Enter education" oninput="updateBiodata()">
-   <label>Job / Income</label><input id="job" placeholder="Enter job and income" oninput="updateBiodata()">
-   <label>Father's Name</label><input id="father" placeholder="Father's name" oninput="updateBiodata()">
-   <label>Mother's Name</label><input id="mother" placeholder="Mother's name" oninput="updateBiodata()">
-   <label>Contact Number</label><input id="contact" placeholder="Mobile number" oninput="updateBiodata()">
-   <label>Address</label><textarea id="address" placeholder="Enter full address" oninput="updateBiodata()"></textarea>
-   <label>Profile Photo</label><input id="photo" type="file" accept="image/*" onchange="uploadPhoto(event)">
-   <button class="btn btn-primary full" onclick="printArea('biodata-paper')">Print / Save as PDF</button>
-  </div>
-  <div class="card"><div id="biodata-paper" class="preview">
-   <h2>MARRIAGE BIODATA</h2><div id="photo-holder" style="text-align:center"></div>
-   <div class="info"><b>Full Name</b><span id="p-name">Your Name</span></div>
-   <div class="info"><b>Date of Birth</b><span id="p-dob">Not provided</span></div>
-   <div class="info"><b>Height</b><span id="p-height">Not provided</span></div>
-   <div class="info"><b>Education</b><span id="p-education">Not provided</span></div>
-   <div class="info"><b>Job / Income</b><span id="p-job">Not provided</span></div>
-   <h3 style="margin-top:18px;color:var(--blue)">Family Details</h3>
-   <div class="info"><b>Father</b><span id="p-father">Not provided</span></div><div class="info"><b>Mother</b><span id="p-mother">Not provided</span></div>
-   <h3 style="margin-top:18px;color:var(--blue)">Contact Details</h3>
-   <div class="info"><b>Contact</b><span id="p-contact">Not provided</span></div><div class="info"><b>Address</b><span id="p-address">Not provided</span></div>
-  </div></div>
- </div>
-</section>
 
 <section id="invoice" class="panel">
  <div class="workspace">
@@ -127,7 +78,16 @@ footer{text-align:center;padding:22px;color:#78869a;font-size:12px}
   </div></div>
  </div>
 </section>
-
+<div id="tools-area" class="hidden">
+<div class="tabs">
+  <button class="tab-btn" id="tab-invoice" onclick="switchTab('invoice')">Shop Invoice</button>
+  <button class="tab-btn" id="tab-due" onclick="switchTab('due')">Shop Due Manager</button>
+  <button class="tab-btn" id="tab-daily" onclick="switchTab('daily')">Daily Sales & Expenses</button>
+  <button class="tab-btn" id="tab-marksheet" onclick="switchTab('marksheet')">Student Marksheet</button>
+  <button class="tab-btn" id="tab-fee" onclick="switchTab('fee')">Fee Receipt</button>
+  <button class="tab-btn" id="tab-report" onclick="switchTab('report')">Student Report Card</button>
+  <button class="tab-btn" id="tab-ai" onclick="switchTab('ai')">MD AI Assistant</button>
+</div>
 <section id="due" class="panel">
  <div id="due-content">
   <div class="card">
@@ -410,20 +370,182 @@ function makeMarksheet(){
 function makeFeeReceipt(){const total=Number(document.getElementById("fee-total").value),paid=Number(document.getElementById("fee-paid").value);if(!document.getElementById("fee-student").value.trim()||!Number.isFinite(total)||!Number.isFinite(paid)||total<0||paid<0||paid>total){showMessage("fee-message","Enter student name and valid fee amounts. Paid amount cannot exceed total fee.","error");return;}
  const set=(id,val)=>document.getElementById(id).textContent=val;set("fee-p-school",document.getElementById("fee-school").value.trim()||"SCHOOL NAME");set("fee-p-no",document.getElementById("fee-no").value.trim()||"—");set("fee-p-student",document.getElementById("fee-student").value.trim());set("fee-p-class",document.getElementById("fee-class").value.trim()||"—");set("fee-p-for",document.getElementById("fee-for").value.trim()||"—");set("fee-p-total",money(total));set("fee-p-paid",money(paid));set("fee-p-balance",money(total-paid));set("fee-p-mode",document.getElementById("fee-mode").value);showMessage("fee-message","Receipt preview updated. Verify details before printing.","success");}
 function makeReportCard(){const name=document.getElementById("rp-name").value.trim();if(!name){alert("Enter the student's name.");return;}const set=(id,val)=>document.getElementById(id).textContent=val;set("rp-p-school",document.getElementById("rp-school").value.trim()||"SCHOOL NAME");set("rp-p-info",`Student: ${name} | Class: ${document.getElementById("rp-class").value.trim()} | Roll: ${document.getElementById("rp-roll").value.trim()}`);set("rp-p-term",document.getElementById("rp-term").value.trim());set("rp-p-subjects",document.getElementById("rp-subjects").value.trim()||"No subject remarks entered.");set("rp-p-attendance",document.getElementById("rp-attendance").value.trim()||"—");set("rp-p-remarks",document.getElementById("rp-remarks").value.trim()||"—");}
+/* LANGUAGE TRANSLATION DICTIONARY */
+const languageText = {
+  "Useful digital tools, made simple.": ["उपयोगी डिजिटल टूल्स, अब आसान तरीके से।", "Useful digital tools, ab simple tareeke se."],
+  "One login for shop, family and student tools.": ["दुकान, परिवार और विद्यार्थियों के टूल्स के लिए एक लॉगिन।", "Shop, family aur student tools ke liye one login."],
+  "Login": ["लॉगिन", "Login"],
+  "Sign Up": ["साइन अप", "Sign Up"],
+  "Email": ["ईमेल", "Email"],
+  "Password": ["पासवर्ड", "Password"],
+  "Create Account": ["खाता बनाएं", "Account banayein"],
+  "Logout": ["लॉगआउट", "Logout"],
+  "Marriage Biodata": ["शादी का बायोडाटा", "Marriage Biodata"],
+  "Shop Invoice": ["दुकान का बिल", "Shop Invoice"],
+  "Shop Due Manager": ["दुकान का उधार मैनेजर", "Shop Due Manager"],
+  "Daily Sales & Expenses": ["रोज़ की बिक्री और खर्च", "Daily sales aur expenses"],
+  "Student Marksheet": ["विद्यार्थी की मार्कशीट", "Student Marksheet"],
+  "Fee Receipt": ["फीस की रसीद", "Fee Receipt"],
+  "Student Report Card": ["विद्यार्थी की रिपोर्ट कार्ड", "Student Report Card"],
+  "MD AI Assistant": ["MD AI सहायक", "MD AI Assistant"],
+  "Full Name": ["पूरा नाम", "Full Name"],
+  "Enter full name": ["पूरा नाम लिखें", "Full name enter karein"],
+  "Date of Birth": ["जन्म तिथि", "Date of Birth"],
+  "Education": ["शिक्षा", "Education"],
+  "Job / Income": ["काम / आय", "Job / Income"],
+  "Father's Name": ["पिता का नाम", "Father ka naam"],
+  "Mother's Name": ["माता का नाम", "Mother ka naam"],
+  "Contact Number": ["संपर्क नंबर", "Contact Number"],
+  "Address": ["पता", "Address"],
+  "Profile Photo": ["प्रोफाइल फोटो", "Profile Photo"],
+  "Print / Save as PDF": ["प्रिंट करें / PDF में सेव करें", "Print karein / PDF mein save karein"],
+  "Shop Name": ["दुकान का नाम", "Shop ka naam"],
+  "Customer Name": ["ग्राहक का नाम", "Customer ka naam"],
+  "Item Name": ["सामान का नाम", "Item ka naam"],
+  "Quantity": ["मात्रा", "Quantity"],
+  "Price": ["कीमत", "Price"],
+  "Add Item": ["सामान जोड़ें", "Item add karein"],
+  "Share Bill on WhatsApp": ["WhatsApp पर बिल भेजें", "WhatsApp par bill share karein"],
+  "Customer:": ["ग्राहक:", "Customer:"],
+  "Date:": ["तारीख:", "Date:"],
+  "Total:": ["कुल:", "Total:"],
+  "Thank You! Visit Again.": ["धन्यवाद! फिर आएं।", "Thank you! Dobara zaroor aayein."]
+};
+ Object.assign(languageText, {
+  "Student Name": ["विद्यार्थी का नाम", "Student ka naam"],
+  "Class": ["कक्षा", "Class"],
+  "Roll Number": ["रोल नंबर", "Roll number"],
+  "Subject": ["विषय", "Subject"],
+  "Marks Obtained": ["प्राप्त अंक", "Prapt ank"],
+  "Maximum Marks": ["अधिकतम अंक", "Maximum marks"],
+  "Add Subject": ["विषय जोड़ें", "Subject add karein"],
+  "Generate Marksheet": ["मार्कशीट बनाएं", "Marksheet banayein"],
+  "Result": ["परिणाम", "Result"],
+  "Percentage": ["प्रतिशत", "Percentage"],
+  "Grade": ["ग्रेड", "Grade"],
+  "Fee Amount": ["फीस की रकम", "Fee amount"],
+  "Payment Date": ["भुगतान की तारीख", "Payment date"],
+  "Payment Mode": ["भुगतान का तरीका", "Payment mode"],
+  "Cash": ["नकद", "Cash"],
+  "Online": ["ऑनलाइन", "Online"],
+  "Generate Receipt": ["रसीद बनाएं", "Receipt banayein"],
+  "Attendance": ["उपस्थिति", "Attendance"],
+  "Remarks": ["टिप्पणी", "Remarks"],
+  "Teacher's Name": ["शिक्षक का नाम", "Teacher ka naam"],
+  "Generate Report Card": ["रिपोर्ट कार्ड बनाएं", "Report card banayein"],
+  "Ask me anything": ["मुझसे कुछ भी पूछें", "Mujhse kuch bhi poochhein"],
+  "Send": ["भेजें", "Send"],
+  "Print": ["प्रिंट करें", "Print karein"],
+  "Save": ["सेव करें", "Save karein"],
+  "Clear": ["साफ करें", "Clear karein"],
+  "Reset": ["रीसेट करें", "Reset karein"],
+  "Preview": ["प्रीव्यू", "Preview"],
+  "Download": ["डाउनलोड करें", "Download karein"],
+  "Back": ["वापस", "Back"],
+  "Close": ["बंद करें", "Close"],
+  "Cancel": ["रद्द करें", "Cancel"],
+  "Submit": ["जमा करें", "Submit"],
+  "Please fill all required fields.": ["कृपया सभी जरूरी जानकारी भरें।", "Kripya saari zaroori details bharein."],
+  "Something went wrong.": ["कुछ गलत हो गया।", "Kuch galat ho gaya."]
+});
+/* LANGUAGE SELECTOR */
+let mdCurrentLanguage = "en";
 
-/* LANGUAGE SELECTOR - UI labels remain readable; language choice is saved for next visit. */
-document.getElementById("language").addEventListener("change",e=>{
- try{localStorage.setItem("mdToolsLanguage",e.target.value);}catch(err){}
- document.documentElement.lang=e.target.value==="hi"?"hi":"en";
-});
-try{document.getElementById("language").value=localStorage.getItem("mdToolsLanguage")||"en";}catch(err){}
-/* LANGUAGE SELECTOR - UI labels remain readable; language choice is saved for next visit. */
-document.getElementById("language").addEventListener("change",e=>{
- try{localStorage.setItem("mdToolsLanguage",e.target.value);}catch(err){}
- document.documentElement.lang=e.target.value==="hi"?"hi":"en";
-});
-try{document.getElementById("language").value=localStorage.getItem("mdToolsLanguage")||"en";}catch(err){}
-async function sendAI() {
+function mdTranslateValue(value) {
+  if (typeof value !== "string") return value;
+  if (mdCurrentLanguage === "en") return value;
+
+  const translated = languageText[value];
+  if (!translated) return value;
+
+  return translated[mdCurrentLanguage === "hi" ? 0 : 1];
+}
+
+function mdApplyLanguage(lang) {
+  mdCurrentLanguage = lang;
+
+  document.querySelectorAll("body *").forEach(element => {
+    if (element.children.length === 0 && element.textContent.trim()) {
+      const original = element.dataset.mdOriginalText || element.textContent.trim();
+      element.dataset.mdOriginalText = original;
+      element.textContent = mdTranslateValue(original);
+    }
+
+    if (element.placeholder) {
+      const original = element.dataset.mdOriginalPlaceholder || element.placeholder;
+      element.dataset.mdOriginalPlaceholder = original;
+      element.placeholder = mdTranslateValue(original);
+    }
+  });
+
+  document.documentElement.lang = lang === "hi" ? "hi" : "en";
+}
+
+const mdLanguageSelector = document.getElementById("language");
+
+if (mdLanguageSelector) {
+  try {
+    mdLanguageSelector.value = localStorage.getItem("mdToolsLanguage") || "en";
+  } catch (error) {}
+
+  mdApplyLanguage(mdLanguageSelector.value);
+
+  mdLanguageSelector.addEventListener("change", event => {
+    const selectedLanguage = event.target.value;
+    try {
+      localStorage.setItem("mdToolsLanguage", selectedLanguage);
+    } catch (error) {}
+    mdApplyLanguage(selectedLanguage);
+  });
+}
+ async function sendPublicAI() {
+  const question = document
+    .getElementById("public-ai-question")
+    .value.trim();
+
+  const responseBox = document.getElementById("public-ai-response");
+
+  if (!question) {
+    responseBox.textContent = "Please enter your question.";
+    return;
+  }
+
+  responseBox.textContent = "Checking login...";
+
+  try {
+    const { data: sessionData, error: sessionError } =
+      await supabaseClient.auth.getSession();
+
+    if (sessionError || !sessionData.session) {
+      responseBox.textContent = "Please login first to use AI.";
+      return;
+    }
+
+    responseBox.textContent = "AI is thinking...";
+
+    const { data, error } = await supabaseClient.functions.invoke(
+      "md-ai",
+      {
+        body: {
+          mode: "chat",
+          prompt: question
+        }
+      }
+    );
+
+    if (error) throw error;
+
+    responseBox.textContent =
+      data?.reply ||
+      data?.answer ||
+      data?.text ||
+      JSON.stringify(data);
+
+  } catch (error) {
+    responseBox.textContent = "Error: " + error.message;
+  }
+}
+ async function sendAI() {
   const question = document.getElementById("ai-question").value.trim();
   const output = document.getElementById("ai-response");
 
@@ -456,9 +578,7 @@ async function sendAI() {
 
 
 
-</script>
-</body>
-</html>
+
 
 
 
