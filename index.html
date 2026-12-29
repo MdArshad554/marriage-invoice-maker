@@ -163,5 +163,19 @@ function mdApplyLanguage(lang) {
 
   document.documentElement.lang = lang === "hi" ? "hi" : "en";
 }
+try {
+  $("language").value = localStorage.getItem("mdToolsLanguage") || "en";
+} catch(e) {}
+
+mdApplyLanguage($("language").value);
+
+$("language").addEventListener("change", e => {
+  try {
+    localStorage.setItem("mdToolsLanguage", e.target.value);
+  } catch(err) {}
+
+  mdApplyLanguage(e.target.value);
+});
+</script>
 </body>
 </html>
