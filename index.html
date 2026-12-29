@@ -26,16 +26,7 @@ label{display:block;font-weight:700;font-size:13px;margin:11px 0 5px;color:#3444
 </div></header>
 <main class="container">
 <section class="hero"><h2>Useful digital tools, ab simple tareeke se.</h2><p class="muted">Simple digital tools for shop, family and student work — create, preview and print.</p></section>
-<section class="about-grid">
- <article class="card"><h2 class="section-title">About MD Arshad</h2>
-  <p>My name is <b>MD Arshad</b>. I am a student who is interested in technology, computers, coding and cybersecurity. I enjoy learning new skills and building useful digital projects.</p>
-  <p style="margin-top:10px">My goals are to work hard towards becoming an <b>IAS officer</b>, learning ethical hacking in a responsible way, and practising <b>martial arts</b>.</p>
- </article>
- <article class="card"><h2 class="section-title">About This App</h2>
-  <p><b>MD Arshad Digital Tools</b> is a collection of simple tools made to help with everyday work.</p>
-  <p style="margin-top:10px">It includes marriage biodata, shop invoices, private shop dues, daily sales and expenses, student marksheets, fee receipts, report cards and an AI chat assistant.</p>
- </article>
-</section>
+
 <section id="auth-card" class="card auth-wrap">
  <h2 class="section-title">Shopkeeper Account</h2><p class="muted">Log in to access your private shop records and the tools workspace.</p>
  <div class="tabs"><button class="tab-btn active" id="signup-tab" type="button" onclick="showAuth('signup')">Sign Up</button><button class="tab-btn" id="login-tab" type="button" onclick="showAuth('login')">Login</button></div>
@@ -78,6 +69,16 @@ label{display:block;font-weight:700;font-size:13px;margin:11px 0 5px;color:#3444
 <section id="fee" class="panel"><div class="workspace"><div class="card"><h2 class="section-title">School Fee Receipt Maker</h2><label>School Name</label><input id="fee-school" placeholder="School name"><label>Student Name</label><input id="fee-student" placeholder="Student name"><div class="row"><div><label>Class</label><input id="fee-class" placeholder="Class"></div><div><label>Receipt Number</label><input id="fee-no" placeholder="Receipt no."></div></div><label>Fee For</label><input id="fee-for" placeholder="e.g. December"><label>Total Fee (₹)</label><input id="fee-total" type="number" min="0" step="0.01"><label>Amount Paid (₹)</label><input id="fee-paid" type="number" min="0" step="0.01"><label>Payment Mode</label><select id="fee-mode"><option>Cash</option><option>UPI</option><option>Bank Transfer</option><option>Other</option></select><button class="btn btn-primary full" onclick="makeFeeReceipt()">Create Receipt</button><button class="btn btn-gold full" onclick="printArea('fee-paper')">Print / Save as PDF</button><div id="fee-message" class="status">Check details before printing.</div></div><div class="card"><div id="fee-paper" class="invoice"><h2 id="fee-p-school">SCHOOL NAME</h2><h3 style="text-align:center">FEE PAYMENT RECEIPT</h3><div class="info"><b>Receipt No.</b><span id="fee-p-no">—</span></div><div class="info"><b>Student</b><span id="fee-p-student">—</span></div><div class="info"><b>Class</b><span id="fee-p-class">—</span></div><div class="info"><b>Fee For</b><span id="fee-p-for">—</span></div><div class="info"><b>Total Fee</b><span id="fee-p-total">₹0.00</span></div><div class="info"><b>Paid</b><span id="fee-p-paid">₹0.00</span></div><div class="info"><b>Balance</b><span id="fee-p-balance">₹0.00</span></div><div class="info"><b>Payment Mode</b><span id="fee-p-mode">Cash</span></div></div></div></div></section>
 <section id="report" class="panel"><div class="workspace"><div class="card"><h2 class="section-title">Student Report Card</h2><label>School Name</label><input id="rp-school" placeholder="School name"><label>Student Name</label><input id="rp-name" placeholder="Student name"><div class="row"><div><label>Class</label><input id="rp-class" placeholder="Class"></div><div><label>Roll Number</label><input id="rp-roll" placeholder="Roll no."></div></div><label>Term / Session</label><input id="rp-term" placeholder="Term / Session"><label>Subject-wise grade / remarks</label><textarea id="rp-subjects" rows="5" placeholder="English — A — Good progress"></textarea><label>Attendance</label><input id="rp-attendance" placeholder="e.g. 92%"><label>Teacher Remarks</label><textarea id="rp-remarks"></textarea><button class="btn btn-primary full" onclick="makeReportCard()">Create Report Card</button><button class="btn btn-gold full" onclick="printArea('report-paper')">Print / Save as PDF</button><div id="rp-message" class="status"></div></div><div class="card"><div id="report-paper" class="invoice"><h2 id="rp-p-school">SCHOOL NAME</h2><h3 style="text-align:center">STUDENT REPORT CARD</h3><p id="rp-p-info">Student details</p><p id="rp-p-term"></p><div id="rp-p-subjects" style="white-space:pre-line;border:1px solid #ddd;padding:12px">Subject results appear here.</div><p class="info"><b>Attendance</b><span id="rp-p-attendance">—</span></p><p style="margin-top:18px"><b>Teacher Remarks:</b> <span id="rp-p-remarks">—</span></p></div></div></div></section>
 <section id="ai" class="panel"><div class="card"><h2 class="section-title">MD AI Assistant</h2><p class="muted">Ask a question and get an AI-powered text response. This assistant currently supports chat.</p><label>Your question</label><textarea id="ai-question" placeholder="Type your question here..."></textarea><button class="btn btn-primary full" onclick="sendAI()">Send to AI</button><div id="ai-response" class="status" aria-live="polite">AI response will appear here.</div></div></section>
+<section class="about-grid">
+ <article class="card"><h2 class="section-title">About MD Arshad</h2>
+  <p>My name is <b>MD Arshad</b>. I am a student who is interested in technology, computers, coding and cybersecurity. I enjoy learning new skills and building useful digital projects.</p>
+  <p style="margin-top:10px">My goals are to work hard towards becoming an <b>IAS officer</b>, learning ethical hacking in a responsible way, and practising <b>martial arts</b>.</p>
+ </article>
+ <article class="card"><h2 class="section-title">About This App</h2>
+  <p><b>MD Arshad Digital Tools</b> is a collection of simple tools made to help with everyday work.</p>
+  <p style="margin-top:10px">It includes marriage biodata, shop invoices, private shop dues, daily sales and expenses, student marksheets, fee receipts, report cards and an AI chat assistant.</p>
+ </article>
+</section>
 </div></main>
 <footer>MD Arshad Digital Tools | Shop Tools • Student Tools • AI Assistant</footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -119,8 +120,48 @@ async function sendAI(){if(!currentUser){showMessage("ai-response","Please log i
 $("invoice-date").textContent=new Intl.DateTimeFormat("en-IN").format(new Date());$("tx-date").value=new Date().toISOString().slice(0,10);renderInvoice();
 const translations={"Useful digital tools, made simple.":["उपयोगी डिजिटल टूल्स, अब आसान तरीके से।","Useful digital tools, ab simple tareeke se."],"About MD Arshad":["एमडी अरशद के बारे में","MD Arshad ke baare mein"],"About This App":["इस ऐप के बारे में","Is app ke baare mein"],"Shop Invoice":["दुकान का बिल","Shop Invoice"],"Marriage Biodata":["शादी का बायोडाटा","Marriage Biodata"],"Shop Due Manager":["दुकान का उधार मैनेजर","Shop Due Manager"],"Daily Sales & Expenses":["रोज़ की बिक्री और खर्च","Daily sales aur expenses"],"Student Marksheet":["विद्यार्थी की मार्कशीट","Student Marksheet"],"Fee Receipt":["फीस की रसीद","Fee Receipt"],"Student Report Card":["विद्यार्थी की रिपोर्ट कार्ड","Student Report Card"],"MD AI Assistant":["एमडी एआई सहायक","MD AI Assistant"],"Sign Up":["साइन अप","Sign Up"],"Login":["लॉगिन","Login"],"Logout":["लॉगआउट","Logout"],"Create Account":["खाता बनाएं","Account banayein"],"Print / Save as PDF":["प्रिंट करें / PDF में सेव करें","Print karein / PDF mein save karein"]};
 let mdCurrentLanguage="en";
-function mdApplyLanguage(lang){mdCurrentLanguage=lang;document.querySelectorAll("body *").forEach(el=>{if(el.children.length===0&&el.textContent.trim()){const original=el.dataset.mdOriginalText||el.textContent.trim();el.dataset.mdOriginalText=original;el.textContent=lang==="en"?original:(translations[original]?.[lang==="hi"?0:1]||original);}if(el.placeholder){const original=el.dataset.mdOriginalPlaceholder||el.placeholder;el.dataset.mdOriginalPlaceholder=original;}});document.documentElement.lang=lang==="hi"?"hi":"en";}
-try{$("language").value=localStorage.getItem("mdToolsLanguage")||"en";}catch(e){}mdApplyLanguage($("language").value);$("language").addEventListener("change",e=>{try{localStorage.setItem("mdToolsLanguage",e.target.value);}catch(err){}mdApplyLanguage(e.target.value);});
-</script>
+function mdApplyLanguage(lang) {
+  mdCurrentLanguage = lang;
+
+  document.querySelectorAll("body *").forEach(el => {
+    // Normal text
+    if (el.children.length === 0 && el.textContent.trim()) {
+      const original = el.dataset.mdOriginalText || el.textContent.trim();
+      el.dataset.mdOriginalText = original;
+
+      el.textContent = lang === "en"
+        ? original
+        : (translations[original]?.[lang === "hi" ? 0 : 1] || original);
+    }
+
+    // Input placeholders
+    if (el.hasAttribute("placeholder")) {
+      const original = el.dataset.mdOriginalPlaceholder || el.placeholder;
+      el.dataset.mdOriginalPlaceholder = original;
+
+      el.placeholder = lang === "en"
+        ? original
+        : (translations[original]?.[lang === "hi" ? 0 : 1] || original);
+    }
+
+    // Button titles and accessibility labels
+    ["title", "aria-label"].forEach(attribute => {
+      if (el.hasAttribute(attribute)) {
+        const key = "mdOriginal" + attribute;
+        const original = el.dataset[key] || el.getAttribute(attribute);
+        el.dataset[key] = original;
+
+        el.setAttribute(
+          attribute,
+          lang === "en"
+            ? original
+            : (translations[original]?.[lang === "hi" ? 0 : 1] || original)
+        );
+      }
+    });
+  });
+
+  document.documentElement.lang = lang === "hi" ? "hi" : "en";
+}
 </body>
 </html>
