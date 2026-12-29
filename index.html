@@ -126,10 +126,52 @@ $("fee-print").addEventListener("click",()=>{const amount=Number($("fee-amount")
 
 /* AI assistant */
 function addChatMessage(message,type){const div=document.createElement("div");div.className="chat-message "+(type==="user"?"chat-user":"chat-ai");div.textContent=message;$("ai-chat").appendChild(div);$("ai-chat").scrollTop=$("ai-chat").scrollHeight}
-async function sendAI(){if(!currentUser){showStatus("ai-status","Please log in first.","error");return}const question=$("public-ai-question").value.trim();if(!question){showStatus("ai-status","Please enter your question.","error");return}$("public-ai-question").value="";addChatMessage(question,"user");const btn=$("send-ai");btn.disabled=true;btn.textContent="Thinking...";showStatus("ai-status","MD AI is preparing an answer...");try{const {data,error}=await supabaseClient.functions.invoke("md-ai",{body:{mode:"chat",prompt:question}});if(error)throw error;const answer=data?.answer||data?.response||data?.message
-  ;if(!answer)throw new Error("The AI service returned an empty response.");addChatMessage(String(answer),"ai");hideStatus("ai-status")}catch(e){showStatus("ai-status","AI request failed: "+(e.message||"Please try again."),"error")}finally{btn.disabled=false;btn.textContent="Send Question"}}
-$("send-ai").addEventListener("click",sendAI);$("public-ai-question").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendAI()}});$("clear-ai").addEventListener("click",()=>{$("ai-chat").innerHTML="";addChatMessage("Chat cleared. Ask a new question!","ai");hideStatus("ai-status")});
+async function sendAI(){
+  if(!currentUser){
+    showStatus("ai-status","Please log in first.","error");
+    return;
+  }
 
+  const question=$("public-ai-question").value.trim();
+
+  if(!question){
+    showStatus("ai-status","Please enter your question.","error");
+    return;
+  }
+
+  $("public-ai-question").value="";
+  addChatMessage(question,"user");
+
+  const btn=$("send-ai");
+  btn.disabled=true;
+  btn.textContent="Thinking...";
+  showStatus("ai-status","MD AI is preparing an answer...");
+
+  try{
+    const {data,error}=await supabaseClient.functions.invoke("md-ai",{
+      body:{mode:"chat",prompt:question}
+    });
+
+    console.log("MD AI response:",data);
+
+    if(error)throw error;
+
+    const answer=data?.answer||data?.response||data?.message||data?.reply;
+
+    if(!answer){
+      throw new Error(data?.error||"The AI service returned an empty response.");
+    }
+
+    addChatMessage(String(answer),"ai");
+    hideStatus("ai-status");
+
+  }catch(e){
+    showStatus("ai-status","AI request failed: "+(e.message||"Please try again."),"error");
+  }finally{
+    btn.disabled=false;
+    btn.textContent="Send Question";
+  }
+}
 /* Navigation */
 document.querySelectorAll(".tool-card[data-panel]").forEach(btn=>btn.addEventListener("click",()=>{const panel=$(btn.dataset.panel);if(!panel)return;$("tools-grid").classList.add("hidden");document.querySelectorAll(".tool-panel").forEach(p=>p.classList.add("hidden"));panel.classList.remove("hidden");panel.scrollIntoView({behavior:"smooth",block:"start"})}));
 document.querySelectorAll("[data-back]").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll(".tool-panel").forEach(p=>p.classList.add("hidden"));$("tools-grid").classList.remove("hidden");$("tools-grid").scrollIntoView({behavior:"smooth",block:"start"})}));
