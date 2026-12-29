@@ -145,22 +145,24 @@ function mdApplyLanguage(lang) {
     }
 
     // Button titles and accessibility labels
-    ["title", "aria-label"].forEach(attribute => {
-      if (el.hasAttribute(attribute)) {
-        const key = "mdOriginal" + attribute;
-        const original = el.dataset[key] || el.getAttribute(attribute);
-        el.dataset[key] = original;
+["title", "aria-label"].forEach(attribute => {
+  if (el.hasAttribute(attribute)) {
+    const key = attribute === "aria-label"
+      ? "mdOriginalAriaLabel"
+      : "mdOriginalTitle";
 
-        el.setAttribute(
-          attribute,
-          lang === "en"
-            ? original
-            : (translations[original]?.[lang === "hi" ? 0 : 1] || original)
-        );
-      }
-    });
+    const original = el.dataset[key] || el.getAttribute(attribute);
+    el.dataset[key] = original;
+
+    el.setAttribute(
+      attribute,
+      lang === "en"
+        ? original
+        : (translations[original]?.[lang === "hi" ? 0 : 1] || original)
+    );
+  }
+});
   });
-
   document.documentElement.lang = lang === "hi" ? "hi" : "en";
 }
 try {
