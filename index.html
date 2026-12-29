@@ -345,36 +345,15 @@ body.printing #printArea{display:block!important}
       <div class="field full">
         <label>Password</label>
         <input id="auth-password" type="password" placeholder="Enter your password" autocomplete="current-password">
+     <div class="form-actions">
+  <button type="button" id="login-btn">Log In</button>
+  <button type="button" id="signup-btn">Create Account</button>
+</div>
+<p id="auth-status" class="status hidden"></p>
       </div>
     </div>
 
-    <div class="btn-row">
-      <button class="btn btn-primary" id="login-btn" type="button">Log In</button>
-      <button class="btn btn-light" id="signup-btn" type="button">Create Account</button>
-    </div>
-    <div id="auth-status" class="status hidden" role="status"></div>
-    <p class="muted small" style="margin-top:15px">Your private shop records are linked to your signed-in account.</p>
-  </section>
-
-  <!-- ACCOUNT BAR -->
-  <section id="account-bar" class="account-bar hidden">
-    <div class="account-info">
-      <div class="avatar">MD</div>
-      <div>
-        <div class="account-email" id="user-email"></div>
-        <div class="account-note">Signed in to your private shop account.</div>
-      </div>
-    </div>
-    <button class="btn btn-red" id="logout-btn" type="button">Logout</button>
-  </section>
-
-  <!-- TOOLS -->
-  <section id="tools-area" class="hidden">
-    <div class="dashboard-top">
-      <div>
-        <h2>Your Digital Workspace</h2>
-        <p class="muted small" style="margin:6px 0 0">Choose a tool to get started.</p>
-      </div>
+    id="login-btn"
       <span class="hero-tag">✦ YOUR TOOLS</span>
     </div>
 
@@ -1276,6 +1255,52 @@ $("clear-ai").addEventListener("click",()=>{
 
 /* STARTUP */
 setDefaultDates();
+/* LOGIN AND SIGNUP BUTTONS */
+
+$("login-btn").addEventListener("click", async () => {
+  const email = $("auth-email").value.trim();
+  const password = $("auth-password").value;
+
+  if (!email || !password) {
+    showStatus("auth-status", "Email aur password bharo.", "error");
+    return;
+  }
+
+  const { error } = await supabaseClient.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  if (error) {
+    showStatus("auth-status", error.message, "error");
+  } else {
+    location.reload();
+  }
+});
+
+$("signup-btn").addEventListener("click", async () => {
+  const email = $("auth-email").value.trim();
+  const password = $("auth-password").value;
+
+  if (!email || !password) {
+    showStatus("auth-status", "Email aur password bharo.", "error");
+    return;
+  }
+
+  const { error } = await supabaseClient.auth.signUp({
+    email,
+    password,
+    options: {
+      emailRedirectTo: "https://mdarshad554.github.io/marriage-invoice-maker/"
+    }
+  });
+
+  if (error) {
+    showStatus("auth-status", error.message, "error");
+  } else {
+    showStatus("auth-status", "Account request submitted. Email check karo.", "success");
+  }
+});
 </script>
 </body>
 </html>
