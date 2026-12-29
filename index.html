@@ -1259,7 +1259,7 @@ async function sendAI(){
       body:{mode:"chat",prompt:question}
     });
     if(error)throw error;
-    const answer=data?.answer||data?.response||data?.message;
+const answer=data?.answer||data?.response||data?.message||data?.reply;
     if(!answer)throw new Error("The AI service returned an empty response.");
     addChatMessage(String(answer),"ai");
     hideStatus("ai-status");
