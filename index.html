@@ -712,25 +712,59 @@ window.addEventListener("afterprint",()=>{
   $("printArea").innerHTML="";
 });
 
-/* LANGUAGE SELECTOR */
-const translations={
-  hi:{
+
+/* LANGUAGE SELECTOR - FIXED */
+const translations = {
+  hi: {
+    "Free Online Tools | Create • Preview • Print":"मुफ्त ऑनलाइन टूल्स | बनाएं • देखें • प्रिंट करें",
+    "Useful digital tools,":"उपयोगी डिजिटल टूल्स,",
+    "ab simple tareeke se.":"अब आसान तरीके से।",
+    "Simple digital tools for shop, family and student work — create, preview and print.":"दुकान, परिवार और छात्रों के काम के लिए आसान डिजिटल टूल्स — बनाएं, देखें और प्रिंट करें।",
+    "✦ SIMPLE • USEFUL • DIGITAL":"✦ आसान • उपयोगी • डिजिटल",
+    "Welcome to Your Workspace":"आपके वर्कस्पेस में स्वागत है",
+    "Create an account or log in to use your private shop tools and student tools.":"अपने निजी दुकान और छात्र टूल्स इस्तेमाल करने के लिए अकाउंट बनाएं या लॉग इन करें।",
+    "Email address":"ईमेल पता",
+    "Password":"पासवर्ड",
+    "Log In":"लॉग इन",
+    "Create Account":"अकाउंट बनाएं",
+    "Your private shop records are linked to your signed-in account.":"आपकी निजी दुकान की जानकारी आपके अकाउंट से जुड़ी है।",
     "Your Digital Workspace":"आपका डिजिटल वर्कस्पेस",
     "Choose a tool to get started.":"शुरू करने के लिए कोई टूल चुनें।",
     "Marriage Biodata":"शादी का बायोडाटा",
     "Shop Invoice":"दुकान का बिल",
-    "Shop Due Manager":"उधार मैनेजर",
+    "Shop Due Manager":"दुकान का उधार मैनेजर",
     "Daily Sales & Expenses":"दैनिक बिक्री और खर्च",
     "Student Marksheet":"छात्र मार्कशीट",
     "Fee Receipt":"फीस रसीद",
-    "Student Report Card":"स्टूडेंट रिपोर्ट कार्ड",
+    "Student Report Card":"छात्र रिपोर्ट कार्ड",
     "MD AI Assistant":"MD AI सहायक",
+    "Create and print biodata":"बायोडाटा बनाएं और प्रिंट करें",
+    "Create shop bills":"दुकान के बिल बनाएं",
+    "Manage customer dues":"ग्राहकों का उधार मैनेज करें",
+    "Track daily transactions":"रोज़ के लेन-देन का हिसाब रखें",
+    "Prepare marksheets":"मार्कशीट बनाएं",
+    "Create fee receipts":"फीस रसीद बनाएं",
+    "Prepare report cards":"रिपोर्ट कार्ड बनाएं",
+    "Ask questions with AI":"AI से सवाल पूछें",
+    "About":"हमारे बारे में",
+    "About MD Arshad":"MD Arshad के बारे में",
+    "About This App":"इस ऐप के बारे में",
     "Logout":"लॉगआउट",
-    "Log In":"लॉग इन",
-    "Create Account":"खाता बनाएं",
-    "About":"जानकारी"
+    "All Tools":"सभी टूल्स"
   },
-  hing:{
+  hing: {
+    "Free Online Tools | Create • Preview • Print":"Free Online Tools | Banao • Preview • Print",
+    "Useful digital tools,":"Useful digital tools,",
+    "ab simple tareeke se.":"ab aur aasaan tareeke se.",
+    "Simple digital tools for shop, family and student work — create, preview and print.":"Shop, family aur students ke kaam ke liye simple digital tools — banao, dekho aur print karo.",
+    "✦ SIMPLE • USEFUL • DIGITAL":"✦ SIMPLE • USEFUL • DIGITAL",
+    "Welcome to Your Workspace":"Aapke Workspace mein Welcome",
+    "Create an account or log in to use your private shop tools and student tools.":"Apne private shop aur student tools use karne ke liye account banayein ya login karein.",
+    "Email address":"Email address",
+    "Password":"Password",
+    "Log In":"Login",
+    "Create Account":"Account Banayein",
+    "Your private shop records are linked to your signed-in account.":"Aapke private shop records aapke account se linked hain.",
     "Your Digital Workspace":"Aapka Digital Workspace",
     "Choose a tool to get started.":"Shuru karne ke liye koi tool choose karein.",
     "Marriage Biodata":"Marriage Biodata",
@@ -741,137 +775,58 @@ const translations={
     "Fee Receipt":"Fee Receipt",
     "Student Report Card":"Student Report Card",
     "MD AI Assistant":"MD AI Assistant",
+    "Create and print biodata":"Biodata banayein aur print karein",
+    "Create shop bills":"Shop bills banayein",
+    "Manage customer dues":"Customer dues manage karein",
+    "Track daily transactions":"Daily transactions ka record rakhein",
+    "Prepare marksheets":"Marksheets banayein",
+    "Create fee receipts":"Fee receipts banayein",
+    "Prepare report cards":"Report cards banayein",
+    "Ask questions with AI":"AI se questions poochhein",
+    "About":"About",
+    "About MD Arshad":"MD Arshad ke baare mein",
+    "About This App":"Is App ke baare mein",
     "Logout":"Logout",
-    "Log In":"Login",
-    "Create Account":"Account Banayein",
-    "About":"Hamare Baare Mein"
+    "All Tools":"All Tools"
   }
 };
-const originalTexts=new Map();
-function applyLanguage(lang){
-  document.querySelectorAll("[data-language-text]").forEach(el=>{
-    if(!originalTexts.has(el))originalTexts.set(el,el.textContent);
-    const original=originalTexts.get(el);
-    el.textContent=lang==="en"?original:(translations[lang]?.[original]||original);
-  });
-  document.documentElement.lang=lang==="hi"?"hi":"en";
-}
-$("languageSelect").addEventListener("change",e=>applyLanguage(e.target.value));
 
-/* AUTHENTICATION */
-function updateAuthUI(){
-  const logged=!!currentUser;
-  $("auth-card").classList.toggle("hidden",logged);
-  $("tools-area").classList.toggle("hidden",!logged);
-  $("account-bar").classList.toggle("hidden",!logged);
-  $("user-email").textContent=logged?(currentUser.email||"Signed in"):"";
-}
-async function loadCurrentSession(){
-  const {data,error}=await supabaseClient.auth.getSession();
-  if(error){
-    showStatus("auth-status","Could not check login status: "+error.message,"error");
-    return;
-  }
-  currentUser=data.session?.user||null;
-  updateAuthUI();
-  if(currentUser){
-    await loadCustomers();
-    await loadTransactions();
-  }
-}
-$("login-btn").addEventListener("click",async()=>{
-  const email=$("auth-email").value.trim();
-  const password=$("auth-password").value;
-  if(!email||!password){
-    showStatus("auth-status","Please enter your email and password.","error");
-    return;
-  }
-  const btn=$("login-btn");
-  btn.disabled=true;btn.textContent="Logging in...";
-  const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});
-  btn.disabled=false;btn.textContent="Log In";
-  if(error){
-    showStatus("auth-status",error.message,"error");
-    return;
-  }
-  currentUser=data.user;
-  updateAuthUI();
-  hideStatus("auth-status");
-  await loadCustomers();
-  await loadTransactions();
-});
-$("signup-btn").addEventListener("click",async()=>{
-  const email=$("auth-email").value.trim();
-  const password=$("auth-password").value;
-  if(!email||!password){
-    showStatus("auth-status","Please enter your email and password.","error");
-    return;
-  }
-  if(password.length<6){
-    showStatus("auth-status","Password must be at least 6 characters.","error");
-    return;
-  }
-  const btn=$("signup-btn");
-  btn.disabled=true;btn.textContent="Creating...";
-  const {data,error}=await supabaseClient.auth.signUp({
-    email,password,
-    options:{emailRedirectTo:"https://mdarshad554.github.io/marriage-invoice-maker/"}
-  });
-  btn.disabled=false;btn.textContent="Create Account";
-  if(error){
-    showStatus("auth-status",error.message,"error");
-    return;
-  }
-  if(data.session){
-    currentUser=data.user;
-    updateAuthUI();
-    await loadCustomers();
-    await loadTransactions();
-    showStatus("auth-status","Account created successfully.","success");
-  }else{
-    showStatus("auth-status","Account request submitted. Check your email for a confirmation link if email confirmation is enabled.","success");
-  }
-});
-$("logout-btn").addEventListener("click",async()=>{
-  const {error}=await supabaseClient.auth.signOut();
-  if(error){
-    alert("Logout failed: "+error.message);
-    return;
-  }
-  currentUser=null;
-  updateAuthUI();
-  customersCache=[];
-  transactionsCache=[];
-  closeAllPanels();
-});
-supabaseClient.auth.onAuthStateChange((_event,session)=>{
-  currentUser=session?.user||null;
-  updateAuthUI();
-});
-loadCurrentSession();
+const languageOriginals = new Map();
 
-/* TOOL NAVIGATION */
-function closeAllPanels(){
-  document.querySelectorAll(".tool-panel").forEach(panel=>panel.classList.add("hidden"));
-  document.querySelectorAll(".tool-card").forEach(card=>card.classList.remove("hidden"));
+function applyLanguage(lang) {
+  const walker = document.createTreeWalker(
+    document.body,
+    NodeFilter.SHOW_TEXT
+  );
+
+  let node;
+  while ((node = walker.nextNode())) {
+    const parent = node.parentElement;
+    if (!parent || ["SCRIPT","STYLE"].includes(parent.tagName)) continue;
+
+    if (!languageOriginals.has(node)) {
+      languageOriginals.set(node, node.nodeValue);
+    }
+
+    const original = languageOriginals.get(node);
+    const trimmed = original.trim();
+
+    if (!trimmed) continue;
+
+    const translated = lang === "en"
+      ? trimmed
+      : (translations[lang]?.[trimmed] || trimmed);
+
+    node.nodeValue = original.replace(trimmed, translated);
+  }
+
+  document.documentElement.lang = lang === "hi" ? "hi" : "en";
 }
-function openPanel(panelId){
-  if(!currentUser)return;
-  closeAllPanels();
-  document.querySelectorAll(".tool-card").forEach(card=>card.classList.add("hidden"));
-  const panel=$(panelId);
-  if(panel)panel.classList.remove("hidden");
-  panel?.scrollIntoView({behavior:"smooth",block:"start"});
-}
-document.querySelectorAll(".tool-card").forEach(card=>{
-  card.addEventListener("click",()=>openPanel(card.dataset.panel));
+
+$("languageSelect").addEventListener("change", event => {
+  applyLanguage(event.target.value);
 });
-document.querySelectorAll("[data-back]").forEach(btn=>{
-  btn.addEventListener("click",()=>{
-    closeAllPanels();
-    document.querySelector(".dashboard-top")?.scrollIntoView({behavior:"smooth"});
-  });
-});
+
 
 /* BIODATA */
 $("bio-photo").addEventListener("change",event=>{
