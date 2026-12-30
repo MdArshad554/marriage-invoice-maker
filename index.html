@@ -304,11 +304,33 @@ body.printing #printArea{display:block!important}
 .rating-stars{display:flex;gap:8px;flex-wrap:wrap}.rating-stars button{font-size:25px;border:0;background:transparent;color:#b7c0d1;padding:3px}.rating-stars button.selected{color:#e6a500}
 @media(max-width:760px){.tools-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.form-grid{grid-template-columns:1fr}.card{padding:16px}}
 
-/* Live preview, custom fields and share controls */
-.live-tools{margin-top:18px;padding:15px;border:1px solid #dce5f5;border-radius:15px;background:linear-gradient(135deg,#f7faff,#eef5ff)}
-.live-tools h4{margin:0 0 8px;color:#20345f}.live-preview{background:#fff;border:1px solid #e2e9f5;border-radius:11px;padding:12px;margin-top:12px;min-height:55px;max-height:240px;overflow:auto;font-size:12px;line-height:1.6}
-.live-preview table{min-width:0}.custom-field-row{display:grid;grid-template-columns:1fr 1.2fr 38px;gap:7px;margin:8px 0}.custom-field-row input{padding:9px}.grade-settings{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-top:12px}.grade-settings .field{max-width:170px}.live-grade{font-weight:800;color:#1d5cc7}
-@media(max-width:560px){.custom-field-row{grid-template-columns:1fr 1fr 34px}}
+/* LIVE WORKSPACE UPGRADE */
+.enhance-toolbar{display:flex;gap:9px;flex-wrap:wrap;margin:15px 0;padding:13px;border:1px solid #dce6ff;border-radius:14px;background:linear-gradient(120deg,#f0f5ff,#f0fffd)}
+.enhance-toolbar .btn{font-size:12px}
+.live-preview-card{margin:14px 0 18px;border:1px solid #d9e5ff;border-radius:15px;background:#fbfdff;overflow:hidden}
+.live-preview-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 15px;background:linear-gradient(90deg,#e9f0ff,#e7fbfa);font-weight:800;font-size:13px;color:#2445a8}
+.live-preview-body{padding:14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.preview-value{padding:10px 12px;border:1px solid #e7edf7;border-radius:10px;background:white;min-width:0}
+.preview-value small{display:block;color:#71809b;font-size:10px;font-weight:700;margin-bottom:5px}
+.preview-value strong{font-size:12px;overflow-wrap:anywhere;white-space:pre-wrap}
+.custom-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.custom-field-row{display:grid;grid-template-columns:minmax(0,1fr) 38px;gap:7px;align-items:end;padding:10px;border:1px dashed #cbd7ef;border-radius:12px;background:#fbfcff}
+.custom-field-row .field{min-width:0}
+.custom-field-row .remove-custom{height:40px;border:0;border-radius:9px;background:#fff0f1;color:#c33b49;font-weight:800}
+.subject-editor{margin:15px 0;padding:14px;border:1px solid #dce6f5;border-radius:14px;background:#fbfcff}
+.subject-editor-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.subject-grid-head,.subject-row{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 38px;gap:7px;align-items:center;margin-bottom:8px}
+.subject-grid-head{font-size:10px;color:#64728c;font-weight:800;padding:0 3px}
+.subject-row input{padding:9px;font-size:12px}
+.subject-row output{font-size:11px;font-weight:800;text-align:center;color:#2453c7}
+.subject-row button{height:38px;border:0;border-radius:9px;background:#fff0f1;color:#c33b49;font-weight:800}
+.marks-summary{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.marks-summary .stat{flex:1;min-width:110px;padding:11px}
+.marks-summary .stat strong{font-size:17px}
+.feature-box{border:1px solid #e2eafa;background:#f8faff;border-radius:14px;padding:14px;margin:14px 0}
+.feature-box h4{margin:0 0 7px}
+.live-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#12a66a;margin-right:6px;box-shadow:0 0 0 4px #12a66a1c}
+@media(max-width:560px){.live-preview-body,.custom-fields{grid-template-columns:1fr}.subject-grid-head,.subject-row{grid-template-columns:1.5fr .8fr .8fr .8fr 34px;gap:4px}.subject-row input{padding:8px 5px;font-size:11px}.enhance-toolbar .btn{flex:1}.live-preview-head{align-items:flex-start}}
 
 </style>
 </head>
@@ -1230,11 +1252,14 @@ function marksTable(subjects){
   const rows=subjects.map(s=>
     `<tr><td>${escapeHTML(s.name)}</td><td>${s.obtained}</td><td>${s.total}</td><td>${((s.obtained/s.total)*100).toFixed(1)}%</td></tr>`
   ).join("");
+  const passMark=Number(document.getElementById("ms-pass-mark")?.value || 33);
+  const grade=!total?"—":percent<passMark?"F":percent>=90?"A+":percent>=80?"A":percent>=70?"B":percent>=60?"C":percent>=50?"D":"E";
   return {
-    obtained,total,percent,
+    obtained,total,percent,grade,
     html:`<table><thead><tr><th>Subject</th><th>Obtained</th><th>Total</th><th>Percentage</th></tr></thead><tbody>${rows}</tbody></table>
     <h3 style="text-align:right">Total: ${obtained} / ${total}</h3>
-    <h3 style="text-align:right">Percentage: ${percent.toFixed(2)}%</h3>`
+    <h3 style="text-align:right">Percentage: ${percent.toFixed(2)}%</h3>
+    <h3 style="text-align:right">Grade: ${grade}</h3>`
   };
 }
 $("ms-print").addEventListener("click",()=>{
@@ -1272,6 +1297,7 @@ $("ms-photo-extract").addEventListener("click",async()=>{
     if(extracted.studentClass)$("ms-class").value=extracted.studentClass;
     if(extracted.rollNumber)$("ms-roll").value=extracted.rollNumber;
     if(Array.isArray(extracted.subjects))$("ms-data").value=extracted.subjects.map(x=>`${x.name||""}, ${x.obtained??""}, ${x.total??""}`).join("\n");
+    window.__syncMarksEditor?.();
     showStatus("ms-photo-status","Details filled. Please verify every field before printing.","success");
   }catch(e){showStatus("ms-photo-status","Photo extraction failed: "+(e.message||"Try again."),"error");}
   finally{btn.disabled=false;}
@@ -1622,36 +1648,170 @@ supabaseClient.auth.onAuthStateChange((event, session) => {
     showStatus("auth-status", "Supabase connection failed: " + (error.message || "Check your internet connection and reload."), "error");
   }
 })();
-</script>
-\n<script>
-/* ADDITIVE ENHANCEMENTS: live preview, custom fields, print and WhatsApp sharing.
-   Existing authentication, database tables, saved records and original tools are preserved. */
-(function(){
-  'use strict';
-  const panels=['biodata-panel','invoice-panel','due-panel','daily-panel','marksheet-panel','fee-panel','report-panel'];
+
+
+/* ============================================================
+   LIVE PREVIEW + CUSTOM FIELDS + SHARE + MARKS ENTRY UPGRADE
+   Additive UI layer: existing Supabase tables/auth are untouched.
+   ============================================================ */
+(function installLiveWorkspaceUpgrade(){
+  const panelIds=['biodata-panel','invoice-panel','due-panel','daily-panel','marksheet-panel','fee-panel','report-panel'];
   const customFields={};
-  const $id=id=>document.getElementById(id);
-  const safe=s=>String(s??'').replace(/[&<>\"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'}[c]));
-  const textValue=el=>{if(el.type==='file')return el.files?.[0]?.name||'';if(el.type==='checkbox')return el.checked?'Yes':'No';return (el.value||'').trim();};
-  const titleOf=panel=>panel.querySelector('.panel-header h3')?.textContent.trim()||'MD Arshad Digital Tools';
-  function fieldsFor(panel){return [...panel.querySelectorAll('.form-grid input:not([type=file]),.form-grid select,.form-grid textarea')].filter(el=>!el.closest('.live-tools')&&el.id).map(el=>({label:el.closest('.field')?.querySelector('label')?.textContent.trim()||el.id,value:textValue(el)})).filter(x=>x.value);}
-  function extrasFor(id){return customFields[id]||[];}
-  function allRows(panel){const id=panel.id;return [...fieldsFor(panel),...extrasFor(id).filter(x=>x.label.trim()||x.value.trim()).map(x=>({label:x.label,value:x.value}))];}
-  function tableText(panel){const table=panel.querySelector('table');if(!table)return '';return [...table.querySelectorAll('tr')].map(tr=>[...tr.querySelectorAll('th,td')].map(td=>td.innerText.trim()).join(' | ')).join('\\n');}
-  function renderPreview(panel){const box=panel.querySelector('.live-preview');if(!box)return;const rows=allRows(panel);let html=rows.length?'<table><tbody>'+rows.map(x=>`<tr><th>${safe(x.label)}</th><td>${safe(x.value)}</td></tr>`).join('')+'</tbody></table>':'<span class="muted">Form details yahan live dikhengi.</span>';const table=tableText(panel);if(table)html+='<hr><pre style="white-space:pre-wrap;font:inherit">'+safe(table)+'</pre>';if(panel.id==='marksheet-panel'||panel.id==='report-panel'){const ta=$id(panel.id==='marksheet-panel'?'ms-data':'rc-data');try{const subjects=(ta?.value||'').split(/\\n/).map(x=>x.trim()).filter(Boolean).map(line=>{const a=line.split(',').map(v=>v.trim());return {name:a[0],obt:Number(a[1]),total:Number(a[2])}}).filter(x=>x.name&&Number.isFinite(x.obt)&&Number.isFinite(x.total)&&x.total>0&&x.obt>=0&&x.obt<=x.total);const obt=subjects.reduce((a,x)=>a+x.obt,0),tot=subjects.reduce((a,x)=>a+x.total,0),pct=tot?obt/tot*100:0;const grade=gradeFor(pct,panel);html+=`<p><b>Total:</b> ${obt}/${tot} &nbsp; <b>Percentage:</b> ${pct.toFixed(2)}% &nbsp; <b>Grade:</b> ${grade}</p>`;}catch(e){}}box.innerHTML=html;}
-  function gradeFor(pct,panel){const settings=panel?.querySelector('.grade-settings');const pass=Number(settings?.querySelector('[data-pass]')?.value??33);if(pct<pass)return 'F';const ranges=[['A+',90],['A',80],['B',70],['C',60],['D',pass]];return (ranges.find(x=>pct>=x[1])||['F',0])[0];}
-  function addExtra(panel){const id=panel.id;customFields[id]??=[];customFields[id].push({label:'',value:''});renderExtra(panel);}
-  function renderExtra(panel){const id=panel.id,host=panel.querySelector('.custom-fields');if(!host)return;host.innerHTML='';(customFields[id]||[]).forEach((item,i)=>{const row=document.createElement('div');row.className='custom-field-row';row.innerHTML=`<input aria-label="Custom field name" placeholder="Column / field name" value="${safe(item.label)}"><input aria-label="Custom field value" placeholder="Value" value="${safe(item.value)}"><button type="button" class="remove-row" aria-label="Delete custom field">×</button>`;const inputs=row.querySelectorAll('input');inputs[0].addEventListener('input',e=>{item.label=e.target.value;renderPreview(panel)});inputs[1].addEventListener('input',e=>{item.value=e.target.value;renderPreview(panel)});row.querySelector('button').addEventListener('click',()=>{customFields[id].splice(i,1);renderExtra(panel);renderPreview(panel)});host.appendChild(row);});}
-  function shareText(panel){const rows=allRows(panel);const table=tableText(panel);return [titleOf(panel),'--------------------',...rows.map(x=>`${x.label}: ${x.value}`),table?'Records:\\n'+table:'','Shared from MD Arshad Digital Tools'].filter(Boolean).join('\\n');}
-  function printPanel(panel){const rows=allRows(panel);const table=tableText(panel);const html=`<h1>${safe(titleOf(panel))}</h1><table><tbody>${rows.map(x=>`<tr><th>${safe(x.label)}</th><td>${safe(x.value)}</td></tr>`).join('')}</tbody></table>${table?'<h3>Records</h3><pre style="white-space:pre-wrap">'+safe(table)+'</pre>':''}<p style="margin-top:35px">MD Arshad Digital Tools</p>`;if(typeof window.printDocument==='function')window.printDocument(html);else window.print();}
-  panels.forEach(id=>{const panel=$id(id);if(!panel)return;const wrap=document.createElement('section');wrap.className='live-tools no-print';wrap.innerHTML=`<h4>✨ Live Preview & Share</h4><p class="small muted">Form bharte hi preview update hoga. Apne extra columns/fields bhi add kar sakte hain.</p><div class="btn-row"><button type="button" class="btn btn-light add-custom">+ Add Column / Field</button><button type="button" class="btn btn-primary live-print">Print Details</button><button type="button" class="btn btn-green live-share">WhatsApp Share</button></div><div class="custom-fields"></div><div class="live-preview" aria-live="polite"></div>`;const anchor=panel.querySelector('.btn-row:last-of-type')||panel.querySelector('.panel-header');anchor.insertAdjacentElement('afterend',wrap);wrap.querySelector('.add-custom').addEventListener('click',()=>addExtra(panel));wrap.querySelector('.live-print').addEventListener('click',()=>printPanel(panel));wrap.querySelector('.live-share').addEventListener('click',()=>{const msg=shareText(panel);const url='https://wa.me/?text='+encodeURIComponent(msg);window.open(url,'_blank','noopener,noreferrer');});panel.addEventListener('input',()=>renderPreview(panel));panel.addEventListener('change',()=>renderPreview(panel));renderPreview(panel);});
-  // Include added fields in all existing print layouts without replacing their original templates.
-  if(typeof window.printDocument==='function'){const original=window.printDocument;window.printDocument=function(html){const active=document.querySelector('.tool-panel:not(.hidden)');if(active){const extra=extrasFor(active.id).filter(x=>x.label.trim()||x.value.trim());if(extra.length){html+=`<h3>Additional Details</h3><table><tbody>${extra.map(x=>`<tr><th>${safe(x.label||'Additional field')}</th><td>${safe(x.value)}</td></tr>`).join('')}</tbody></table>`;}}return original.call(this,html);};}
-  // Editable grading pass threshold and live percentage/grade display for marksheet and report card.
-  ['marksheet-panel','report-panel'].forEach((id)=>{const panel=$id(id);if(!panel)return;const box=document.createElement('div');box.className='grade-settings no-print';box.innerHTML='<div class="field"><label>Passing Percentage (%)</label><input data-pass type="number" min="0" max="100" value="33"></div><span class="small muted">Grade scale: A+ 90, A 80, B 70, C 60, D pass mark; F below pass mark.</span>';const form=panel.querySelector('.form-grid');form.insertAdjacentElement('afterend',box);box.addEventListener('input',()=>renderPreview(panel));});
-  // Append grade to the existing marksTable print result while preserving its original calculations.
-  if(typeof window.marksTable==='function'){const originalMarksTable=window.marksTable;window.marksTable=function(subjects){const result=originalMarksTable(subjects);const active=document.querySelector('.tool-panel:not(.hidden)');const pct=result.total?result.obtained/result.total*100:0;const pass=Number(active?.querySelector('[data-pass]')?.value??33);const grade=pct<pass?'F':pct>=90?'A+':pct>=80?'A':pct>=70?'B':pct>=60?'C':'D';result.grade=grade;result.html+=`<h3 style="text-align:right">Grade: ${grade}</h3>`;return result;};}
+  const panelTitles={
+    'biodata-panel':'Marriage Biodata','invoice-panel':'Shop Invoice','due-panel':'Shop Due Manager',
+    'daily-panel':'Daily Sales & Expenses','marksheet-panel':'Student Marksheet','fee-panel':'Fee Receipt','report-panel':'Student Report Card'
+  };
+  const fieldLabel=el=>{
+    const wrap=el.closest('.field');
+    return wrap?.querySelector('label')?.textContent?.trim() || el.dataset.customLabel || el.id || 'Detail';
+  };
+  const readPanelFields=panel=>{
+    const values=[];
+    panel.querySelectorAll('input:not([type=file]):not([type=button]):not([type=submit]),select,textarea').forEach(el=>{
+      if(el.closest('.custom-field-row')) return;
+      if(el.type==='checkbox'&&!el.checked)return;
+      const val=(el.value||'').trim();
+      if(val) values.push([fieldLabel(el),val]);
+    });
+    (customFields[panel.id]||[]).forEach(f=>{
+      const el=document.getElementById(f.id);
+      if(el&&el.value.trim())values.push([f.label,el.value.trim()]);
+    });
+    return values;
+  };
+  const panelTableText=panel=>{
+    if(panel.id==='due-panel') return [...panel.querySelectorAll('#customers-table tr')].map(tr=>[...tr.querySelectorAll('td')].slice(0,5).map(td=>td.innerText.trim()).join(' | ')).filter(Boolean).join('\n');
+    if(panel.id==='daily-panel') return [...panel.querySelectorAll('#daily-table tr')].map(tr=>[...tr.querySelectorAll('td')].slice(0,5).map(td=>td.innerText.trim()).join(' | ')).filter(Boolean).join('\n');
+    return '';
+  };
+  const makePreview=(panel,body)=>{
+    const fields=readPanelFields(panel);
+    const special=panel.id==='marksheet-panel'?document.getElementById('ms-live-summary')?.innerText:'';
+    const table=panelTableText(panel);
+    const cards=fields.length?fields.map(([k,v])=>`<div class="preview-value"><small>${escapeHTML(k)}</small><strong>${escapeHTML(v)}</strong></div>`).join(''):'<div class="muted small">Form mein details bharte hi yahan live preview dikhega.</div>';
+    body.innerHTML=cards+(special?`<div class="preview-value"><small>Marks Summary</small><strong>${escapeHTML(special)}</strong></div>`:'')+(table?`<div class="preview-value" style="grid-column:1/-1"><small>Saved Records Preview</small><strong>${escapeHTML(table)}</strong></div>`:'');
+  };
+  const addCustomField=panel=>{
+    const label=prompt('Naye field / column ka naam likhein:');
+    if(!label||!label.trim())return;
+    const clean=label.trim().slice(0,50);
+    const id='custom-'+panel.id+'-'+Date.now()+'-'+Math.floor(Math.random()*10000);
+    customFields[panel.id]??=[];customFields[panel.id].push({id,label:clean});
+    let holder=panel.querySelector('.custom-fields');
+    if(!holder){holder=document.createElement('div');holder.className='custom-fields';const toolbar=panel.querySelector('.enhance-toolbar');toolbar.insertAdjacentElement('afterend',holder);}
+    const row=document.createElement('div');row.className='custom-field-row';row.dataset.customId=id;
+    row.innerHTML=`<div class="field"><label for="${id}">${escapeHTML(clean)}</label><input id="${id}" data-custom-label="${escapeHTML(clean)}" placeholder="${escapeHTML(clean)}"></div><button class="remove-custom" type="button" aria-label="Remove field">×</button>`;
+    holder.appendChild(row);
+    row.querySelector('.remove-custom').addEventListener('click',()=>{customFields[panel.id]=customFields[panel.id].filter(f=>f.id!==id);row.remove();refresh(panel);});
+    row.querySelector('input').addEventListener('input',()=>refresh(panel));
+    refresh(panel);
+  };
+  const refresh=panel=>{const body=panel.querySelector('.live-preview-body');if(body)makePreview(panel,body);};
+  const panelText=panel=>{
+    const lines=[`MD Arshad Digital Tools - ${panelTitles[panel.id]}`];
+    readPanelFields(panel).forEach(([k,v])=>lines.push(`${k}: ${v}`));
+    if(panel.id==='marksheet-panel'&&document.getElementById('ms-live-summary'))lines.push(document.getElementById('ms-live-summary').innerText);
+    const table=panelTableText(panel);if(table)lines.push('Records:\n'+table);
+    return lines.join('\n');
+  };
+  const openWhatsApp=panel=>window.open('https://wa.me/?text='+encodeURIComponent(panelText(panel)),'_blank','noopener');
+  const printPanel=panel=>{
+    const id=panel.id;
+    window.__activePrintPanel=id;
+    if(id==='biodata-panel')return document.getElementById('bio-print').click();
+    if(id==='invoice-panel')return document.getElementById('inv-print').click();
+    if(id==='marksheet-panel')return document.getElementById('ms-print').click();
+    if(id==='fee-panel')return document.getElementById('fee-print').click();
+    if(id==='report-panel')return document.getElementById('rc-print').click();
+    const table=id==='due-panel'?document.querySelector('#customers-table')?.closest('table'):document.querySelector('#daily-table')?.closest('table');
+    const heading=panelTitles[id];
+    const rows=table?table.outerHTML:'<p>No records available.</p>';
+    printDocument(`<h1>${escapeHTML(heading)}</h1><p>Printed on: ${escapeHTML(today())}</p>${rows}`);
+  };
+  panelIds.forEach(id=>{
+    const panel=document.getElementById(id);if(!panel)return;
+    const toolbar=document.createElement('div');toolbar.className='enhance-toolbar no-print';
+    toolbar.innerHTML='<button type="button" class="btn btn-light" data-live-add>＋ Add Field / Column</button><button type="button" class="btn btn-primary" data-live-print>🖨 Print / Save PDF</button><button type="button" class="btn btn-green" data-live-wa>WhatsApp Share</button>';
+    const preview=document.createElement('div');preview.className='live-preview-card no-print';
+    preview.innerHTML='<div class="live-preview-head"><span><i class="live-dot"></i>LIVE PREVIEW</span><span class="small">Automatically updates</span></div><div class="live-preview-body"></div>';
+    const header=panel.querySelector('.panel-header');header.insertAdjacentElement('afterend',toolbar);toolbar.insertAdjacentElement('afterend',preview);
+    toolbar.querySelector('[data-live-add]').addEventListener('click',()=>addCustomField(panel));
+    toolbar.querySelector('[data-live-print]').addEventListener('click',()=>printPanel(panel));
+    toolbar.querySelector('[data-live-wa]').addEventListener('click',()=>openWhatsApp(panel));
+    panel.addEventListener('input',()=>refresh(panel));panel.addEventListener('change',()=>refresh(panel));
+    refresh(panel);
+  });
+
+  // Structured marks editor: keeps the original textarea in sync for existing print/Excel logic.
+  const msPanel=document.getElementById('marksheet-panel');
+  if(msPanel){
+    const original=document.getElementById('ms-data');
+    const editor=document.createElement('div');editor.className='subject-editor no-print';editor.innerHTML=`
+      <div class="subject-editor-head"><strong>📘 Subject-wise Marks Entry</strong><button type="button" class="btn btn-light" id="ms-add-subject">＋ Add Subject</button></div>
+      <div class="subject-grid-head"><span>Subject</span><span>Obtained</span><span>Total</span><span>%</span><span></span></div>
+      <div id="ms-subject-rows"></div>
+      <div class="marks-summary" id="ms-live-summary-cards"><div class="stat"><span>Total Marks</span><strong id="ms-live-total">0 / 0</strong></div><div class="stat"><span>Percentage</span><strong id="ms-live-percent">0.00%</strong></div><div class="stat"><span>Grade</span><strong id="ms-live-grade">—</strong></div></div>
+      <div class="field" style="max-width:180px;margin-top:10px"><label>Pass Percentage</label><input id="ms-pass-mark" type="number" min="0" max="100" value="33"></div>`;
+    original.insertAdjacentElement('beforebegin',editor);original.closest('.field').classList.add('hidden');
+    const rows=document.getElementById('ms-subject-rows');
+    const addRow=(name='',obtained='',total='100')=>{
+      const row=document.createElement('div');row.className='subject-row';
+      row.innerHTML=`<input class="sub-name" aria-label="Subject" placeholder="Subject" value="${escapeHTML(name)}"><input class="sub-obtained" aria-label="Obtained marks" type="number" min="0" step="any" placeholder="0" value="${escapeHTML(obtained)}"><input class="sub-total" aria-label="Total marks" type="number" min="0.01" step="any" placeholder="100" value="${escapeHTML(total)}"><output class="sub-percent">—</output><button type="button" aria-label="Remove subject">×</button>`;
+      rows.appendChild(row);row.querySelectorAll('input').forEach(i=>i.addEventListener('input',updateMarks));row.querySelector('button').addEventListener('click',()=>{if(rows.children.length>1)row.remove();updateMarks();});
+    };
+    const updateMarks=()=>{
+      let obtained=0,total=0,valid=true;const lines=[];
+      rows.querySelectorAll('.subject-row').forEach(row=>{
+        const name=row.querySelector('.sub-name').value.trim(),o=row.querySelector('.sub-obtained').value,t=row.querySelector('.sub-total').value;
+        const ov=Number(o),tv=Number(t),ok=name&&o!==''&&t!==''&&Number.isFinite(ov)&&Number.isFinite(tv)&&tv>0&&ov>=0&&ov<=tv;
+        row.querySelector('.sub-percent').textContent=ok?(ov/tv*100).toFixed(1)+'%':'—';
+        if(name&&o!==''&&t!==''){if(ok){obtained+=ov;total+=tv;lines.push(`${name}, ${ov}, ${tv}`);}else valid=false;}
+      });
+      original.value=lines.join('\n');
+      const pct=total?obtained/total*100:0;const pass=Number(document.getElementById('ms-pass-mark').value||33);
+      const grade=!total?'—':!valid?'Check marks':pct<pass?'F':pct>=90?'A+':pct>=80?'A':pct>=70?'B':pct>=60?'C':pct>=50?'D':'E';
+      document.getElementById('ms-live-total').textContent=`${obtained} / ${total}`;
+      document.getElementById('ms-live-percent').textContent=total?pct.toFixed(2)+'%':'0.00%';
+      document.getElementById('ms-live-grade').textContent=grade;
+      const summary=`Total ${obtained}/${total} • ${pct.toFixed(2)}% • Grade ${grade}`;
+      let live=document.getElementById('ms-live-summary');if(!live){live=document.createElement('div');live.id='ms-live-summary';live.className='small muted';editor.appendChild(live);}live.textContent=summary;
+      refresh(msPanel);
+    };
+    document.getElementById('ms-add-subject').addEventListener('click',()=>{addRow();updateMarks();});
+    document.getElementById('ms-pass-mark').addEventListener('input',updateMarks);
+    const syncMarksEditor=()=>{rows.innerHTML='';const txt=original.value.trim();if(txt)txt.split(/\n/).forEach(line=>{const a=line.split(',').map(x=>x.trim());if(a.length===3)addRow(a[0],a[1],a[2]);});if(!rows.children.length)addRow();updateMarks();};
+    window.__syncMarksEditor=syncMarksEditor;
+    const oldData=original.value.trim();if(oldData){oldData.split(/\n/).forEach(line=>{const a=line.split(',').map(x=>x.trim());if(a.length===3)addRow(a[0],a[1],a[2]);});}else{addRow('English','','100');addRow('Maths','','100');addRow('Science','','100');}
+    updateMarks();
+  }
+
+  // Include custom details in fee, biodata and report card printouts without altering existing data.
+  const customRows=panel=> (customFields[panel.id]||[]).map(f=>{const el=document.getElementById(f.id);return el&&el.value.trim()?`<tr><th>${escapeHTML(f.label)}</th><td>${escapeHTML(el.value)}</td></tr>`:''}).join('');
+  // Set the active panel before its existing print handler executes.
+  const printPanelMap={'bio-print':'biodata-panel','inv-print':'invoice-panel','ms-print':'marksheet-panel','fee-print':'fee-panel','rc-print':'report-panel'};
+  Object.entries(printPanelMap).forEach(([buttonId,panelId])=>document.getElementById(buttonId)?.addEventListener('click',()=>{window.__activePrintPanel=panelId;},true));
+  // Include added custom fields in the actual print document before the browser print dialog opens.
+  const basePrintDocument=printDocument;
+  printDocument=function(html){
+    const panel=document.getElementById(window.__activePrintPanel||'');
+    const rows=panel?customRows(panel):'';
+    basePrintDocument(html+(rows?`<h3>Additional Details</h3><table>${rows}</table>`:''));
+  };
+  // AI chat has no form columns, but still gets its own live chat preview and WhatsApp/print actions.
+  const aiPanel=document.getElementById('ai-panel');
+  if(aiPanel){
+    const aiToolbar=document.createElement('div');aiToolbar.className='enhance-toolbar no-print';
+    aiToolbar.innerHTML='<button type="button" class="btn btn-green" id="ai-share-whatsapp">WhatsApp Share Chat</button><button type="button" class="btn btn-primary" id="ai-print-chat">Print Chat / Save PDF</button>';
+    const aiPreview=document.createElement('div');aiPreview.className='live-preview-card no-print';
+    aiPreview.innerHTML='<div class="live-preview-head"><span><i class="live-dot"></i>LIVE CHAT PREVIEW</span></div><div class="live-preview-body" id="ai-live-preview"></div>';
+    aiPanel.querySelector('.panel-header').insertAdjacentElement('afterend',aiToolbar);aiToolbar.insertAdjacentElement('afterend',aiPreview);
+    const refreshAI=()=>{const chat=document.getElementById('ai-chat');document.getElementById('ai-live-preview').innerHTML=`<div class="preview-value" style="grid-column:1/-1"><small>Conversation</small><strong>${escapeHTML(chat?.innerText||'Chat messages will appear here.')}</strong></div>`;};
+    const observer=new MutationObserver(refreshAI);observer.observe(document.getElementById('ai-chat'),{childList:true,subtree:true,characterData:true});refreshAI();
+    document.getElementById('ai-share-whatsapp').addEventListener('click',()=>{const text=document.getElementById('ai-chat')?.innerText||'MD AI Chat';window.open('https://wa.me/?text='+encodeURIComponent('MD AI Assistant\n'+text),'_blank','noopener');});
+    document.getElementById('ai-print-chat').addEventListener('click',()=>printDocument(`<h1>MD AI Assistant Chat</h1><pre style="white-space:pre-wrap;font:14px Arial">${escapeHTML(document.getElementById('ai-chat')?.innerText||'No chat messages')}</pre>`));
+  }
 })();
-</script>\n
+
+</script>
 </body>
 </html>
