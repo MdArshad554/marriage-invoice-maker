@@ -1751,8 +1751,9 @@ supabaseClient.auth.onAuthStateChange((event, session) => {
     (customFields[panel.id]||[]).forEach(f=>{
       const el=document.getElementById(f.id);
       const val=(el?.value||'').trim();
-      // Keep blank optional fields out of the live preview until the user fills them.
-      if(val) values.push([f.label,val]);
+      // For invoices, show optional added fields only after a value is entered.
+      if(panel.id==='invoice-panel'&&!val)return;
+      values.push([f.label,val||'Not provided']);
     });
     return values;
   };
@@ -1913,7 +1914,7 @@ supabaseClient.auth.onAuthStateChange((event, session) => {
   }
 
   // Include custom details in fee, biodata and report card printouts without altering existing data.
-  const customRows=panel=> (customFields[panel.id]||[]).map(f=>{const el=document.getElementById(f.id);const val=(el?.value||'').trim();return val?`<tr><th>${escapeHTML(f.label)}</th><td>${escapeHTML(val)}</td></tr>`:''}).join('');
+  const customRows=panel=> (customFields[panel.id]||[]).map(f=>{const el=document.getElementById(f.id);return `<tr><th>${escapeHTML(f.label)}</th><td>${escapeHTML(el&&el.value.trim()?el.value.trim():'Not provided')}</td></tr>`}).join('');
 
   // Set the active panel before its existing print handler executes.
   const printPanelMap={'bio-print':'biodata-panel','inv-print':'invoice-panel','ms-print':'marksheet-panel','fee-print':'fee-panel','rc-print':'report-panel'};
