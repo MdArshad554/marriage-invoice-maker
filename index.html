@@ -332,6 +332,38 @@ body.printing #printArea{display:block!important}
 .live-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#12a66a;margin-right:6px;box-shadow:0 0 0 4px #12a66a1c}
 @media(max-width:560px){.live-preview-body,.custom-fields{grid-template-columns:1fr}.subject-grid-head,.subject-row{grid-template-columns:1.5fr .8fr .8fr .8fr 34px;gap:4px}.subject-row input{padding:8px 5px;font-size:11px}.enhance-toolbar .btn{flex:1}.live-preview-head{align-items:flex-start}}
 
+
+/* CONSISTENT TOOLBAR + COLOURFUL BRANDED PRINT DESIGN */
+.enhance-toolbar{position:relative;display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0 14px!important;padding:13px!important;border:1px solid #d7e3ff!important;border-radius:15px;background:linear-gradient(115deg,#eaf0ff 0%,#f2edff 48%,#e7fbf8 100%)!important;box-shadow:0 7px 20px rgba(49,91,234,.07)}
+.enhance-toolbar .btn{min-height:40px;box-shadow:0 3px 9px rgba(35,55,100,.08)}
+.live-preview-card{margin:0 0 18px!important;border:1px solid #cfddff!important;box-shadow:0 8px 22px rgba(49,91,234,.06)}
+.live-preview-head{background:linear-gradient(100deg,#dfe9ff,#f0e7ff 52%,#dcf8f3)!important;color:#243f9d!important}
+.live-preview-body{background:linear-gradient(135deg,#fbfcff,#f7fffd)}
+.print-sheet{position:relative;max-width:850px;margin:20px auto;padding:28px 32px 24px;border:1px solid #dce5f5;border-top:7px solid #315bea;border-radius:16px;box-shadow:0 12px 35px rgba(30,48,90,.10);overflow:hidden}
+.print-brand{display:flex;align-items:center;gap:13px;padding:0 0 17px;margin-bottom:22px;border-bottom:2px solid #e5eaff;position:relative}
+.print-brand-logo{width:48px;height:48px;flex:0 0 48px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(135deg,#315bea,#16b8c8);color:#fff;font:800 19px Inter,Arial,sans-serif;box-shadow:0 5px 14px #315bea35}
+.print-brand-name{font:800 15px Inter,Arial,sans-serif;letter-spacing:.6px;color:#172b60}
+.print-brand-tagline{font:600 10px Inter,Arial,sans-serif;color:#71809b;margin-top:4px}
+.print-brand-mark{margin-left:auto;color:#e4a82b;font-size:25px}
+.print-document-content{color:#17233f;font:13px/1.65 Inter,Arial,sans-serif}
+.print-document-content h1{color:#173b9c;font-size:24px;text-align:center;margin:10px 0 12px}
+.print-document-content h2{color:#315bea;text-align:center;font-size:19px;margin:10px 0 16px}
+.print-document-content h3{color:#243f9d;border-bottom:2px solid #e7edff;padding-bottom:6px}
+.print-document-content p{line-height:1.7}
+.print-document-content table{width:100%;border-collapse:collapse;margin:15px 0;min-width:0;border-radius:9px;overflow:hidden}
+.print-document-content th{background:#e8efff!important;color:#203d91!important;font-weight:800}
+.print-document-content td{background:#fff;color:#263653}
+.print-document-content th,.print-document-content td{border:1px solid #d7e1f3;padding:10px;text-align:left;font-size:12px}
+.print-brand-footer{display:flex;justify-content:space-between;gap:12px;margin-top:26px;padding-top:10px;border-top:1px solid #e4eaf5;color:#77839a;font:10px Inter,Arial,sans-serif}
+@page{size:auto;margin:12mm}
+@media print{
+  .print-sheet{max-width:none;margin:0;padding:18px 20px;border:0;border-top:6px solid #315bea;border-radius:0;box-shadow:none;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .print-brand-logo,.print-document-content th{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .print-document-content table{page-break-inside:auto}
+  .print-document-content tr{page-break-inside:avoid;page-break-after:auto}
+}
+@media(max-width:560px){.enhance-toolbar{display:grid;grid-template-columns:1fr 1fr}.enhance-toolbar [data-live-add]{grid-column:1/-1}.print-sheet{padding:16px}.print-brand-name{font-size:12px}}
+
 </style>
 </head>
 
@@ -794,7 +826,9 @@ function setDefaultDates(){
   });
 }
 function printDocument(html){
-  $("printArea").innerHTML='<div class="print-sheet">'+html+'</div>';
+  const brandHeader=`<div class="print-brand"><div class="print-brand-logo">MD</div><div><div class="print-brand-name">MD ARSHAD DIGITAL TOOLS</div><div class="print-brand-tagline">Create • Preview • Print</div></div><div class="print-brand-mark">✦</div></div>`;
+  const brandFooter=`<div class="print-brand-footer"><span>Prepared with MD Arshad Digital Tools</span><span>${escapeHTML(today())}</span></div>`;
+  $("printArea").innerHTML='<div class="print-sheet">'+brandHeader+'<div class="print-document-content">'+html+'</div>'+brandFooter+'</div>';
   document.body.classList.add("printing");
   setTimeout(()=>window.print(),150);
 }
@@ -1033,6 +1067,7 @@ $("inv-whatsapp").addEventListener("click",()=>{
     `${item.name} x ${item.qty} = ${money(item.qty*item.price)}`
   ).join("\n");
   const message=[
+    "✦ MD ARSHAD DIGITAL TOOLS ✦",
     `Invoice: ${$("inv-number").value}`,
     `Shop: ${$("inv-shop").value}`,
     `Customer: ${$("inv-customer").value}`,
@@ -1714,7 +1749,17 @@ supabaseClient.auth.onAuthStateChange((event, session) => {
     const table=panelTableText(panel);if(table)lines.push('Records:\n'+table);
     return lines.join('\n');
   };
-  const openWhatsApp=panel=>window.open('https://wa.me/?text='+encodeURIComponent(panelText(panel)),'_blank','noopener');
+  const openWhatsApp=panel=>{
+    const entered=prompt('WhatsApp number (10-digit India number or country code ke saath). Blank chhodein to WhatsApp contact choose kar sakte hain.');
+    if(entered===null)return;
+    let digits=String(entered).replace(/\D/g,'');
+    if(digits.length===10)digits='91'+digits;
+    if(digits && (digits.length<10 || digits.length>15)){alert('Please enter a valid WhatsApp number with country code.');return;}
+    const message='✦ MD ARSHAD DIGITAL TOOLS ✦\nCreate • Preview • Print\n\n'+panelText(panel)+'\n\n— Shared using MD Arshad Digital Tools';
+    const url='https://wa.me/'+digits+'?text='+encodeURIComponent(message);
+    const opened=window.open(url,'_blank','noopener,noreferrer');
+    if(!opened)alert('WhatsApp open nahi hua. Browser popup permission allow karke dobara try karein.');
+  };
   const printPanel=panel=>{
     const id=panel.id;
     window.__activePrintPanel=id;
@@ -1734,7 +1779,10 @@ supabaseClient.auth.onAuthStateChange((event, session) => {
     toolbar.innerHTML='<button type="button" class="btn btn-light" data-live-add>＋ Add Field / Column</button><button type="button" class="btn btn-primary" data-live-print>🖨 Print / Save PDF</button><button type="button" class="btn btn-green" data-live-wa>WhatsApp Share</button>';
     const preview=document.createElement('div');preview.className='live-preview-card no-print';
     preview.innerHTML='<div class="live-preview-head"><span><i class="live-dot"></i>LIVE PREVIEW</span><span class="small">Automatically updates</span></div><div class="live-preview-body"></div>';
-    const header=panel.querySelector('.panel-header');header.insertAdjacentElement('afterend',toolbar);toolbar.insertAdjacentElement('afterend',preview);
+    const header=panel.querySelector('.panel-header');
+    if(header){header.insertAdjacentElement('afterend',toolbar);toolbar.insertAdjacentElement('afterend',preview);}
+    else{panel.insertBefore(preview,panel.firstChild);panel.insertBefore(toolbar,preview);}
+    toolbar.dataset.workspaceActions='top';
     toolbar.querySelector('[data-live-add]').addEventListener('click',()=>addCustomField(panel));
     toolbar.querySelector('[data-live-print]').addEventListener('click',()=>printPanel(panel));
     toolbar.querySelector('[data-live-wa]').addEventListener('click',()=>openWhatsApp(panel));
@@ -1807,7 +1855,15 @@ supabaseClient.auth.onAuthStateChange((event, session) => {
     aiPanel.querySelector('.panel-header').insertAdjacentElement('afterend',aiToolbar);aiToolbar.insertAdjacentElement('afterend',aiPreview);
     const refreshAI=()=>{const chat=document.getElementById('ai-chat');document.getElementById('ai-live-preview').innerHTML=`<div class="preview-value" style="grid-column:1/-1"><small>Conversation</small><strong>${escapeHTML(chat?.innerText||'Chat messages will appear here.')}</strong></div>`;};
     const observer=new MutationObserver(refreshAI);observer.observe(document.getElementById('ai-chat'),{childList:true,subtree:true,characterData:true});refreshAI();
-    document.getElementById('ai-share-whatsapp').addEventListener('click',()=>{const text=document.getElementById('ai-chat')?.innerText||'MD AI Chat';window.open('https://wa.me/?text='+encodeURIComponent('MD AI Assistant\n'+text),'_blank','noopener');});
+    document.getElementById('ai-share-whatsapp').addEventListener('click',()=>{
+      const entered=prompt('WhatsApp number (10-digit India number or country code ke saath). Blank chhodein to contact choose karein.');
+      if(entered===null)return;
+      let digits=String(entered).replace(/\D/g,'');if(digits.length===10)digits='91'+digits;
+      if(digits&&(digits.length<10||digits.length>15)){alert('Please enter a valid WhatsApp number with country code.');return;}
+      const text='✦ MD ARSHAD DIGITAL TOOLS ✦\nMD AI Assistant\n\n'+(document.getElementById('ai-chat')?.innerText||'MD AI Chat')+'\n\n— Shared using MD Arshad Digital Tools';
+      const opened=window.open('https://wa.me/'+digits+'?text='+encodeURIComponent(text),'_blank','noopener,noreferrer');
+      if(!opened)alert('WhatsApp open nahi hua. Browser popup permission allow karein.');
+    });
     document.getElementById('ai-print-chat').addEventListener('click',()=>printDocument(`<h1>MD AI Assistant Chat</h1><pre style="white-space:pre-wrap;font:14px Arial">${escapeHTML(document.getElementById('ai-chat')?.innerText||'No chat messages')}</pre>`));
   }
 })();
