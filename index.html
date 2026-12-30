@@ -413,6 +413,15 @@ body.printing #printArea{display:block!important}
 .custom-field-row.custom-field-inline .field{margin:0;min-width:0}
 .custom-field-row.custom-field-inline .remove-custom{height:42px;margin-bottom:0}
 
+
+/* BUSINESS + SCHOOL MANAGEMENT MODULES */
+.management-note{padding:12px 14px;border-radius:12px;background:linear-gradient(110deg,#edf3ff,#e9fbf7);border:1px solid #dbe7ff;color:#405276;font-size:12px;line-height:1.6;margin:12px 0}
+.ad-slot{display:none;min-height:100px;margin:22px auto;padding:12px;border:1px dashed #c8d2e4;border-radius:12px;background:#fafcff;text-align:center;color:#71809b;font-size:11px}
+.guide-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.guide-card{padding:16px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(135deg,#fff,#f7faff)}
+.guide-card h3{font-size:14px;margin:0 0 8px}.guide-card p{font-size:12px;line-height:1.65;color:var(--muted);margin:0}
+@media(max-width:600px){.guide-grid{grid-template-columns:1fr}}
+
 </style>
 </head>
 
@@ -538,6 +547,16 @@ body.printing #printArea{display:block!important}
         <span class="tool-icon">📊</span>
         <strong>Daily Sales &amp; Expenses</strong>
         <span>Track daily transactions</span>
+      </button>
+      <button class="tool-card" type="button" data-panel="inventory-panel">
+        <span class="tool-icon">📦</span>
+        <strong>Stock Management</strong>
+        <span>Track stock and low inventory</span>
+      </button>
+      <button class="tool-card" type="button" data-panel="students-panel">
+        <span class="tool-icon">🏫</span>
+        <strong>School Student Records</strong>
+        <span>Manage student directory</span>
       </button>
       <button class="tool-card" type="button" data-panel="marksheet-panel">
         <span class="tool-icon">🎓</span>
@@ -688,6 +707,41 @@ body.printing #printArea{display:block!important}
       </div>
     </section>
 
+    <!-- STOCK MANAGEMENT -->
+    <section id="inventory-panel" class="card tool-panel hidden">
+      <div class="panel-header"><h3>📦 Shop Stock Management</h3><button class="btn btn-outline back-btn" data-back>← All Tools</button></div>
+      <p class="card-subtitle">Maintain a private stock list, update quantities and see low-stock items.</p>
+      <div class="management-note">Stock data is saved to your signed-in account. Add products, record current quantity and set a low-stock alert level.</div>
+      <div class="form-grid">
+        <div class="field"><label>Product Name</label><input id="stock-name" maxlength="120" placeholder="e.g. Rice 5kg"></div>
+        <div class="field"><label>SKU / Product Code (optional)</label><input id="stock-sku" maxlength="60" placeholder="SKU-001"></div>
+        <div class="field"><label>Quantity</label><input id="stock-qty" type="number" min="0" step="1" placeholder="0"></div>
+        <div class="field"><label>Low Stock Alert At</label><input id="stock-min" type="number" min="0" step="1" value="5"></div>
+        <div class="field"><label>Cost Price (₹)</label><input id="stock-cost" type="number" min="0" step="0.01" placeholder="0"></div>
+        <div class="field"><label>Selling Price (₹)</label><input id="stock-price" type="number" min="0" step="0.01" placeholder="0"></div>
+      </div>
+      <div class="btn-row"><button class="btn btn-primary" id="stock-save" type="button">Save Product</button><button class="btn btn-outline" id="stock-refresh" type="button">Refresh</button></div>
+      <p id="stock-status" class="status hidden"></p>
+      <div class="stats-grid"><div class="stat"><span>Total Products</span><strong id="stock-count">0</strong></div><div class="stat"><span>Units in Stock</span><strong id="stock-units">0</strong></div><div class="stat"><span>Low Stock Items</span><strong id="stock-low">0</strong></div></div>
+      <div class="table-wrap"><table><thead><tr><th>Product</th><th>SKU</th><th>Qty</th><th>Cost</th><th>Sell</th><th>Stock Value</th><th>Action</th></tr></thead><tbody id="stock-table"><tr><td colspan="7" class="empty">No products loaded.</td></tr></tbody></table></div>
+    </section>
+
+    <!-- SCHOOL STUDENT RECORDS -->
+    <section id="students-panel" class="card tool-panel hidden">
+      <div class="panel-header"><h3>🏫 School Student Records</h3><button class="btn btn-outline back-btn" data-back>← All Tools</button></div>
+      <p class="card-subtitle">A private student directory for authorised school use. Obtain appropriate school/parent permission before storing student data.</p>
+      <div class="management-note">This module stores basic student records. Keep access restricted and only enter information you are authorised to manage.</div>
+      <div class="form-grid">
+        <div class="field"><label>Student Name</label><input id="student-name" maxlength="120" placeholder="Full name"></div>
+        <div class="field"><label>Admission / Roll Number</label><input id="student-roll" maxlength="60" placeholder="Roll or admission number"></div>
+        <div class="field"><label>Class</label><input id="student-class" maxlength="40" placeholder="e.g. Class 8"></div>
+        <div class="field"><label>Guardian Contact (optional)</label><input id="student-contact" maxlength="30" placeholder="Contact number"></div>
+      </div>
+      <div class="btn-row"><button class="btn btn-primary" id="student-save" type="button">Save Student</button><button class="btn btn-outline" id="student-refresh" type="button">Refresh Records</button></div>
+      <p id="student-status" class="status hidden"></p>
+      <div class="table-wrap"><table><thead><tr><th>Student</th><th>Roll / Admission</th><th>Class</th><th>Guardian Contact</th><th>Action</th></tr></thead><tbody id="students-table"><tr><td colspan="5" class="empty">No students loaded.</td></tr></tbody></table></div>
+    </section>
+
     <!-- MARKSHEET -->
     <section id="marksheet-panel" class="card tool-panel hidden">
       <div class="panel-header">
@@ -778,6 +832,19 @@ body.printing #printArea{display:block!important}
     </section>
   </section>
 
+  <!-- LEARN & GUIDES: useful public information; ad slots remain disabled until approved publisher setup -->
+  <section id="learn-guides" class="card">
+    <h2 class="card-title">📘 Learn &amp; Guides</h2>
+    <p class="card-subtitle">Simple guides for shop owners, students and school staff.</p>
+    <div class="guide-grid">
+      <article class="guide-card"><h3>🧾 Shop hisaab kaise rakhein?</h3><p>Roz ki sales, expenses aur customer payments ko alag-alag record karein. Har entry ki date aur receipt sambhal kar rakhein. Month-end par total income aur expenses compare karein.</p></article>
+      <article class="guide-card"><h3>📦 Stock management basics</h3><p>Har product ka naam, quantity, purchase cost aur selling price likhein. Naya stock aane aur bikne par quantity update karein. Minimum quantity set karke stock-out se pehle reorder plan banayein.</p></article>
+      <article class="guide-card"><h3>🏫 Student records responsibly</h3><p>Student records sirf authorised school work ke liye rakhein. Sirf zaroori information collect karein, access limited rakhein aur school ki retention policy follow karein.</p></article>
+      <article class="guide-card"><h3>📊 Monthly business report</h3><p>Sales, expenses, customer dues aur available stock ko month-wise review karein. Sales minus expenses ek basic operating balance deta hai; ise final profit na samjhein jab tak sabhi costs include na hon.</p></article>
+    </div>
+    <div id="ad-slot-guides" class="ad-slot" aria-label="Advertisement">Advertisement space — available after publisher approval and configuration.</div>
+  </section>
+
   <section id="rating-card" class="card">
     <h2 class="card-title">⭐ Rate MD Arshad Digital Tools</h2><p class="card-subtitle">Apna experience rate karein. Rating aapke account ke saath save hogi.</p>
     <div class="rating-stars" id="rating-stars"><button type="button" data-rating="1">★</button><button type="button" data-rating="2">★</button><button type="button" data-rating="3">★</button><button type="button" data-rating="4">★</button><button type="button" data-rating="5">★</button></div>
@@ -793,7 +860,7 @@ body.printing #printArea{display:block!important}
     </div>
     <div class="about-card">
       <h3>✨ About This App</h3>
-      <p>MD Arshad Digital Tools is a collection of simple tools made to help with everyday work.<br><br>It includes marriage biodata, shop invoices, private shop dues, daily sales and expenses, student marksheets, fee receipts, report cards and an AI chat assistant.</p>
+      <p>MD Arshad Digital Tools is a collection of simple tools made to help with everyday work.<br><br>It includes document tools, shop stock management, customer dues, daily sales and expenses, school student records, student marksheets, fee receipts, report cards and an AI chat assistant.</p>
     </div>
   </section>
 
@@ -839,6 +906,8 @@ let recoveryMode = initialRecoveryUrl.searchParams.get("type") === "recovery" ||
   new URLSearchParams(initialRecoveryUrl.hash.replace(/^#/, "")).get("type") === "recovery";
 let customersCache = [];
 let transactionsCache = [];
+let stockCache = [];
+let studentsCache = [];
 let bioPhotoData = "";
 
 /* GENERAL HELPERS */
@@ -1303,6 +1372,63 @@ $("daily-table").addEventListener("click",async event=>{
   await loadTransactions();
 });
 
+/* STOCK MANAGEMENT — additive table: public.inventory_items */
+async function loadStockItems(){
+  if(!currentUser)return;
+  const body=$("stock-table"); if(body)body.innerHTML='<tr><td colspan="7">Loading...</td></tr>';
+  const {data,error}=await supabaseClient.from("inventory_items").select("id,product_name,sku,quantity,min_quantity,cost_price,selling_price,created_at").eq("shopkeeper_id",currentUser.id).order("product_name",{ascending:true});
+  if(error){if(body)body.innerHTML='<tr><td colspan="7">Could not load stock. Run the supplied additive SQL setup first.</td></tr>';showStatus("stock-status","Stock table is not ready or could not be loaded: "+error.message,"error");return;}
+  stockCache=data||[]; renderStockItems();
+}
+function renderStockItems(){
+  const totalUnits=stockCache.reduce((n,x)=>n+(Number(x.quantity)||0),0);
+  const low=stockCache.filter(x=>(Number(x.quantity)||0)<=(Number(x.min_quantity)||0));
+  $("stock-count").textContent=stockCache.length;$("stock-units").textContent=totalUnits;$("stock-low").textContent=low.length;
+  $("stock-table").innerHTML=stockCache.length?stockCache.map(x=>`<tr><td>${escapeHTML(x.product_name)}</td><td>${escapeHTML(x.sku||"-")}</td><td><strong>${Number(x.quantity)||0}</strong>${(Number(x.quantity)||0)<=(Number(x.min_quantity)||0)?' <span style="color:#c33b49">Low</span>':''}</td><td>${money(x.cost_price)}</td><td>${money(x.selling_price)}</td><td>${money((Number(x.quantity)||0)*(Number(x.cost_price)||0))}</td><td><button class="btn btn-light" data-stock-adjust="${escapeHTML(x.id)}" type="button">Update Qty</button> <button class="btn btn-red" data-stock-delete="${escapeHTML(x.id)}" type="button">Delete</button></td></tr>`).join(""):'<tr><td colspan="7" class="empty">No products yet. Add your first product above.</td></tr>';
+}
+$("stock-save").addEventListener("click",async()=>{
+  if(!currentUser)return;const name=$("stock-name").value.trim(),qty=Number($("stock-qty").value),min=Number($("stock-min").value||0),cost=Number($("stock-cost").value||0),price=Number($("stock-price").value||0);
+  if(!name||!Number.isInteger(qty)||qty<0||!Number.isInteger(min)||min<0||cost<0||price<0){showStatus("stock-status","Product name, whole-number quantity and valid prices enter karein.","error");return;}
+  const {error}=await supabaseClient.from("inventory_items").insert({shopkeeper_id:currentUser.id,product_name:name,sku:$("stock-sku").value.trim()||null,quantity:qty,min_quantity:min,cost_price:cost,selling_price:price});
+  if(error){showStatus("stock-status","Product save nahi hua: "+error.message,"error");return;}
+  ["stock-name","stock-sku","stock-qty","stock-cost","stock-price"].forEach(id=>$(id).value="");$("stock-min").value="5";showStatus("stock-status","Product saved successfully.","success");await loadStockItems();
+});
+$("stock-refresh").addEventListener("click",loadStockItems);
+$("stock-table").addEventListener("click",async e=>{
+  const id=e.target.dataset.stockAdjust||e.target.dataset.stockDelete;if(!id||!currentUser)return;const item=stockCache.find(x=>String(x.id)===String(id));if(!item)return;
+  if(e.target.dataset.stockAdjust){const value=prompt("Enter new available quantity:",String(item.quantity));if(value===null)return;const qty=Number(value);if(!Number.isInteger(qty)||qty<0){showStatus("stock-status","Quantity must be a whole number zero or above.","error");return;}const {error}=await supabaseClient.from("inventory_items").update({quantity:qty}).eq("id",id).eq("shopkeeper_id",currentUser.id);if(error){showStatus("stock-status",error.message,"error");return;}showStatus("stock-status","Quantity updated.","success");await loadStockItems();}
+  if(e.target.dataset.stockDelete&&confirm("Delete this product from stock?")){const {error}=await supabaseClient.from("inventory_items").delete().eq("id",id).eq("shopkeeper_id",currentUser.id);if(error){showStatus("stock-status",error.message,"error");return;}showStatus("stock-status","Product deleted.","success");await loadStockItems();}
+});
+
+/* SCHOOL STUDENT DIRECTORY — additive table: public.student_records */
+async function loadStudentRecords(){
+  if(!currentUser)return;const body=$("students-table");if(body)body.innerHTML='<tr><td colspan="5">Loading...</td></tr>';
+  const {data,error}=await supabaseClient.from("student_records").select("id,student_name,roll_number,class_name,guardian_contact,created_at").eq("owner_id",currentUser.id).order("created_at",{ascending:false});
+  if(error){if(body)body.innerHTML='<tr><td colspan="5">Could not load student records. Run the supplied additive SQL setup first.</td></tr>';showStatus("student-status","Student table is not ready or could not be loaded: "+error.message,"error");return;}
+  studentsCache=data||[];renderStudentRecords();
+}
+function renderStudentRecords(){
+  $("students-table").innerHTML=studentsCache.length?studentsCache.map(x=>`<tr><td>${escapeHTML(x.student_name)}</td><td>${escapeHTML(x.roll_number||"-")}</td><td>${escapeHTML(x.class_name||"-")}</td><td>${escapeHTML(x.guardian_contact||"-")}</td><td><button class="btn btn-red" data-student-delete="${escapeHTML(x.id)}" type="button">Delete</button></td></tr>`).join(""):'<tr><td colspan="5" class="empty">No student records yet.</td></tr>';
+}
+$("student-save").addEventListener("click",async()=>{
+  if(!currentUser)return;const name=$("student-name").value.trim(),roll=$("student-roll").value.trim(),cls=$("student-class").value.trim();if(!name||!cls){showStatus("student-status","Student name aur class required hain.","error");return;}
+  const {error}=await supabaseClient.from("student_records").insert({owner_id:currentUser.id,student_name:name,roll_number:roll||null,class_name:cls,guardian_contact:$("student-contact").value.trim()||null});
+  if(error){showStatus("student-status","Student save nahi hua: "+error.message,"error");return;}["student-name","student-roll","student-class","student-contact"].forEach(id=>$(id).value="");showStatus("student-status","Student record saved.","success");await loadStudentRecords();
+});
+$("student-refresh").addEventListener("click",loadStudentRecords);
+$("students-table").addEventListener("click",async e=>{const id=e.target.dataset.studentDelete;if(!id||!currentUser||!confirm("Delete this student record?"))return;const {error}=await supabaseClient.from("student_records").delete().eq("id",id).eq("owner_id",currentUser.id);if(error){showStatus("student-status",error.message,"error");return;}showStatus("student-status","Student record deleted.","success");await loadStudentRecords();});
+
+/* ADSENSE PLACEHOLDER — intentionally inactive until guardian-owned approved publisher ID is configured. */
+const ADSENSE_CLIENT_ID = ""; // Example format: ca-pub-XXXXXXXXXXXXXXXX. Do not put a secret here.
+const ADSENSE_SLOT_ID = ""; // Enter only an approved numeric ad-unit ID after AdSense approval.
+function configureApprovedAds(){
+  if(!/^ca-pub-[0-9]{16}$/.test(ADSENSE_CLIENT_ID)||!/^\d+$/.test(ADSENSE_SLOT_ID))return;
+  const slot=$("ad-slot-guides");if(!slot)return;
+  const script=document.createElement("script");script.async=true;script.crossOrigin="anonymous";script.src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client="+ADSENSE_CLIENT_ID;
+  script.onload=()=>{slot.style.display="block";slot.innerHTML='<ins class="adsbygoogle" style="display:block" data-ad-client="'+ADSENSE_CLIENT_ID+'" data-ad-slot="'+ADSENSE_SLOT_ID+'" data-ad-format="auto" data-full-width-responsive="true"></ins>';try{(window.adsbygoogle=window.adsbygoogle||[]).push({});}catch(err){console.warn("Ad slot is not configured yet.",err);}};
+  document.head.appendChild(script);
+}
+
 /* MARKSHEET AND REPORT CARD HELPERS */
 function parseSubjectMarks(text){
   const lines=text.split(/\n/).map(line=>line.trim()).filter(Boolean);
@@ -1509,6 +1635,7 @@ $("clear-ai").addEventListener("click",()=>{
 
 /* STARTUP, NAVIGATION AND AUTHENTICATION */
 setDefaultDates();
+configureApprovedAds();
 
 // Restore the selected language.
 try {
@@ -1560,11 +1687,13 @@ async function renderAuthState(session) {
   if (signedIn) {
     $("account-email").textContent = currentUser.email || "Signed in";
     hideStatus("auth-status");
-    await Promise.all([loadCustomers(), loadTransactions()]);
+    await Promise.all([loadCustomers(), loadTransactions(), loadStockItems(), loadStudentRecords()]);
   } else {
     $("account-email").textContent = "";
     customersCache = [];
     transactionsCache = [];
+    stockCache = [];
+    studentsCache = [];
   }
 }
 
@@ -1730,7 +1859,7 @@ supabaseClient.auth.onAuthStateChange((event, session) => {
    Additive UI layer: existing Supabase tables/auth are untouched.
    ============================================================ */
 (function installLiveWorkspaceUpgrade(){
-  const panelIds=['biodata-panel','invoice-panel','due-panel','daily-panel','marksheet-panel','fee-panel','report-panel'];
+  const panelIds=['biodata-panel','invoice-panel','due-panel','daily-panel','inventory-panel','students-panel','marksheet-panel','fee-panel','report-panel'];
   const customFields={};
   const panelTitles={
     'biodata-panel':'Marriage Biodata','invoice-panel':'Shop Invoice','due-panel':'Shop Due Manager',
