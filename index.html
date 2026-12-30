@@ -365,31 +365,6 @@ body.printing #printArea{display:block!important}
 @media(max-width:560px){.enhance-toolbar{display:grid;grid-template-columns:1fr 1fr}.enhance-toolbar [data-live-add]{grid-column:1/-1}.print-sheet{padding:16px}.print-brand-name{font-size:12px}}
 
 
-
-/* Unified premium live-preview design: all tools follow the Marriage Biodata visual language */
-.tool-live-document{grid-column:1/-1;width:100%;max-width:760px;margin:0 auto;background:#fff;border:1px solid #e2d2ad;border-radius:18px;overflow:hidden;color:#28334a;box-shadow:0 12px 34px rgba(38,48,58,.10);font-family:Arial,sans-serif}
-.tool-live-document .bio-cover{padding:27px 22px 23px}
-.tool-live-document .bio-cover-title{font-size:29px}
-.tool-live-document .tool-live-intro{padding:17px 25px;background:linear-gradient(100deg,#fffaf0,#fff);border-bottom:1px solid #eee5d4;color:#778092;font-size:12px;text-align:center}
-.tool-live-document .bio-section{padding:19px 27px 7px}
-.tool-live-document .bio-section h2{font-family:Georgia,serif;color:#173b53;font-size:17px;border-bottom:1px solid #eee5d4;padding-bottom:9px;margin:0 0 9px}
-.tool-live-document .bio-section h2 span{display:inline-grid;place-items:center;width:25px;height:25px;border-radius:50%;margin-right:7px;background:#f7efdF;color:#a17a3d;font:800 10px Arial,sans-serif}
-.tool-live-document .bio-detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 15px}
-.tool-live-document .bio-detail{padding:11px 4px;border-bottom:1px solid #eee7d9;min-width:0}
-.tool-live-document .bio-detail span{display:block;color:#9a7847;font-size:9px;text-transform:uppercase;letter-spacing:1px;font-weight:800;margin-bottom:5px}
-.tool-live-document .bio-detail strong{display:block;font-size:12px;line-height:1.55;color:#29364a;white-space:pre-wrap;overflow-wrap:anywhere}
-.tool-live-document .tool-live-wide{grid-column:1/-1}
-.tool-live-document .tool-live-table{width:100%;border-collapse:collapse;margin:8px 0 13px}
-.tool-live-document .tool-live-table th{background:#f5eedf;color:#785d34;font-size:10px;text-transform:uppercase;letter-spacing:.5px}
-.tool-live-document .tool-live-table td{background:#fff;color:#29364a;font-size:11px}
-.tool-live-document .tool-live-table th,.tool-live-document .tool-live-table td{border:1px solid #eadfc9;padding:9px;text-align:left}
-.tool-live-document .tool-live-summary{display:flex;flex-wrap:wrap;gap:9px;padding:3px 0 13px}
-.tool-live-document .tool-live-stat{flex:1;min-width:115px;padding:12px;border:1px solid #e8dcc2;border-radius:11px;background:linear-gradient(135deg,#fffaf0,#fff)}
-.tool-live-document .tool-live-stat span{display:block;color:#9a7847;font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;margin-bottom:5px}
-.tool-live-document .tool-live-stat strong{color:#173b53;font-size:17px}
-.tool-live-document .bio-footer{margin-top:12px}
-@media(max-width:560px){.tool-live-document .bio-section{padding:16px 17px 6px}.tool-live-document .bio-detail-grid{grid-template-columns:1fr}.tool-live-document .bio-cover-title{font-size:24px}.tool-live-document .tool-live-intro{padding:14px 16px}}
-
 /* Elegant marriage biodata design: live preview + print/PDF */
 .bio-live-card{grid-column:1/-1;width:100%;max-width:720px;margin:0 auto;background:#fff;border:1px solid #e6d8b8;border-radius:18px;overflow:hidden;box-shadow:0 12px 30px rgba(42,35,20,.10);color:#28334a}
 .bio-live-banner{padding:24px 18px 20px;text-align:center;color:#fff;background:linear-gradient(120deg,#173b53,#226b70 55%,#b18a4c)}
@@ -1775,10 +1750,7 @@ supabaseClient.auth.onAuthStateChange((event, session) => {
     });
     (customFields[panel.id]||[]).forEach(f=>{
       const el=document.getElementById(f.id);
-      const val=(el?.value||'').trim();
-      // For invoices, show optional added fields only after a value is entered.
-      if(panel.id==='invoice-panel'&&!val)return;
-      values.push([f.label,val||'Not provided']);
+      values.push([f.label,el&&el.value.trim()?el.value.trim():'Not provided']);
     });
     return values;
   };
@@ -1811,16 +1783,12 @@ supabaseClient.auth.onAuthStateChange((event, session) => {
     const fields=readPanelFields(panel);
     const special=panel.id==='marksheet-panel'?document.getElementById('ms-live-summary')?.innerText:'';
     const table=panelTableText(panel);
+    const cards=fields.length?fields.map(([k,v])=>`<div class="preview-value"><small>${escapeHTML(k)}</small><strong>${escapeHTML(v)}</strong></div>`).join(''):'<div class="muted small">Form mein details bharte hi yahan live preview dikhega.</div>';
     if(panel.id==='biodata-panel'){
       body.innerHTML=window.__buildBiodataHTML?.() || '<div class="muted small">Enter your details to build your biodata.</div>';
       return;
     }
-    const title=panelTitles[panel.id]||panel.querySelector('.panel-header h3')?.innerText||'Digital Tool';
-    const cleanTitle=String(title).replace(/[🎓🧾📊💳📈🛍️]/g,'').trim();
-    const groups=fields.length?`<section class="bio-section"><h2><span>01</span> Details</h2><div class="bio-detail-grid">${fields.map(([k,v])=>`<div class="bio-detail"><span>${escapeHTML(k)}</span><strong>${escapeHTML(v)}</strong></div>`).join('')}</div></section>`:`<section class="bio-section"><h2><span>01</span> Details</h2><div class="tool-live-intro">Form mein details bharte hi yahan live preview dikhega.</div></section>`;
-    const summary=special?`<section class="bio-section"><h2><span>02</span> Summary</h2><div class="tool-live-summary"><div class="tool-live-stat"><span>Marks & Grade</span><strong>${escapeHTML(special)}</strong></div></div></section>`:'';
-    const records=table?`<section class="bio-section"><h2><span>${special?'03':'02'}</span> Records</h2><div class="tool-live-intro" style="white-space:pre-wrap;text-align:left;border:1px solid #eadfc9;border-radius:10px">${escapeHTML(table)}</div></section>`:'';
-    body.innerHTML=`<article class="tool-live-document"><div class="bio-cover"><div class="bio-cover-kicker">MD ARSHAD DIGITAL TOOLS</div><div class="bio-cover-title">${escapeHTML(cleanTitle)}</div><div class="bio-cover-subtitle">A clear, organised live preview of your details</div><div class="bio-cover-ornament">✦　❖　✦</div></div><div class="tool-live-intro">LIVE DOCUMENT PREVIEW · Automatically updated</div>${groups}${summary}${records}<footer class="bio-footer"><span>Prepared with care</span><strong>MD ARSHAD DIGITAL TOOLS</strong></footer></article>`;
+    body.innerHTML=cards+(special?`<div class="preview-value"><small>Marks Summary</small><strong>${escapeHTML(special)}</strong></div>`:'')+(table?`<div class="preview-value" style="grid-column:1/-1"><small>Saved Records Preview</small><strong>${escapeHTML(table)}</strong></div>`:'');
   };
   const addCustomField=panel=>{
     const label=prompt('Naye field / column ka naam likhein:');
@@ -1839,13 +1807,7 @@ supabaseClient.auth.onAuthStateChange((event, session) => {
     row.className='custom-field-row'+(panel.querySelector('.form-grid')===holder?' custom-field-inline':'');
     row.dataset.customId=id;
     row.innerHTML=`<div class="field"><label for="${id}">${escapeHTML(clean)}</label><input id="${id}" data-custom-label="${escapeHTML(clean)}" placeholder="${escapeHTML(clean)}"></div><button class="remove-custom" type="button" aria-label="Remove field" title="Remove field">×</button>`;
-    if(panel.id==='invoice-panel'){
-      const dateField=panel.querySelector('#inv-date')?.closest('.field');
-      if(dateField) dateField.insertAdjacentElement('afterend',row);
-      else holder.appendChild(row);
-    } else {
-      holder.appendChild(row);
-    }
+    holder.appendChild(row);
     row.querySelector('.remove-custom').addEventListener('click',()=>{customFields[panel.id]=customFields[panel.id].filter(f=>f.id!==id);row.remove();refresh(panel);});
     row.querySelector('input').addEventListener('input',()=>refresh(panel));
     refresh(panel);
@@ -1963,7 +1925,7 @@ supabaseClient.auth.onAuthStateChange((event, session) => {
     const aiPreview=document.createElement('div');aiPreview.className='live-preview-card no-print';
     aiPreview.innerHTML='<div class="live-preview-head"><span><i class="live-dot"></i>LIVE CHAT PREVIEW</span></div><div class="live-preview-body" id="ai-live-preview"></div>';
     aiPanel.querySelector('.panel-header').insertAdjacentElement('afterend',aiToolbar);aiToolbar.insertAdjacentElement('afterend',aiPreview);
-    const refreshAI=()=>{const chat=document.getElementById('ai-chat');document.getElementById('ai-live-preview').innerHTML=`<article class="tool-live-document"><div class="bio-cover"><div class="bio-cover-kicker">MD ARSHAD DIGITAL TOOLS</div><div class="bio-cover-title">MD AI Assistant</div><div class="bio-cover-subtitle">Your conversation preview</div><div class="bio-cover-ornament">✦　❖　✦</div></div><section class="bio-section"><h2><span>01</span> Conversation</h2><div class="tool-live-intro" style="white-space:pre-wrap;text-align:left;border:1px solid #eadfc9;border-radius:10px">${escapeHTML(chat?.innerText||'Chat messages will appear here.')}</div></section><footer class="bio-footer"><span>Prepared with care</span><strong>MD ARSHAD DIGITAL TOOLS</strong></footer></article>`;};
+    const refreshAI=()=>{const chat=document.getElementById('ai-chat');document.getElementById('ai-live-preview').innerHTML=`<div class="preview-value" style="grid-column:1/-1"><small>Conversation</small><strong>${escapeHTML(chat?.innerText||'Chat messages will appear here.')}</strong></div>`;};
     const observer=new MutationObserver(refreshAI);observer.observe(document.getElementById('ai-chat'),{childList:true,subtree:true,characterData:true});refreshAI();
     document.getElementById('ai-share-whatsapp').addEventListener('click',()=>{
       const entered=prompt('WhatsApp number (10-digit India number or country code ke saath). Blank chhodein to contact choose karein.');
