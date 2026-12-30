@@ -1750,7 +1750,9 @@ supabaseClient.auth.onAuthStateChange((event, session) => {
     });
     (customFields[panel.id]||[]).forEach(f=>{
       const el=document.getElementById(f.id);
-      values.push([f.label,el&&el.value.trim()?el.value.trim():'Not provided']);
+      const val=(el?.value||'').trim();
+      // Keep blank optional fields out of the live preview until the user fills them.
+      if(val) values.push([f.label,val]);
     });
     return values;
   };
@@ -1807,7 +1809,13 @@ supabaseClient.auth.onAuthStateChange((event, session) => {
     row.className='custom-field-row'+(panel.querySelector('.form-grid')===holder?' custom-field-inline':'');
     row.dataset.customId=id;
     row.innerHTML=`<div class="field"><label for="${id}">${escapeHTML(clean)}</label><input id="${id}" data-custom-label="${escapeHTML(clean)}" placeholder="${escapeHTML(clean)}"></div><button class="remove-custom" type="button" aria-label="Remove field" title="Remove field">×</button>`;
-    holder.appendChild(row);
+    if(panel.id==='invoice-panel'){
+      const dateField=panel.querySelector('#inv-date')?.closest('.field');
+      if(dateField) dateField.insertAdjacentElement('afterend',row);
+      else holder.appendChild(row);
+    } else {
+      holder.appendChild(row);
+    }
     row.querySelector('.remove-custom').addEventListener('click',()=>{customFields[panel.id]=customFields[panel.id].filter(f=>f.id!==id);row.remove();refresh(panel);});
     row.querySelector('input').addEventListener('input',()=>refresh(panel));
     refresh(panel);
@@ -1905,7 +1913,7 @@ supabaseClient.auth.onAuthStateChange((event, session) => {
   }
 
   // Include custom details in fee, biodata and report card printouts without altering existing data.
-  const customRows=panel=> (customFields[panel.id]||[]).map(f=>{const el=document.getElementById(f.id);return `<tr><th>${escapeHTML(f.label)}</th><td>${escapeHTML(el&&el.value.trim()?el.value.trim():'Not provided')}</td></tr>`}).join('');
+  const customRows=panel=> (customFields[panel.id]||[]).map(f=>{const el=document.getElementById(f.id);const val=(el?.value||'').trim();return val?`<tr><th>${escapeHTML(f.label)}</th><td>${escapeHTML(val)}</td></tr>`:''}).join('');
 
   // Set the active panel before its existing print handler executes.
   const printPanelMap={'bio-print':'biodata-panel','inv-print':'invoice-panel','ms-print':'marksheet-panel','fee-print':'fee-panel','rc-print':'report-panel'};
