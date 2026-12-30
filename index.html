@@ -407,6 +407,12 @@ body.printing #printArea{display:block!important}
 @media(max-width:560px){.bio-live-person{padding:15px}.bio-live-grid{padding:0 15px 15px;grid-template-columns:1fr}.bio-identity{padding:18px;gap:14px}.bio-print-photo,.bio-print-photo-placeholder{width:86px;height:104px}.bio-identity-copy h1{font-size:23px}.bio-section{padding:17px 18px 4px}.bio-detail-grid{grid-template-columns:1fr}.bio-footer{padding:13px 18px}}
 @media print{.marriage-biodata{box-shadow:none;border-radius:0;max-width:none}.bio-cover{print-color-adjust:exact;-webkit-print-color-adjust:exact}.bio-footer,.bio-text-panel,.bio-detail-grid,.bio-identity{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 
+
+/* Custom fields live inside the same form grid as the built-in inputs. */
+.custom-field-row.custom-field-inline{min-width:0;padding:0;border:0;background:transparent;grid-template-columns:minmax(0,1fr) 38px;gap:7px;align-items:end}
+.custom-field-row.custom-field-inline .field{margin:0;min-width:0}
+.custom-field-row.custom-field-inline .remove-custom{height:42px;margin-bottom:0}
+
 </style>
 </head>
 
@@ -1790,10 +1796,17 @@ supabaseClient.auth.onAuthStateChange((event, session) => {
     const clean=label.trim().slice(0,50);
     const id='custom-'+panel.id+'-'+Date.now()+'-'+Math.floor(Math.random()*10000);
     customFields[panel.id]??=[];customFields[panel.id].push({id,label:clean});
-    let holder=panel.querySelector('.custom-fields');
-    if(!holder){holder=document.createElement('div');holder.className='custom-fields';const toolbar=panel.querySelector('.enhance-toolbar');toolbar.insertAdjacentElement('afterend',holder);}
-    const row=document.createElement('div');row.className='custom-field-row';row.dataset.customId=id;
-    row.innerHTML=`<div class="field"><label for="${id}">${escapeHTML(clean)}</label><input id="${id}" data-custom-label="${escapeHTML(clean)}" placeholder="${escapeHTML(clean)}"></div><button class="remove-custom" type="button" aria-label="Remove field">×</button>`;
+    // Add the new input directly inside the existing form grid, alongside
+    // the original fields (rather than creating a separate Add Column section).
+    let holder=panel.querySelector('.form-grid');
+    if(!holder){
+      holder=panel.querySelector('.custom-fields');
+      if(!holder){holder=document.createElement('div');holder.className='custom-fields';const toolbar=panel.querySelector('.enhance-toolbar');toolbar.insertAdjacentElement('afterend',holder);}
+    }
+    const row=document.createElement('div');
+    row.className='custom-field-row'+(panel.querySelector('.form-grid')===holder?' custom-field-inline':'');
+    row.dataset.customId=id;
+    row.innerHTML=`<div class="field"><label for="${id}">${escapeHTML(clean)}</label><input id="${id}" data-custom-label="${escapeHTML(clean)}" placeholder="${escapeHTML(clean)}"></div><button class="remove-custom" type="button" aria-label="Remove field" title="Remove field">×</button>`;
     holder.appendChild(row);
     row.querySelector('.remove-custom').addEventListener('click',()=>{customFields[panel.id]=customFields[panel.id].filter(f=>f.id!==id);row.remove();refresh(panel);});
     row.querySelector('input').addEventListener('input',()=>refresh(panel));
