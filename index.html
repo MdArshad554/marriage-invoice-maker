@@ -365,40 +365,6 @@ body.printing #printArea{display:block!important}
 @media(max-width:560px){.enhance-toolbar{display:grid;grid-template-columns:1fr 1fr}.enhance-toolbar [data-live-add]{grid-column:1/-1}.print-sheet{padding:16px}.print-brand-name{font-size:12px}}
 
 
-
-/* Individual live preview themes for each tool */
-.tool-design{grid-column:1/-1;max-width:820px;width:100%;margin:0 auto;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 12px 30px rgba(24,39,75,.10);border:1px solid #e5eaf2;color:#24324a}
-.tool-design .td-head{padding:20px 22px;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.tool-design .td-head small{display:block;opacity:.82;font-size:10px;letter-spacing:1.8px;text-transform:uppercase}
-.tool-design .td-head h3{margin:5px 0 0;color:#fff;font-size:22px}
-.tool-design .td-body{padding:18px 22px}
-.tool-design .td-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.tool-design .td-cell{padding:11px 13px;border-radius:11px;background:#f7f9fc;border:1px solid #edf0f5;min-width:0}
-.tool-design .td-cell small{display:block;font-size:9px;text-transform:uppercase;letter-spacing:1px;color:#718096;margin-bottom:5px}
-.tool-design .td-cell strong{font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere;color:#25334a}
-.tool-design .td-total{padding:15px 18px;border-radius:13px;background:#f0f5ff;display:flex;justify-content:space-between;gap:12px;align-items:center;margin-top:14px;font-weight:800}
-.td-invoice .td-head{background:linear-gradient(120deg,#102b55,#2468a8,#24a6a0)}
-.td-invoice table,.td-school table{width:100%;border-collapse:collapse;margin-top:14px;font-size:11px}
-.td-invoice th{background:#eaf2ff;color:#244a79}.td-invoice th,.td-invoice td,.td-school th,.td-school td{padding:9px;border-bottom:1px solid #e8edf4;text-align:left}
-.td-invoice .td-total{background:linear-gradient(100deg,#e8f4ff,#e5fbf6);color:#164c69}
-.td-due .td-head{background:linear-gradient(120deg,#164e63,#0f766e,#39a78e)}
-.td-daily .td-head{background:linear-gradient(120deg,#3b2478,#6554c0,#a16ad2)}
-.td-marks .td-head{background:linear-gradient(120deg,#163d79,#2867b2,#42a5c8)}
-.td-fee .td-head{background:linear-gradient(120deg,#6b3a16,#b7791f,#e0ad50)}
-.td-report .td-head{background:linear-gradient(120deg,#174b3c,#21866a,#65b88a)}
-.td-school .td-school-title{text-align:center;padding:12px 0 15px;border-bottom:2px solid #d9e6f3}
-.td-school .td-school-title h4{font-family:Georgia,serif;font-size:19px;margin:4px 0;color:#203c63}
-.td-school .td-school-title p{font-size:10px;color:#718096;margin:0}
-.td-school .td-pill{display:inline-block;border-radius:20px;padding:6px 12px;background:#eaf5ef;color:#176247;font-size:10px;font-weight:800}
-.td-receipt .td-head{display:block;text-align:center}.td-receipt .td-head h3{font-family:Georgia,serif;font-size:24px}
-.td-receipt .td-amount{margin:16px 0;padding:18px;text-align:center;border:1px dashed #d7a54a;border-radius:14px;background:#fff9e9;color:#805114}
-.td-receipt .td-amount strong{display:block;font-size:28px;margin-top:4px}
-.td-records{grid-column:1/-1;overflow:auto;border-radius:12px;border:1px solid #e6edf3}
-.td-records table{width:100%;border-collapse:collapse;font-size:11px;min-width:520px}
-.td-records th{background:#edf4f8;color:#35556b}.td-records th,.td-records td{padding:9px;border-bottom:1px solid #e8edf2;text-align:left}
-.td-foot{text-align:center;padding:11px;background:#f7f9fc;color:#718096;font-size:9px;letter-spacing:1.5px}
-@media(max-width:560px){.tool-design .td-body{padding:13px}.tool-design .td-grid{grid-template-columns:1fr}.tool-design .td-head{padding:17px}.tool-design .td-head h3{font-size:19px}}
-
 /* Elegant marriage biodata design: live preview + print/PDF */
 .bio-live-card{grid-column:1/-1;width:100%;max-width:720px;margin:0 auto;background:#fff;border:1px solid #e6d8b8;border-radius:18px;overflow:hidden;box-shadow:0 12px 30px rgba(42,35,20,.10);color:#28334a}
 .bio-live-banner{padding:24px 18px 20px;text-align:center;color:#fff;background:linear-gradient(120deg,#173b53,#226b70 55%,#b18a4c)}
@@ -1046,37 +1012,10 @@ $("bio-photo").addEventListener("change",event=>{
   reader.readAsDataURL(file);
 });
 $("bio-print").addEventListener("click",()=>{
-  const fields=[
-    ["Name","bio-name"],["Date of Birth","bio-dob"],
-    ["Gender","bio-gender"],["Religion","bio-religion"],
-    ["Education","bio-education"],["Occupation","bio-occupation"],
-    ["Height","bio-height"],["Phone","bio-phone"],
-    ["Family Details","bio-family"],["Address","bio-address"]
-  ];
   const name=$("bio-name").value.trim();
   if(!name){alert("Please enter the person's name.");return;}
-  let rows=fields.map(([label,id])=>
-    `<tr><th>${label}</th><td>${escapeHTML($(id).value)}</td></tr>`
-  ).join("");
-  const photo=bioPhotoData?`<div class="bio-print-photo-wrap"><img class="bio-print-photo" src="${bioPhotoData}" alt="Profile photo"></div>`:'<div class="bio-print-photo-placeholder">✦</div>';
-  const value=(id)=>escapeHTML($(id).value.trim()||"Not provided");
-  const dob=value("bio-dob");
-  const personal=[
-    ["Date of Birth",dob], ["Gender",value("bio-gender")], ["Religion",value("bio-religion")],
-    ["Height",value("bio-height")], ["Phone Number",value("bio-phone")]
-  ];
-  const education=[ ["Education",value("bio-education")], ["Occupation",value("bio-occupation")] ];
-  const detailRows=list=>list.map(([label,val])=>`<div class="bio-detail"><span>${label}</span><strong>${val}</strong></div>`).join("");
-  const family=value("bio-family"),address=value("bio-address");
-  const biodata=`<article class="marriage-biodata">
-    <div class="bio-cover"><div class="bio-cover-kicker">A PERSONAL PROFILE</div><div class="bio-cover-title">Marriage Biodata</div><div class="bio-cover-subtitle">A glimpse into my life &amp; family</div><div class="bio-cover-ornament">✦　❖　✦</div></div>
-    <section class="bio-identity">${photo}<div class="bio-identity-copy"><div class="bio-eyebrow">PROFILE</div><h1>${escapeHTML(name)}</h1><p>Personal &amp; Family Information</p></div></section>
-    <section class="bio-section"><h2><span>01</span> Personal Details</h2><div class="bio-detail-grid">${detailRows(personal)}</div></section>
-    <section class="bio-section"><h2><span>02</span> Education &amp; Career</h2><div class="bio-detail-grid">${detailRows(education)}</div></section>
-    <section class="bio-section"><h2><span>03</span> Family Details</h2><div class="bio-text-panel">${family}</div></section>
-    <section class="bio-section"><h2><span>04</span> Address</h2><div class="bio-text-panel">${address}</div></section>
-    <footer class="bio-footer"><span>Prepared with care</span><strong>MD ARSHAD DIGITAL TOOLS</strong></footer>
-  </article>`;
+  const biodata=window.__buildBiodataHTML ? window.__buildBiodataHTML() : "";
+  if(!biodata){alert("Biodata preview is not ready. Please refresh and try again.");return;}
   printDocument(biodata);
 });
 $("bio-clear").addEventListener("click",()=>{
@@ -1805,7 +1744,7 @@ supabaseClient.auth.onAuthStateChange((event, session) => {
     });
     (customFields[panel.id]||[]).forEach(f=>{
       const el=document.getElementById(f.id);
-      if(el&&el.value.trim())values.push([f.label,el.value.trim()]);
+      values.push([f.label,el&&el.value.trim()?el.value.trim():'Not provided']);
     });
     return values;
   };
@@ -1814,50 +1753,36 @@ supabaseClient.auth.onAuthStateChange((event, session) => {
     if(panel.id==='daily-panel') return [...panel.querySelectorAll('#daily-table tr')].map(tr=>[...tr.querySelectorAll('td')].slice(0,5).map(td=>td.innerText.trim()).join(' | ')).filter(Boolean).join('\n');
     return '';
   };
+  window.__buildBiodataHTML=()=>{
+    const value=(id)=>escapeHTML(document.getElementById(id)?.value?.trim()||"Not provided");
+    const name=document.getElementById('bio-name')?.value?.trim()||'Your Name';
+    const photoData=(typeof bioPhotoData!=='undefined'&&bioPhotoData)?bioPhotoData:'';
+    const photo=photoData?`<div class="bio-print-photo-wrap"><img class="bio-print-photo" src="${photoData}" alt="Profile photo"></div>`:'<div class="bio-print-photo-placeholder">✦</div>';
+    const personal=[['Date of Birth',value('bio-dob')],['Gender',value('bio-gender')],['Religion',value('bio-religion')],['Height',value('bio-height')],['Phone Number',value('bio-phone')]];
+    const education=[['Education',value('bio-education')],['Occupation',value('bio-occupation')]];
+    const detailRows=list=>list.map(([label,val])=>`<div class="bio-detail"><span>${label}</span><strong>${val}</strong></div>`).join('');
+    const extras=(customFields['biodata-panel']||[]).map(f=>{const el=document.getElementById(f.id);return `<div class="bio-detail"><span>${escapeHTML(f.label)}</span><strong>${escapeHTML(el&&el.value.trim()?el.value.trim():'Not provided')}</strong></div>`}).join('');
+    return `<article class="marriage-biodata">
+      <div class="bio-cover"><div class="bio-cover-kicker">A PERSONAL PROFILE</div><div class="bio-cover-title">Marriage Biodata</div><div class="bio-cover-subtitle">A glimpse into my life &amp; family</div><div class="bio-cover-ornament">✦　❖　✦</div></div>
+      <section class="bio-identity">${photo}<div class="bio-identity-copy"><div class="bio-eyebrow">PROFILE</div><h1>${escapeHTML(name)}</h1><p>Personal &amp; Family Information</p></div></section>
+      <section class="bio-section"><h2><span>01</span> Personal Details</h2><div class="bio-detail-grid">${detailRows(personal)}</div></section>
+      <section class="bio-section"><h2><span>02</span> Education &amp; Career</h2><div class="bio-detail-grid">${detailRows(education)}</div></section>
+      ${extras?`<section class="bio-section"><h2><span>03</span> Additional Details</h2><div class="bio-detail-grid">${extras}</div></section>`:''}
+      <section class="bio-section"><h2><span>04</span> Family Details</h2><div class="bio-text-panel">${value('bio-family')}</div></section>
+      <section class="bio-section"><h2><span>05</span> Address</h2><div class="bio-text-panel">${value('bio-address')}</div></section>
+      <footer class="bio-footer"><span>Prepared with care</span><strong>MD ARSHAD DIGITAL TOOLS</strong></footer>
+    </article>`;
+  };
   const makePreview=(panel,body)=>{
     const fields=readPanelFields(panel);
     const special=panel.id==='marksheet-panel'?document.getElementById('ms-live-summary')?.innerText:'';
     const table=panelTableText(panel);
     const cards=fields.length?fields.map(([k,v])=>`<div class="preview-value"><small>${escapeHTML(k)}</small><strong>${escapeHTML(v)}</strong></div>`).join(''):'<div class="muted small">Form mein details bharte hi yahan live preview dikhega.</div>';
     if(panel.id==='biodata-panel'){
-      const byLabel=Object.fromEntries(fields);
-      const name=byLabel['Full Name']||'Your Name';
-      const photo=document.getElementById('bio-photo')?.files?.[0]&&document.getElementById('photo-preview')?.src;
-      const photoHtml=photo?`<img class="bio-live-photo" src="${photo}" alt="Profile photo">`:'<div class="bio-live-photo bio-live-placeholder">✦</div>';
-      const detailLabels=['Date of Birth','Gender','Religion','Education','Occupation','Height','Phone Number','Family Details','Address'];
-      const details=detailLabels.filter(k=>byLabel[k]).map(k=>`<div class="bio-live-detail"><small>${escapeHTML(k)}</small><strong>${escapeHTML(byLabel[k])}</strong></div>`).join('');
-      body.innerHTML='<div class="bio-live-card"><div class="bio-live-banner"><span>✦ PERSONAL PROFILE ✦</span><strong>Marriage Biodata</strong><small>A glimpse into life &amp; family</small></div><div class="bio-live-person">'+photoHtml+'<div><small>PROFILE</small><h3>'+escapeHTML(name)+'</h3><span>Personal &amp; Family Information</span></div></div><div class="bio-live-grid">'+(details||'<p class="muted small">Enter your details to build your biodata.</p>')+'</div><div class="bio-live-footer">MD ARSHAD DIGITAL TOOLS</div></div>';
+      body.innerHTML=window.__buildBiodataHTML?.() || '<div class="muted small">Enter your details to build your biodata.</div>';
       return;
     }
-          const get=id=>(document.getElementById(id)?.value||'').trim();
-      const money=v=>'₹'+(Number(v||0)||0).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
-      const cell=(label,value)=>`<div class="td-cell"><small>${escapeHTML(label)}</small><strong>${escapeHTML(value||'—')}</strong></div>`;
-      const shell=(kind,kicker,title,content,foot='MD ARSHAD DIGITAL TOOLS')=>`<div class="tool-design ${kind}"><div class="td-head"><div><small>${kicker}</small><h3>${title}</h3></div></div><div class="td-body">${content}</div><div class="td-foot">${foot}</div></div>`;
-      if(panel.id==='invoice-panel'){
-        const items=[...panel.querySelectorAll('#invoice-items .item-row')].map(r=>({n:r.querySelector('.item-name')?.value||'',q:r.querySelector('.item-qty')?.value||'',p:r.querySelector('.item-price')?.value||''})).filter(x=>x.n||x.q||x.p);
-        const rows=items.map(x=>`<tr><td>${escapeHTML(x.n||'—')}</td><td>${escapeHTML(x.q||'0')}</td><td>${money(x.p)}</td><td>${money(Number(x.q||0)*Number(x.p||0))}</td></tr>`).join('');
-        body.innerHTML=shell('td-invoice','SHOP DOCUMENT','Tax / Sales Invoice',`<div class="td-grid">${cell('Shop',get('inv-shop'))}${cell('Invoice No.',get('inv-number'))}${cell('Customer',get('inv-customer'))}${cell('Date',get('inv-date'))}</div><table><thead><tr><th>Item</th><th>Qty</th><th>Price</th><th>Amount</th></tr></thead><tbody>${rows||'<tr><td colspan="4">Add items to preview your invoice.</td></tr>'}</tbody></table><div class="td-total"><span>Grand Total</span><strong>${escapeHTML(get('inv-total')||'₹0.00')}</strong></div>`);return;
-      }
-      if(panel.id==='marksheet-panel'){
-        const subjects=[...panel.querySelectorAll('.subject-row')].map(r=>({n:r.querySelector('.sub-name')?.value||'',o:r.querySelector('.sub-obtained')?.value||'',t:r.querySelector('.sub-total')?.value||'',p:r.querySelector('.sub-percent')?.textContent||'—'})).filter(x=>x.n||x.o||x.t);
-        const rows=subjects.map(x=>`<tr><td>${escapeHTML(x.n||'—')}</td><td>${escapeHTML(x.o||'—')}</td><td>${escapeHTML(x.t||'—')}</td><td>${escapeHTML(x.p)}</td></tr>`).join('');
-        body.innerHTML=shell('td-marks td-school','ACADEMIC RECORD','Student Marksheet',`<div class="td-school-title"><h4>${escapeHTML(get('ms-school')||'School Name')}</h4><p>ACADEMIC PERFORMANCE STATEMENT</p></div><div class="td-grid" style="margin-top:14px">${cell('Student',get('ms-name'))}${cell('Class',get('ms-class'))}${cell('Roll Number',get('ms-roll'))}</div><table><thead><tr><th>Subject</th><th>Obtained</th><th>Maximum</th><th>Percentage</th></tr></thead><tbody>${rows||'<tr><td colspan="4">Add subject marks to preview.</td></tr>'}</tbody></table><div class="td-grid" style="margin-top:13px">${cell('Total Marks',document.getElementById('ms-live-total')?.textContent||'0 / 0')}${cell('Percentage',document.getElementById('ms-live-percent')?.textContent||'0%')}${cell('Grade',document.getElementById('ms-live-grade')?.textContent||'—')}</div>`);return;
-      }
-      if(panel.id==='fee-panel'){
-        body.innerHTML=shell('td-fee td-receipt','OFFICIAL PAYMENT RECORD','Fee Payment Receipt',`<div class="td-grid">${cell('School / Institute',get('fee-school'))}${cell('Receipt Number',get('fee-number'))}${cell('Student Name',get('fee-student'))}${cell('Class',get('fee-class'))}</div><div class="td-amount"><small>AMOUNT RECEIVED</small><strong>${money(get('fee-amount'))}</strong></div><div class="td-grid">${cell('Payment For',get('fee-for'))}${cell('Payment Date',get('fee-date'))}${cell('Payment Method',get('fee-method'))}</div>`);return;
-      }
-      if(panel.id==='report-panel'){
-        const parsed=get('rc-data').split(/\n/).map(line=>line.split(',').map(x=>x.trim())).filter(a=>a.length>=3&&a[0]);
-        const rows=parsed.map(a=>`<tr><td>${escapeHTML(a[0])}</td><td>${escapeHTML(a[1])}</td><td>${escapeHTML(a[2])}</td><td>${Number(a[2])>0?(Number(a[1])/Number(a[2])*100).toFixed(1)+'%':'—'}</td></tr>`).join('');
-        body.innerHTML=shell('td-report td-school','STUDENT DEVELOPMENT','Progress Report Card',`<div class="td-school-title"><h4>${escapeHTML(get('rc-school')||'School Name')}</h4><p>STUDENT PERFORMANCE & CONDUCT</p></div><div class="td-grid" style="margin-top:14px">${cell('Student',get('rc-name'))}${cell('Class',get('rc-class'))}${cell('Roll Number',get('rc-roll'))}${cell('Attendance',get('rc-attendance'))}</div><table><thead><tr><th>Subject</th><th>Obtained</th><th>Total</th><th>Percent</th></tr></thead><tbody>${rows||'<tr><td colspan="4">Enter subject marks to preview.</td></tr>'}</tbody></table><div class="td-cell" style="margin-top:13px"><small>TEACHER REMARK</small><strong>${escapeHTML(get('rc-remark')||'—')}</strong></div>`);return;
-      }
-      if(panel.id==='due-panel'||panel.id==='daily-panel'){
-        const due=panel.id==='due-panel';const rows=panel.querySelector(due?'#customers-table':'#daily-table')?.closest('table')?.outerHTML||'';
-        const stats=due?[['Total Due','due-total-stat'],['Total Paid','due-paid-stat'],['Remaining Due','due-remaining-stat']]:[['Total Sales','daily-sales-stat'],['Total Expenses','daily-expense-stat'],['Balance','daily-balance-stat']];
-        const statsHtml=stats.map(([label,id])=>cell(label,document.getElementById(id)?.textContent||'₹0.00')).join('');
-        body.innerHTML=shell(due?'td-due':'td-daily',due?'CUSTOMER LEDGER':'BUSINESS SNAPSHOT',due?'Shop Due Ledger':'Daily Sales & Expenses',`<div class="td-grid">${statsHtml}</div><div class="td-records">${rows||'<p style="padding:14px">No saved records loaded yet.</p>'}</div>`);return;
-      }
-      body.innerHTML=cards+(special?`<div class="preview-value"><small>Marks Summary</small><strong>${escapeHTML(special)}</strong></div>`:'')+(table?`<div class="preview-value" style="grid-column:1/-1"><small>Saved Records Preview</small><strong>${escapeHTML(table)}</strong></div>`:'');
+    body.innerHTML=cards+(special?`<div class="preview-value"><small>Marks Summary</small><strong>${escapeHTML(special)}</strong></div>`:'')+(table?`<div class="preview-value" style="grid-column:1/-1"><small>Saved Records Preview</small><strong>${escapeHTML(table)}</strong></div>`:'');
   };
   const addCustomField=panel=>{
     const label=prompt('Naye field / column ka naam likhein:');
@@ -1967,7 +1892,8 @@ supabaseClient.auth.onAuthStateChange((event, session) => {
   }
 
   // Include custom details in fee, biodata and report card printouts without altering existing data.
-  const customRows=panel=> (customFields[panel.id]||[]).map(f=>{const el=document.getElementById(f.id);return el&&el.value.trim()?`<tr><th>${escapeHTML(f.label)}</th><td>${escapeHTML(el.value)}</td></tr>`:''}).join('');
+  const customRows=panel=> (customFields[panel.id]||[]).map(f=>{const el=document.getElementById(f.id);return `<tr><th>${escapeHTML(f.label)}</th><td>${escapeHTML(el&&el.value.trim()?el.value.trim():'Not provided')}</td></tr>`}).join('');
+
   // Set the active panel before its existing print handler executes.
   const printPanelMap={'bio-print':'biodata-panel','inv-print':'invoice-panel','ms-print':'marksheet-panel','fee-print':'fee-panel','rc-print':'report-panel'};
   Object.entries(printPanelMap).forEach(([buttonId,panelId])=>document.getElementById(buttonId)?.addEventListener('click',()=>{window.__activePrintPanel=panelId;},true));
@@ -1975,7 +1901,7 @@ supabaseClient.auth.onAuthStateChange((event, session) => {
   const basePrintDocument=printDocument;
   printDocument=function(html){
     const panel=document.getElementById(window.__activePrintPanel||'');
-    const rows=panel?customRows(panel):'';
+    const rows=panel&&panel.id!=='biodata-panel'?customRows(panel):'';
     basePrintDocument(html+(rows?`<h3>Additional Details</h3><table>${rows}</table>`:''));
   };
   // AI chat has no form columns, but still gets its own live chat preview and WhatsApp/print actions.
