@@ -364,6 +364,49 @@ body.printing #printArea{display:block!important}
 }
 @media(max-width:560px){.enhance-toolbar{display:grid;grid-template-columns:1fr 1fr}.enhance-toolbar [data-live-add]{grid-column:1/-1}.print-sheet{padding:16px}.print-brand-name{font-size:12px}}
 
+
+/* Elegant marriage biodata design: live preview + print/PDF */
+.bio-live-card{grid-column:1/-1;width:100%;max-width:720px;margin:0 auto;background:#fff;border:1px solid #e6d8b8;border-radius:18px;overflow:hidden;box-shadow:0 12px 30px rgba(42,35,20,.10);color:#28334a}
+.bio-live-banner{padding:24px 18px 20px;text-align:center;color:#fff;background:linear-gradient(120deg,#173b53,#226b70 55%,#b18a4c)}
+.bio-live-banner span{display:block;font-size:10px;letter-spacing:3px;color:#f5dfad;font-weight:800}
+.bio-live-banner strong{display:block;font-family:Georgia,serif;font-size:27px;margin:8px 0 5px}
+.bio-live-banner small{color:#e8e9dc;font-size:11px;letter-spacing:.5px}
+.bio-live-person{display:flex;align-items:center;gap:17px;padding:20px 24px;background:linear-gradient(100deg,#fffaf0,#fff)}
+.bio-live-photo{width:86px;height:100px;object-fit:cover;border-radius:12px;border:3px solid #e4c98f;box-shadow:0 4px 12px #0002;flex:none}
+.bio-live-placeholder{display:grid;place-items:center;background:#f8efd9;color:#b18a4c;font-size:30px}
+.bio-live-person small{font-size:9px;letter-spacing:2px;color:#a17a3d;font-weight:800}
+.bio-live-person h3{font-family:Georgia,serif;font-size:23px;margin:5px 0;color:#173b53;overflow-wrap:anywhere}
+.bio-live-person span{font-size:11px;color:#778092}
+.bio-live-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px;padding:0 24px 20px}
+.bio-live-detail{padding:11px 4px;border-bottom:1px solid #eee7d9;min-width:0}
+.bio-live-detail small{display:block;color:#9a7847;font-size:9px;text-transform:uppercase;letter-spacing:1px;font-weight:800;margin-bottom:5px}
+.bio-live-detail strong{font-size:12px;color:#29364a;white-space:pre-wrap;overflow-wrap:anywhere}
+.bio-live-footer{text-align:center;padding:13px;background:#f8f4e9;color:#8a7045;font-size:9px;letter-spacing:2px;font-weight:800}
+.marriage-biodata{max-width:760px;margin:0 auto;background:#fff;border:1px solid #e2d2ad;border-radius:18px;overflow:hidden;color:#28334a;box-shadow:0 12px 34px rgba(38,48,58,.10);font-family:Arial,sans-serif}
+.bio-cover{padding:32px 22px 27px;text-align:center;color:white;background:linear-gradient(120deg,#173b53,#226b70 55%,#b18a4c)}
+.bio-cover-kicker{font-size:10px;letter-spacing:4px;color:#f4dfb4;font-weight:bold}
+.bio-cover-title{font-family:Georgia,serif;font-size:34px;margin:10px 0 6px}
+.bio-cover-subtitle{font-size:12px;color:#e8e9dc;letter-spacing:.5px}
+.bio-cover-ornament{margin-top:15px;color:#f3d99f;font-size:14px}
+.bio-identity{display:flex;align-items:center;gap:22px;padding:25px 32px;background:linear-gradient(100deg,#fffaf0,#fff);border-bottom:1px solid #eee5d4}
+.bio-print-photo-wrap{flex:none}.bio-print-photo{width:112px;height:132px;object-fit:cover;border-radius:12px;border:4px solid #e4c98f;box-shadow:0 5px 15px #0002}
+.bio-print-photo-placeholder{width:112px;height:132px;display:grid;place-items:center;border-radius:12px;border:2px dashed #d7bd86;background:#f8efd9;color:#b18a4c;font-size:34px;flex:none}
+.bio-identity-copy .bio-eyebrow{font-size:10px;letter-spacing:3px;color:#a17a3d;font-weight:bold}
+.bio-identity-copy h1{font-family:Georgia,serif;font-size:30px;line-height:1.15;color:#173b53;margin:8px 0;overflow-wrap:anywhere}
+.bio-identity-copy p{margin:0;color:#778092;font-size:12px}
+.bio-section{padding:20px 32px 5px;break-inside:avoid}
+.bio-section h2{display:flex;align-items:center;gap:10px;text-align:left;font-family:Georgia,serif;font-size:18px;color:#173b53;margin:0 0 12px;padding-bottom:9px;border-bottom:1px solid #e8dcc4}
+.bio-section h2 span{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#f3ead6;color:#98733c;font: bold 10px Arial}
+.bio-detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}
+.bio-detail{padding:10px 2px;border-bottom:1px solid #f0ece4;min-width:0}
+.bio-detail span{display:block;color:#9a7847;font-size:9px;letter-spacing:1px;text-transform:uppercase;font-weight:bold;margin-bottom:5px}
+.bio-detail strong{display:block;color:#29364a;font-size:12px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.bio-text-panel{padding:13px 15px;background:#fbf8f1;border-left:3px solid #c5a56c;border-radius:0 8px 8px 0;color:#39465a;font-size:12px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere;min-height:38px}
+.bio-footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:24px;padding:15px 32px;background:#f8f4e9;color:#8a7045;font-size:9px;letter-spacing:1px}
+.bio-footer strong{color:#173b53;letter-spacing:1.5px}
+@media(max-width:560px){.bio-live-person{padding:15px}.bio-live-grid{padding:0 15px 15px;grid-template-columns:1fr}.bio-identity{padding:18px;gap:14px}.bio-print-photo,.bio-print-photo-placeholder{width:86px;height:104px}.bio-identity-copy h1{font-size:23px}.bio-section{padding:17px 18px 4px}.bio-detail-grid{grid-template-columns:1fr}.bio-footer{padding:13px 18px}}
+@media print{.marriage-biodata{box-shadow:none;border-radius:0;max-width:none}.bio-cover{print-color-adjust:exact;-webkit-print-color-adjust:exact}.bio-footer,.bio-text-panel,.bio-detail-grid,.bio-identity{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+
 </style>
 </head>
 
@@ -981,8 +1024,26 @@ $("bio-print").addEventListener("click",()=>{
   let rows=fields.map(([label,id])=>
     `<tr><th>${label}</th><td>${escapeHTML($(id).value)}</td></tr>`
   ).join("");
-  const photo=bioPhotoData?`<p style="text-align:center"><img class="print-photo" src="${bioPhotoData}" alt="Profile photo"></p>`:"";
-  printDocument(`<h1>Marriage Biodata</h1>${photo}<table>${rows}</table>`);
+  const photo=bioPhotoData?`<div class="bio-print-photo-wrap"><img class="bio-print-photo" src="${bioPhotoData}" alt="Profile photo"></div>`:'<div class="bio-print-photo-placeholder">✦</div>';
+  const value=(id)=>escapeHTML($(id).value.trim()||"Not provided");
+  const dob=value("bio-dob");
+  const personal=[
+    ["Date of Birth",dob], ["Gender",value("bio-gender")], ["Religion",value("bio-religion")],
+    ["Height",value("bio-height")], ["Phone Number",value("bio-phone")]
+  ];
+  const education=[ ["Education",value("bio-education")], ["Occupation",value("bio-occupation")] ];
+  const detailRows=list=>list.map(([label,val])=>`<div class="bio-detail"><span>${label}</span><strong>${val}</strong></div>`).join("");
+  const family=value("bio-family"),address=value("bio-address");
+  const biodata=`<article class="marriage-biodata">
+    <div class="bio-cover"><div class="bio-cover-kicker">A PERSONAL PROFILE</div><div class="bio-cover-title">Marriage Biodata</div><div class="bio-cover-subtitle">A glimpse into my life &amp; family</div><div class="bio-cover-ornament">✦　❖　✦</div></div>
+    <section class="bio-identity">${photo}<div class="bio-identity-copy"><div class="bio-eyebrow">PROFILE</div><h1>${escapeHTML(name)}</h1><p>Personal &amp; Family Information</p></div></section>
+    <section class="bio-section"><h2><span>01</span> Personal Details</h2><div class="bio-detail-grid">${detailRows(personal)}</div></section>
+    <section class="bio-section"><h2><span>02</span> Education &amp; Career</h2><div class="bio-detail-grid">${detailRows(education)}</div></section>
+    <section class="bio-section"><h2><span>03</span> Family Details</h2><div class="bio-text-panel">${family}</div></section>
+    <section class="bio-section"><h2><span>04</span> Address</h2><div class="bio-text-panel">${address}</div></section>
+    <footer class="bio-footer"><span>Prepared with care</span><strong>MD ARSHAD DIGITAL TOOLS</strong></footer>
+  </article>`;
+  printDocument(biodata);
 });
 $("bio-clear").addEventListener("click",()=>{
   document.querySelectorAll("#biodata-panel input,#biodata-panel textarea,#biodata-panel select").forEach(el=>el.value="");
@@ -1724,6 +1785,16 @@ supabaseClient.auth.onAuthStateChange((event, session) => {
     const special=panel.id==='marksheet-panel'?document.getElementById('ms-live-summary')?.innerText:'';
     const table=panelTableText(panel);
     const cards=fields.length?fields.map(([k,v])=>`<div class="preview-value"><small>${escapeHTML(k)}</small><strong>${escapeHTML(v)}</strong></div>`).join(''):'<div class="muted small">Form mein details bharte hi yahan live preview dikhega.</div>';
+    if(panel.id==='biodata-panel'){
+      const byLabel=Object.fromEntries(fields);
+      const name=byLabel['Full Name']||'Your Name';
+      const photo=document.getElementById('bio-photo')?.files?.[0]&&document.getElementById('photo-preview')?.src;
+      const photoHtml=photo?`<img class="bio-live-photo" src="${photo}" alt="Profile photo">`:'<div class="bio-live-photo bio-live-placeholder">✦</div>';
+      const detailLabels=['Date of Birth','Gender','Religion','Education','Occupation','Height','Phone Number','Family Details','Address'];
+      const details=detailLabels.filter(k=>byLabel[k]).map(k=>`<div class="bio-live-detail"><small>${escapeHTML(k)}</small><strong>${escapeHTML(byLabel[k])}</strong></div>`).join('');
+      body.innerHTML='<div class="bio-live-card"><div class="bio-live-banner"><span>✦ PERSONAL PROFILE ✦</span><strong>Marriage Biodata</strong><small>A glimpse into life &amp; family</small></div><div class="bio-live-person">'+photoHtml+'<div><small>PROFILE</small><h3>'+escapeHTML(name)+'</h3><span>Personal &amp; Family Information</span></div></div><div class="bio-live-grid">'+(details||'<p class="muted small">Enter your details to build your biodata.</p>')+'</div><div class="bio-live-footer">MD ARSHAD DIGITAL TOOLS</div></div>';
+      return;
+    }
     body.innerHTML=cards+(special?`<div class="preview-value"><small>Marks Summary</small><strong>${escapeHTML(special)}</strong></div>`:'')+(table?`<div class="preview-value" style="grid-column:1/-1"><small>Saved Records Preview</small><strong>${escapeHTML(table)}</strong></div>`:'');
   };
   const addCustomField=panel=>{
