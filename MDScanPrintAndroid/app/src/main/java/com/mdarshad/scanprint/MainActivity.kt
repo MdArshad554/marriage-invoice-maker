@@ -197,7 +197,7 @@ class MainActivity : ComponentActivity() {
             val manager = getSystemService(PRINT_SERVICE) as PrintManager
             manager.print(
                 "MD Scan & Print",
-                PdfPrintAdapter(localPdf),
+                PdfPrintAdapter(localPdf, scannedPageCount),
                 PrintAttributes.Builder().build()
             )
             status.text = "Choose your printer in the Android print screen."
