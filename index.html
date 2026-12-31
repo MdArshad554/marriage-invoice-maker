@@ -2445,6 +2445,15 @@ supabaseClient.auth.onAuthStateChange((event, session) => {
     });
 
     // Keep the sidebar active state in sync when a user opens a tool from the existing cards.
+    // Connect the new MD AI hub card to the existing AI panel navigation.
+    main.querySelectorAll(".md-superhub-card[data-panel]").forEach(card => {
+      card.addEventListener("click", () => {
+        const target = card.dataset.panel;
+        const existingCard = main.querySelector('.tool-card[data-panel="' + target + '"]');
+        if (existingCard) existingCard.click();
+        setActive(target);
+      });
+    });
     main.querySelectorAll(".tool-card[data-panel]").forEach(card => {
       card.addEventListener("click", () => setActive(card.dataset.panel));
     });
