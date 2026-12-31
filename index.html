@@ -2061,6 +2061,261 @@ supabaseClient.auth.onAuthStateChange((event, session) => {
   }
 })();
 
+<!-- MD ARSHAD UNIVERSE: LEFT SIDEBAR ADD-ON
+     Paste this entire block immediately BEFORE the closing </body> tag.
+     Do not replace your existing HTML, CSS, or JavaScript. -->
+<style id="md-universe-sidebar-style">
+  .universe-layout{
+    display:grid;
+    grid-template-columns:258px minmax(0,1fr);
+    gap:18px;
+    align-items:start;
+  }
+  .universe-sidebar{
+    position:sticky;
+    top:16px;
+    max-height:calc(100vh - 32px);
+    overflow:auto;
+    padding:15px;
+    border:1px solid #2b4968;
+    border-radius:20px;
+    background:linear-gradient(160deg,#102744,#09182d 75%);
+    box-shadow:0 18px 42px rgba(0,0,0,.24);
+    color:#edf5ff;
+  }
+  .universe-sidebar-head{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:8px;
+    padding:3px 2px 13px;
+    border-bottom:1px solid #2b405e;
+    margin-bottom:12px;
+  }
+  .universe-sidebar-brand{font-size:12px;font-weight:800;letter-spacing:.08em;color:#f5fbff}
+  .universe-sidebar-tag{font-size:10px;color:#7fe5eb;margin-top:4px}
+  .universe-sidebar-toggle{
+    display:none;
+    border:1px solid #365575;
+    border-radius:9px;
+    background:#173451;
+    color:#eaf8ff;
+    padding:8px 10px;
+    font-weight:700;
+  }
+  .universe-sidebar-group{margin:13px 0 5px;color:#80a4c6;font-size:9px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+  .universe-sidebar-nav{display:flex;flex-direction:column;gap:5px}
+  .universe-sidebar-link{
+    width:100%;
+    min-height:41px;
+    display:flex;
+    align-items:center;
+    gap:11px;
+    padding:9px 10px;
+    border:1px solid transparent;
+    border-radius:11px;
+    background:transparent;
+    color:#c8d8e9;
+    text-align:left;
+    font:600 12px Inter,Arial,sans-serif;
+    transition:background .18s,border-color .18s,color .18s,transform .18s;
+  }
+  .universe-sidebar-link:hover{background:#173653;border-color:#2d5972;color:#fff;transform:translateX(2px)}
+  .universe-sidebar-link.is-active{background:linear-gradient(100deg,#12475c,#183b61);border-color:#23899b;color:#fff;box-shadow:inset 3px 0 #35d4df}
+  .universe-sidebar-icon{width:21px;flex:0 0 21px;text-align:center;font-size:16px}
+  .universe-sidebar-premium{margin-top:16px;padding:13px;border:1px solid #3c647d;border-radius:14px;background:linear-gradient(140deg,#12394d,#102442)}
+  .universe-sidebar-premium strong{display:block;color:#fff;font-size:12px}
+  .universe-sidebar-premium p{margin:6px 0 10px;color:#b3c8dc;font-size:10px;line-height:1.55}
+  .universe-sidebar-premium button{width:100%;border:0;border-radius:9px;padding:9px 10px;background:linear-gradient(120deg,#17bdcb,#3177e7);color:white;font-size:11px;font-weight:800}
+  .universe-main{min-width:0}
+  .universe-main>.dashboard-top{margin-top:5px}
+  @media(max-width:900px){.universe-layout{grid-template-columns:225px minmax(0,1fr);gap:13px}.universe-sidebar{padding:12px}}
+  @media(max-width:700px){
+    .universe-layout{grid-template-columns:minmax(0,1fr);gap:12px}
+    .universe-sidebar{position:relative;top:auto;max-height:none;padding:12px}
+    .universe-sidebar-head{padding-bottom:10px;margin-bottom:8px}
+    .universe-sidebar-toggle{display:inline-flex;align-items:center;gap:6px}
+    .universe-sidebar-nav{display:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+    .universe-sidebar.is-open .universe-sidebar-nav{display:grid}
+    .universe-sidebar-group{grid-column:1/-1;margin:9px 2px 1px}
+    .universe-sidebar-link{min-width:0;padding:9px 8px;font-size:11px}
+    .universe-sidebar-premium{display:none}
+    .universe-sidebar.is-open .universe-sidebar-premium{display:block;grid-column:1/-1}
+  }
+  @media(prefers-reduced-motion:reduce){.universe-sidebar-link{transition:none}}
+</style>
+
+<script id="md-universe-sidebar-script">
+(function () {
+  "use strict";
+
+  function initUniverseSidebar() {
+    const workspace = document.getElementById("workspace");
+    if (!workspace || workspace.dataset.sidebarReady === "true") return;
+
+    const accountBar = workspace.querySelector(":scope > .account-bar");
+    if (!accountBar) return;
+
+    const menu = [
+      { group: "Workspace", items: [
+        { label: "Dashboard", icon: "⌂", target: "dashboard" },
+        { label: "AI Center", icon: "✦", target: "ai-panel" }
+      ]},
+      { group: "Business Tools", items: [
+        { label: "Shop Invoice", icon: "🧾", target: "invoice-panel" },
+        { label: "Due Manager", icon: "📒", target: "due-panel" },
+        { label: "Sales & Expenses", icon: "📊", target: "daily-panel" },
+        { label: "Business Pro", icon: "🏢", target: "business-panel" },
+        { label: "Online Store", icon: "🛍️", target: "store-panel" }
+      ]},
+      { group: "Learning", items: [
+        { label: "MD Academy", icon: "🎓", target: "academy-panel" },
+        { label: "Student Marksheet", icon: "📄", target: "marksheet-panel" },
+        { label: "Fee Receipt", icon: "💳", target: "fee-panel" },
+        { label: "Report Card", icon: "📚", target: "report-panel" },
+        { label: "Finance Learning", icon: "📈", target: "finance-panel" }
+      ]},
+      { group: "Create & Play", items: [
+        { label: "Marriage Biodata", icon: "💍", target: "biodata-panel" },
+        { label: "Creator Studio", icon: "🎨", target: "creator-panel" },
+        { label: "Gaming Universe", icon: "🎮", target: "gaming-panel" }
+      ]},
+      { group: "More", items: [
+        { label: "Life & Work", icon: "🗓️", target: "life-panel" },
+        { label: "Cloud Workspace", icon: "☁️", target: "cloud-panel" },
+        { label: "Discovery Hub", icon: "🔎", target: "search-panel" }
+      ]}
+    ];
+
+    const layout = document.createElement("div");
+    layout.className = "universe-layout";
+
+    const sidebar = document.createElement("aside");
+    sidebar.className = "universe-sidebar";
+    sidebar.setAttribute("aria-label", "Main tools navigation");
+
+    const head = document.createElement("div");
+    head.className = "universe-sidebar-head";
+    head.innerHTML = '<div><div class="universe-sidebar-brand">MD ARSHAD UNIVERSE</div><div class="universe-sidebar-tag">YOUR DIGITAL WORKSPACE</div></div>';
+    const toggle = document.createElement("button");
+    toggle.type = "button";
+    toggle.className = "universe-sidebar-toggle";
+    toggle.textContent = "☰ Tools";
+    toggle.setAttribute("aria-expanded", "false");
+    head.appendChild(toggle);
+
+    const nav = document.createElement("nav");
+    nav.className = "universe-sidebar-nav";
+
+    menu.forEach(section => {
+      const heading = document.createElement("div");
+      heading.className = "universe-sidebar-group";
+      heading.textContent = section.group;
+      nav.appendChild(heading);
+
+      section.items.forEach(item => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "universe-sidebar-link";
+        button.dataset.sidebarTarget = item.target;
+        button.innerHTML = '<span class="universe-sidebar-icon" aria-hidden="true"></span><span></span>';
+        button.querySelector(".universe-sidebar-icon").textContent = item.icon;
+        button.querySelectorAll("span")[1].textContent = item.label;
+        if (item.target === "dashboard") button.classList.add("is-active");
+        nav.appendChild(button);
+      });
+    });
+
+    const premium = document.createElement("div");
+    premium.className = "universe-sidebar-premium";
+    premium.innerHTML = '<strong>✦ Unlock more with Pro</strong><p>Explore advanced tools and membership benefits.</p><button type="button" data-sidebar-premium>View membership</button>';
+
+    sidebar.append(head, nav, premium);
+    const main = document.createElement("div");
+    main.className = "universe-main";
+
+    // Move all existing workspace content after the account bar into the main column.
+    // No existing tool panel, form, or event handler is removed.
+    let node = accountBar.nextSibling;
+    while (node) {
+      const next = node.nextSibling;
+      main.appendChild(node);
+      node = next;
+    }
+
+    layout.append(sidebar, main);
+    accountBar.insertAdjacentElement("afterend", layout);
+    workspace.dataset.sidebarReady = "true";
+
+    function setActive(target) {
+      nav.querySelectorAll("[data-sidebar-target]").forEach(button => {
+        const active = button.dataset.sidebarTarget === target;
+        button.classList.toggle("is-active", active);
+        if (active) button.setAttribute("aria-current", "page");
+        else button.removeAttribute("aria-current");
+      });
+    }
+
+    function showDashboard() {
+      main.querySelectorAll(".tool-panel").forEach(panel => panel.classList.add("hidden"));
+      const cards = main.querySelector("#tools-grid");
+      if (cards) cards.classList.remove("hidden");
+      setActive("dashboard");
+    }
+
+    nav.addEventListener("click", event => {
+      const button = event.target.closest("[data-sidebar-target]");
+      if (!button) return;
+      const target = button.dataset.sidebarTarget;
+      if (target === "dashboard") {
+        showDashboard();
+      } else {
+        const existingCard = main.querySelector('.tool-card[data-panel="' + target + '"]');
+        if (existingCard) {
+          // Reuse the existing navigation handler so the original tool behaviour stays intact.
+          existingCard.click();
+          setActive(target);
+        } else {
+          const panel = document.getElementById(target);
+          if (panel) {
+            main.querySelectorAll(".tool-panel").forEach(item => item.classList.add("hidden"));
+            const cards = main.querySelector("#tools-grid");
+            if (cards) cards.classList.add("hidden");
+            panel.classList.remove("hidden");
+            setActive(target);
+          }
+        }
+      }
+      sidebar.classList.remove("is-open");
+      toggle.setAttribute("aria-expanded", "false");
+    });
+
+    toggle.addEventListener("click", () => {
+      const isOpen = sidebar.classList.toggle("is-open");
+      toggle.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    premium.querySelector("[data-sidebar-premium]").addEventListener("click", () => {
+      showDashboard();
+      const plans = main.querySelector(".membership-strip");
+      if (plans) plans.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    // Keep the sidebar active state in sync when a user opens a tool from the existing cards.
+    main.querySelectorAll(".tool-card[data-panel]").forEach(card => {
+      card.addEventListener("click", () => setActive(card.dataset.panel));
+    });
+    main.querySelectorAll("[data-back]").forEach(button => {
+      button.addEventListener("click", () => setActive("dashboard"));
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initUniverseSidebar, { once: true });
+  } else {
+    initUniverseSidebar();
+  }
+})();
 </script>
 </body>
 </html>
