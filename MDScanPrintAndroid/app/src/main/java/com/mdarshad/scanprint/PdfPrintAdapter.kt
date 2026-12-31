@@ -11,7 +11,7 @@ import java.io.File
 import java.io.FileInputStream
 import java.io.FileOutputStream
 
-class PdfPrintAdapter(private val source: File) : PrintDocumentAdapter() {
+class PdfPrintAdapter(private val source: File, private val pageCount: Int) : PrintDocumentAdapter() {
     override fun onLayout(oldAttributes: PrintAttributes?, newAttributes: PrintAttributes,
         cancellationSignal: CancellationSignal, callback: LayoutResultCallback, extras: Bundle?) {
         if (cancellationSignal.isCanceled) {
@@ -20,7 +20,7 @@ class PdfPrintAdapter(private val source: File) : PrintDocumentAdapter() {
         }
         val info = PrintDocumentInfo.Builder(source.name)
             .setContentType(PrintDocumentInfo.CONTENT_TYPE_DOCUMENT)
-            .setPageCount(1).build()
+            .setPageCount(pageCount.coerceAtLeast(1)).build()
         callback.onLayoutFinished(info, true)
     }
 
