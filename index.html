@@ -5,6 +5,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#101a35">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./app-icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./app-icon.svg">
 <meta name="description" content="MD Arshad Universe - AI, business, education, creativity, gaming and digital tools in one workspace.">
 <title>MD Arshad Universe | One Digital World</title>
 
@@ -441,6 +447,10 @@ body.printing #printArea{display:block!important}
 
 /* AI ONLINE CLASSROOM */
 .ai-classroom{margin:14px 0 24px;padding:17px;border:1px solid #334e77;border-radius:16px;background:linear-gradient(145deg,#111e38,#0b1529);color:#eaf2ff}.ai-class-top{display:flex;align-items:center;gap:11px;margin-bottom:16px}.ai-class-icon{width:40px;height:40px;display:grid;place-items:center;border-radius:13px;background:linear-gradient(140deg,#16b9b0,#5869e8);font-size:22px}.ai-class-top b,.ai-class-top small{display:block}.ai-class-top b{font-size:14px}.ai-class-top small{font-size:10px;color:#9aacca;margin-top:3px}.ai-class-status{margin-left:auto;padding:6px 9px;border-radius:20px;background:#163d3d;color:#83edce;font-size:9px;letter-spacing:1px;font-weight:800}.ai-class-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px}.ai-class-fields label,.ai-question-label{display:grid;gap:6px;color:#b9cbe5;font-size:11px;font-weight:700}.ai-class-fields select,.ai-classroom textarea{width:100%;box-sizing:border-box;border:1px solid #344c70;border-radius:9px;background:#0b1830;color:#edf4ff;padding:11px;font:inherit;font-size:12px}.ai-classroom textarea{resize:vertical;min-height:90px;margin-top:7px}.ai-class-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.ai-class-actions .btn{font-size:11px}.ai-class-note{margin-top:10px;color:#9aacca;font-size:10px;line-height:1.6}.ai-suggestions{margin-top:17px;padding-top:13px;border-top:1px solid #293d5c}.ai-suggestions>b{font-size:11px;color:#dbe8ff}.ai-suggestions>div{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}.ai-suggestions button{border:1px solid #344d73;border-radius:18px;padding:8px 11px;background:#172947;color:#cfe2ff;font-size:10px}.ai-suggestions button:hover{border-color:#63d8d2;background:#1c3b55}@media(max-width:600px){.ai-class-fields{grid-template-columns:1fr}.ai-classroom{padding:13px}}
+
+/* PWA INSTALL BUTTON */
+.install-app-btn{border:1px solid #53658b;background:linear-gradient(135deg,#315bea,#13aebb);color:#fff;padding:9px 13px;border-radius:10px;font-size:11px;font-weight:800;white-space:nowrap}.install-app-btn:hover{filter:brightness(1.08)}
+@media(max-width:520px){.topbar-inner{align-items:flex-start}.top-actions{gap:6px}.install-app-btn{padding:8px 9px;font-size:10px}.language{padding:8px;font-size:11px}}
 </style>
 
 <style id="universe-theme">
@@ -475,6 +485,7 @@ footer{background:#050f20;color:#a9bdd5;border-top:1px solid #203a58}
       </div>
     </div>
     <div class="top-actions">
+      <button class="install-app-btn" id="install-app-btn" type="button">＋ Install App</button>
       <select class="language" id="languageSelect" aria-label="Choose language">
         <option value="en">English</option>
         <option value="hi">हिंदी</option>
@@ -2436,6 +2447,22 @@ supabaseClient.auth.onAuthStateChange((event, session) => {
   } else {
     initUniverseSidebar();
   }
+})();
+
+// PWA foundation: install prompt and offline app-shell caching.
+(()=>{
+ let installPrompt=null;
+ const installButton=document.getElementById('install-app-btn');
+ const isStandalone=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
+ if(isStandalone&&installButton){installButton.textContent='✓ App Installed';installButton.disabled=true;}
+ window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();installPrompt=event;if(installButton)installButton.textContent='＋ Install App';});
+ window.addEventListener('appinstalled',()=>{installPrompt=null;if(installButton){installButton.textContent='✓ App Installed';installButton.disabled=true;}});
+ installButton?.addEventListener('click',async()=>{
+   if(installPrompt){installPrompt.prompt();const choice=await installPrompt.userChoice;installPrompt=null;if(choice?.outcome==='accepted'){installButton.textContent='✓ App Installed';installButton.disabled=true;}return;}
+   if(isStandalone){alert('MD ARSHAD UNIVERSE is already installed.');return;}
+   alert('Android: Open this website in Chrome, tap the three-dot menu, then choose Install app or Add to Home screen. iPhone: Open in Safari, tap Share, then Add to Home Screen.');
+ });
+ if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js').catch(error=>console.warn('Offline support could not start:',error));},{once:true});}
 })();
 </script>
 </body>
